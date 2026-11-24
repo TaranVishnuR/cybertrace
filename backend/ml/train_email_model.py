@@ -15,7 +15,7 @@ from sklearn.metrics import (
 
 # Paths are relative to this script's folder (backend/ml/), not the folder it is run from.
 SCRIPT_DIR = Path(__file__).resolve().parent
-DATA_PATH = SCRIPT_DIR.parent / "storage" / "cleaned_emails.csv"
+DATA_PATH = SCRIPT_DIR.parents[1] / "data" / "processed" / "cleaned_emails.csv"
 MODEL_DIR = SCRIPT_DIR / "models"
 
 

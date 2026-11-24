@@ -21,3 +21,6 @@ data/processed/
 
 .pytest_cache/
 venv/
+
+# Test fixtures are always tracked, even types ignored above (e.g. *.log, *.db)
+!backend/tests/fixtures/**
