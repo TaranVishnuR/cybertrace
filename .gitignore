@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+data/raw/**
+data/processed/**
+backend/storage/
+*.db
+*.log
+
+# --- CyberTrace: add these lines to your existing .gitignore ---
+# Evidence and the database never go into git
+*.part
+
+# Large datasets: track them in DATASET_REGISTER.csv instead
+data/raw/
+data/processed/
+*.joblib
+
+.pytest_cache/
+venv/
