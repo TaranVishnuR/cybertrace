@@ -1,7 +1,9 @@
-from fastapi import FastAPI
-from app.api.routes import router
-app = FastAPI(title="Cybercrime Evidence Analyzer", version="0.1.0")
-app.include_router(router, prefix="/api")
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+"""Entry point kept for `uvicorn app.main:app --reload` (see README).
+
+All routes now live in cybertrace/routes.py. The old /api/evidence/upload route
+is replaced by POST /cases/{case_id}/evidence (case-scoped, read-only original,
+working copy, audit log). /health is served by cybertrace as before.
+"""
+from cybertrace.routes import app
+
+__all__ = ["app"]
