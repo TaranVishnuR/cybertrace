@@ -24,7 +24,7 @@
     "entity_recall_text_mean": 1.0,
     "entity_recall_ocr_mean": 0.95,
     "kendall_tau_mean": 1.0,
-    "kendall_tau_naive_mean": 0.717,
+    "kendall_tau_naive_mean": 0.722,
     "kendall_tau_min": 1.0,
     "windows": {
       "count": 15,
@@ -66,7 +66,7 @@
     }
   },
   "ocr_robustness": {
-    "engine": "tesseract 5.3.4",
+    "engine": "tesseract 5.4.0.20240606",
     "rows": [
       {
         "condition": "original",
@@ -76,7 +76,7 @@
         "entity_precision": 0.947,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
-        "mean_ocr_confidence": 94.3
+        "mean_ocr_confidence": 94.5
       },
       {
         "condition": "original",
@@ -86,14 +86,14 @@
         "entity_precision": 0.947,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
-        "mean_ocr_confidence": 94.3
+        "mean_ocr_confidence": 94.5
       },
       {
         "condition": "downscale 60%",
         "enlarge_small_images": false,
         "screenshots": 5,
-        "entity_recall": 0.947,
-        "entity_precision": 0.947,
+        "entity_recall": 0.895,
+        "entity_precision": 0.895,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
         "mean_ocr_confidence": 93.7
@@ -106,7 +106,7 @@
         "entity_precision": 0.889,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
-        "mean_ocr_confidence": 94.3
+        "mean_ocr_confidence": 94.0
       },
       {
         "condition": "downscale 45%",
@@ -116,7 +116,7 @@
         "entity_precision": 0.75,
         "bubble_count_exact": "0/5",
         "times_recovered": 0.0,
-        "mean_ocr_confidence": 79.6
+        "mean_ocr_confidence": 82.7
       },
       {
         "condition": "downscale 45%",
@@ -124,9 +124,9 @@
         "screenshots": 5,
         "entity_recall": 0.895,
         "entity_precision": 0.944,
-        "bubble_count_exact": "4/5",
-        "times_recovered": 0.92,
-        "mean_ocr_confidence": 94.3
+        "bubble_count_exact": "3/5",
+        "times_recovered": 0.88,
+        "mean_ocr_confidence": 94.2
       },
       {
         "condition": "JPEG quality 30",
@@ -136,7 +136,7 @@
         "entity_precision": 0.895,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
-        "mean_ocr_confidence": 94.4
+        "mean_ocr_confidence": 94.5
       },
       {
         "condition": "JPEG quality 30",
@@ -146,33 +146,34 @@
         "entity_precision": 0.895,
         "bubble_count_exact": "5/5",
         "times_recovered": 1.0,
-        "mean_ocr_confidence": 94.4
+        "mean_ocr_confidence": 94.5
       },
       {
         "condition": "60% + JPEG 40 + blur",
         "enlarge_small_images": false,
         "screenshots": 5,
-        "entity_recall": 0.421,
-        "entity_precision": 0.727,
+        "entity_recall": 0.526,
+        "entity_precision": 0.909,
         "bubble_count_exact": "0/5",
-        "times_recovered": 0.36,
-        "mean_ocr_confidence": 89.7
+        "times_recovered": 0.32,
+        "mean_ocr_confidence": 90.3
       },
       {
         "condition": "60% + JPEG 40 + blur",
         "enlarge_small_images": true,
         "screenshots": 5,
-        "entity_recall": 0.632,
-        "entity_precision": 0.923,
+        "entity_recall": 0.684,
+        "entity_precision": 0.929,
         "bubble_count_exact": "0/5",
         "times_recovered": 0.6,
-        "mean_ocr_confidence": 93.2
+        "mean_ocr_confidence": 93.3
       }
     ]
   },
   "cases": [
     {
       "case": "synthetic-case01",
+      "skipped_files": {},
       "events": 30,
       "files": 5,
       "links": {
@@ -201,7 +202,7 @@
       "playbook": null,
       "steps_matched": "12/12",
       "timeline_kendall_tau": 1.0,
-      "timeline_kendall_tau_naive_baseline": 0.576,
+      "timeline_kendall_tau_naive_baseline": 0.606,
       "date_only_windows": [
         {
           "step": 7,
@@ -251,6 +252,7 @@
     },
     {
       "case": "s01",
+      "skipped_files": {},
       "events": 22,
       "files": 4,
       "links": {
@@ -360,6 +362,7 @@
     },
     {
       "case": "s02",
+      "skipped_files": {},
       "events": 22,
       "files": 3,
       "links": {
@@ -449,6 +452,7 @@
     },
     {
       "case": "s03",
+      "skipped_files": {},
       "events": 31,
       "files": 5,
       "links": {
@@ -590,6 +594,7 @@
     },
     {
       "case": "s04",
+      "skipped_files": {},
       "events": 21,
       "files": 4,
       "links": {
@@ -699,6 +704,7 @@
     },
     {
       "case": "s05",
+      "skipped_files": {},
       "events": 23,
       "files": 4,
       "links": {
@@ -815,6 +821,7 @@
     },
     {
       "case": "s06",
+      "skipped_files": {},
       "events": 17,
       "files": 3,
       "links": {
@@ -912,6 +919,7 @@
     },
     {
       "case": "s07",
+      "skipped_files": {},
       "events": 33,
       "files": 5,
       "links": {
@@ -1021,6 +1029,7 @@
     },
     {
       "case": "s08",
+      "skipped_files": {},
       "events": 13,
       "files": 3,
       "links": {
@@ -1103,6 +1112,7 @@
     },
     {
       "case": "s09",
+      "skipped_files": {},
       "events": 16,
       "files": 3,
       "links": {
@@ -1185,6 +1195,7 @@
     },
     {
       "case": "s10",
+      "skipped_files": {},
       "events": 29,
       "files": 5,
       "links": {
@@ -1301,6 +1312,7 @@
     },
     {
       "case": "s11",
+      "skipped_files": {},
       "events": 15,
       "files": 3,
       "links": {
@@ -1398,6 +1410,7 @@
     },
     {
       "case": "s12",
+      "skipped_files": {},
       "events": 31,
       "files": 5,
       "links": {
@@ -1464,7 +1477,7 @@
       },
       "steps_matched": "13/13",
       "timeline_kendall_tau": 1.0,
-      "timeline_kendall_tau_naive_baseline": 0.667,
+      "timeline_kendall_tau_naive_baseline": 0.692,
       "date_only_windows": [
         {
           "step": 7,

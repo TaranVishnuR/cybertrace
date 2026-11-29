@@ -62,6 +62,9 @@ def test_answer_keys_are_consistent():
 @pytest.fixture(scope="module")
 def results():
     cases = [c for c in CASES if HAS_OCR or not json.loads((c / "ground_truth.json").read_text())["ocr_files"]]
+    if not HAS_OCR:
+        import warnings
+        warnings.warn(f"Tesseract not installed: {len(CASES) - len(cases)} suite cases with screenshots were NOT scored")
     return evaluate_cases(cases)
 
 

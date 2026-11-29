@@ -187,8 +187,12 @@ def to_markdown(results: list[dict], agg: dict, ocr: dict) -> str:
          f"{a['files']} evidence files, {a['events']} events.", "",
          "> All cases are synthetic and were written by the same team that built the detectors, so perfect "
          "scores show the system handles the designed scenarios; they are not real-world accuracy. "
-         "The OCR robustness study is the exception: it measures Tesseract on degraded images.", "",
-         "## Overall (micro-averaged over all cases)", "",
+         "The OCR robustness study is the exception: it measures Tesseract on degraded images.", ""]
+    skipped = [f"{r['case']}/{name}" for r in results for name in r.get("skipped_files", {})]
+    if skipped:
+        L += [f"> **Warning: {len(skipped)} evidence file(s) could not be read on this machine** "
+              f"({', '.join(skipped)}); scores below are incomplete. Usually this means Tesseract is not installed.", ""]
+    L += ["## Overall (micro-averaged over all cases)", "",
          "| Measure | Result |", "|---|---|",
          f"| Cross-file links: precision / recall / F1 | {a['links']['precision']} / {a['links']['recall']} / {a['links']['f1']} "
          f"({a['links']['true_positives']} of {a['links']['expected']}) |",

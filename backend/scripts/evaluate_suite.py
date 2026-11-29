@@ -23,6 +23,8 @@ def case_dirs() -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(BACKEND / "results"))
     ap.add_argument("--no-ocr", action="store_true", help="skip the OCR robustness study")
