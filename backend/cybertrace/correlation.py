@@ -42,6 +42,14 @@ def _source_of(event: Any) -> str:
     )
 
 
+def _position(event: Any) -> tuple:
+    """Where an event sits in its file: (page, line / row / bubble). Used to break ties."""
+    ref = _get(event, "source_ref") or {}
+    if not isinstance(ref, dict):
+        return (0, 0)
+    return (ref.get("page") or 0, ref.get("line_start") or ref.get("row") or ref.get("bubble") or 0)
+
+
 def correlate_by_shared_entities(
     events: Iterable[Any],
     *,

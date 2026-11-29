@@ -11,7 +11,7 @@
 | Cross-file links: precision / recall / F1 | 1.0 / 0.983 / 0.992 (118 of 120) |
 | Links found **without** identifier normalisation (recall) | 0.783 |
 | Key entity recall: text files / screenshots (OCR) | 1.0 / 0.95 |
-| Timeline order, mean Kendall τ (Phase 3) / naive baseline | 1.0 / 0.722 |
+| Timeline order, mean Kendall τ (Phase 3) / naive baseline | 1.0 / 0.717 |
 | Date-only debits whose inferred window contains the true time | 15/15 (median width 6 min, widest 288 min) |
 | Planted conflicts: precision / recall | 1.0 / 1.0 (6 of 6) |
 | Planted gaps: precision / recall | 1.0 / 1.0 (3 of 3) |
@@ -24,7 +24,7 @@
 
 | Case | Files | Links P/R | Links R (no norm.) | τ / naive | Windows | Conflicts | Gaps | Playbook |
 |---|---|---|---|---|---|---|---|---|
-| synthetic-case01 | 5 | 1.0/1.0 | 1.0 | 1.0 / 0.606 | 2/2 | 0/0 | 0/0 | — |
+| synthetic-case01 | 5 | 1.0/1.0 | 1.0 | 1.0 / 0.576 | 2/2 | 0/0 | 0/0 | — |
 | s01 | 4 | 1.0/1.0 | 0.667 | 1.0 / 0.778 | 1/1 | 0/0 | 0/0 | ✔ match |
 | s02 | 3 | 1.0/1.0 | 0.875 | 1.0 / 1.0 | 0/0 | 0/0 | 1/1 | ✔ match |
 | s03 | 5 | 1.0/0.867 | 0.667 | 1.0 / 0.692 | 2/2 | 1/1 | 0/0 | ✔ match |
@@ -36,7 +36,7 @@
 | s09 | 3 | 1.0/1.0 | 1.0 | 1.0 / 1.0 | 0/0 | 0/0 | 0/0 | ✔ no match |
 | s10 | 5 | 1.0/1.0 | 0.786 | 1.0 / 0.818 | 2/2 | 2/2 | 2/2 | ✔ match |
 | s11 | 3 | 1.0/1.0 | 0.667 | 1.0 / 0.6 | 1/1 | 0/0 | 0/0 | ✔ match |
-| s12 | 5 | 1.0/1.0 | 0.786 | 1.0 / 0.692 | 2/2 | 1/1 | 0/0 | ✔ match |
+| s12 | 5 | 1.0/1.0 | 0.786 | 1.0 / 0.667 | 2/2 | 1/1 | 0/0 | ✔ match |
 
 ## OCR robustness (tesseract 5.4.0.20240606, 5 screenshots)
 

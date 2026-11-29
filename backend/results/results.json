@@ -24,7 +24,7 @@
     "entity_recall_text_mean": 1.0,
     "entity_recall_ocr_mean": 0.95,
     "kendall_tau_mean": 1.0,
-    "kendall_tau_naive_mean": 0.722,
+    "kendall_tau_naive_mean": 0.717,
     "kendall_tau_min": 1.0,
     "windows": {
       "count": 15,
@@ -202,7 +202,7 @@
       "playbook": null,
       "steps_matched": "12/12",
       "timeline_kendall_tau": 1.0,
-      "timeline_kendall_tau_naive_baseline": 0.606,
+      "timeline_kendall_tau_naive_baseline": 0.576,
       "date_only_windows": [
         {
           "step": 7,
@@ -1477,7 +1477,7 @@
       },
       "steps_matched": "13/13",
       "timeline_kendall_tau": 1.0,
-      "timeline_kendall_tau_naive_baseline": 0.692,
+      "timeline_kendall_tau_naive_baseline": 0.667,
       "date_only_windows": [
         {
           "step": 7,

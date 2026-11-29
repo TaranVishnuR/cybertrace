@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 from dateutil import parser as dateparser
 
-from .correlation import _get
+from .correlation import _get, _position, _source_of
 
 
 def parse_timestamp(
@@ -98,9 +98,10 @@ def build_timeline(
             "evidence_id": _get(ev, "evidence_id"),
             "actor": _get(ev, "actor"),
             "action": _get(ev, "action"),
-            "_sort": utc,
+            # Ties: file name, then position in the file; the event ID (random UUID prefix) last.
+            "_sort": (utc, _source_of(ev), _position(ev), event_id),
         })
-    rows.sort(key=lambda r: (r["_sort"], r["event_id"]))  # stable, deterministic
+    rows.sort(key=lambda r: r["_sort"])  # deterministic across runs
     for r in rows:
         del r["_sort"]
     return {"timeline": rows, "unparsed": unparsed}

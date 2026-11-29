@@ -31,3 +31,9 @@ def test_case01_scores():
     md = to_markdown(r)
     assert "n/a: none planted in this case, none raised" in md
     json.dumps(r, default=str)  # serialisable for --json
+
+
+def test_scores_are_identical_across_runs():
+    a, b = run_and_evaluate(CASE), run_and_evaluate(CASE)
+    assert a["timeline_kendall_tau_naive_baseline"] == b["timeline_kendall_tau_naive_baseline"]
+    assert a["timeline_kendall_tau"] == b["timeline_kendall_tau"]

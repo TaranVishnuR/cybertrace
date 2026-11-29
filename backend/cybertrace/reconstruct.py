@@ -42,7 +42,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable
 from zoneinfo import ZoneInfo
 
-from .correlation import _get, _source_of
+from .correlation import _get, _position, _source_of
 from .timeline import parse_timestamp
 
 PAYEE_TYPES = ("upi", "account", "upi_ref", "phone")
@@ -323,7 +323,7 @@ def reconstruct_timeline(
     corrections, tz_conflicts = detect_clock_offsets(dated, tz)
     dated = _apply_corrections(dated, corrections)
     timed = sorted(((_utc(e), e) for e in dated if _precision(e) != "date"),
-                   key=lambda x: (x[0], str(_get(x[1], "event_id"))))
+                   key=lambda x: (x[0], _source_of(x[1]), _position(x[1]), str(_get(x[1], "event_id"))))
 
     rows, conflicts = [], list(tz_conflicts)
     for ev in dated:
@@ -355,7 +355,7 @@ def reconstruct_timeline(
                 row["clock_correction_minutes"] = corr
                 row["timestamp_display"] += f" (clock corrected +{corr // 60}:{corr % 60:02d})"
             sort_at = t
-        row["_sort"] = (sort_at, 1 if precision == "date" else 0, row["event_id"])
+        row["_sort"] = (sort_at, 1 if precision == "date" else 0, row["source"], _position(ev), row["event_id"])
         rows.append(row)
     rows.sort(key=lambda r: r["_sort"])
     for r in rows:
