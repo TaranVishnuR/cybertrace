@@ -263,10 +263,12 @@ def run(events: list[dict], *, timeline: list[dict] | None = None,
         amt = Decimal(d["amount"])
         for ev in events:
             if _get(ev, "action") == "message" and not is_fraud(ev) and mentions_amount(_text(ev), amt):
-                if _eid(ev) not in stages["victim_reports"]["event_ids"]:
-                    stages["victim_reports"]["event_ids"].append(_eid(ev))
-                    stages["victim_reports"]["notes"].append(
-                        f"{_source_of(ev)}: {_get(ev, 'actor')} mentions Rs {amt:,.2f}")
+                st = stages["victim_reports"]
+                if _eid(ev) not in st["event_ids"]:
+                    st["event_ids"].append(_eid(ev))
+                note = f"{_source_of(ev)}: {_get(ev, 'actor')} mentions Rs {amt:,.2f}"
+                if note not in st["notes"]:
+                    st["notes"].append(note)
     stages["victim_reports"]["matched"] = bool(stages["victim_reports"]["event_ids"])
 
     # verdict

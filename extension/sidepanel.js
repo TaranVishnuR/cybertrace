@@ -195,7 +195,7 @@ function renderTimeline(a) {
     el("p", { class: "muted" }, "† no time zone in the source; read as IST. Dashed dots: date-only rows placed in an inferred window."));
 }
 
-const PALETTE = ["#2f6fb5", "#c2571a", "#2e8b57", "#8e44ad", "#b03a48", "#5d6d7e", "#b7950b"];
+const PALETTE = ["#2f6fb5", "#c2571a", "#2e8b57", "#8e44ad", "#5d6d7e", "#b7950b", "#17a2b8"];
 
 function renderGraph(g, a) {
   const linked = new Set(g.edges.map((e) => e.data.source));
@@ -226,7 +226,7 @@ function renderGraph(g, a) {
   for (const n of events) {
     const [x, y] = pos[n.data.id];
     const key = state.keyIds.has(n.data.event_id);
-    const c = svgEl("circle", { cx: x, cy: y, r: key ? 7 : 5, fill: color[n.data.source], stroke: key ? "#a8201a" : "#fff", "stroke-width": 2, style: "cursor:pointer" },
+    const c = svgEl("circle", { cx: x, cy: y, r: key ? 7 : 5, fill: color[n.data.source], stroke: key ? "#111" : "#fff", "stroke-width": key ? 2.5 : 2, style: "cursor:pointer" },
       svgEl("title", {}, `${n.data.source}\n${n.data.label}${n.data.actor ? " · " + n.data.actor : ""}`));
     c.addEventListener("click", () => detail.replaceChildren(sourceBox(n.data.event_id)));
     svg.append(c);
@@ -234,7 +234,7 @@ function renderGraph(g, a) {
   const hidden = g.nodes.filter((n) => n.data.kind === "event").length - events.length;
   fill($("#tab-graph"), 
     el("h3", {}, "Evidence graph"),
-    el("div", { class: "muted" }, "Diamonds: shared phone numbers, UPI IDs, links. Dots: events, coloured by file; red ring = part of the fraud pattern. Click a dot for its source."),
+    el("div", { class: "muted" }, "Diamonds: shared phone numbers, UPI IDs, links. Dots: events, coloured by file; black ring = part of the fraud pattern. Click a dot for its source."),
     svg,
     el("div", { class: "legend" }, sources.map((s) => el("span", {}, el("i", { style: `background:${color[s]}` }), s))),
     hidden ? el("div", { class: "muted" }, `${hidden} event(s) share nothing with other evidence and are not drawn.`) : null,

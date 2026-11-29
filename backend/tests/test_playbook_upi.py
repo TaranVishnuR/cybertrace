@@ -52,6 +52,12 @@ def test_otp_is_masked_in_notes(case01):
     assert "482913" not in note and "48••••" in note
 
 
+def test_loss_notes_cover_both_amounts(case01):
+    _, pb = case01
+    notes = " ".join(stage(pb, "victim_reports")["notes"])
+    assert "Rs 49,999.00" in notes and "Rs 25,000.00" in notes
+
+
 def test_every_stage_cites_existing_events(case01):
     events, pb = case01
     ids = {e["event_id"] for e in events}
