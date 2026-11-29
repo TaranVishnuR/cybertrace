@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from . import custody, db, ingest
+from .adapters import UnsupportedEvidence
 from .adapters.common import read_text
 from .correlation import correlate_across_sources
 from .graph import build_evidence_graph, find_clusters
@@ -41,18 +42,21 @@ def run_case_folder(folder: Path, data_dir: Path | None = None) -> dict:
     conn = db.connect(settings)
     db.init_db(conn)
     case = db.create_case(conn, {"complaint_no": f"EVAL-{truth['case']}", "category": "evaluation"}, "evaluator")
-    evidence = {}
+    evidence, skipped = {}, {}
     for name in truth["files"].values():
         with open(folder / name, "rb") as f:
             ev = custody.store_upload(conn, settings, case_id=case["case_id"], stream=f,
                                       original_name=name, actor="evaluator")
-        ingest.ingest_evidence(conn, settings, ev["evidence_id"], "evaluator")
+        try:
+            ingest.ingest_evidence(conn, settings, ev["evidence_id"], "evaluator")
+        except UnsupportedEvidence as exc:  # e.g. no Tesseract on this machine
+            skipped[name] = str(exc)
         evidence[name] = ev
     events = db.list_events(conn, case["case_id"])
     conn.close()
     for e in events:
         e["source_name"] = e["source_ref"]["source_name"]
-    return {"truth": truth, "events": events, "evidence": evidence, "settings": settings}
+    return {"truth": truth, "events": events, "evidence": evidence, "settings": settings, "skipped": skipped}
 
 
 # ------------------------------------------------------------------ metrics
@@ -63,7 +67,12 @@ def prf(found: set, expected: set) -> dict:
     f1 = 2 * p * r / (p + r) if p + r else 0.0
     return {"precision": round(p, 3), "recall": round(r, 3), "f1": round(f1, 3), "true_positives": tp,
             "found": len(found), "expected": len(expected),
-            "missed": sorted(map(list, expected - found)), "unexpected": sorted(map(list, found - expected))}
+            "missed": sorted(_as_list(x) for x in expected - found),
+            "unexpected": sorted(_as_list(x) for x in found - expected)}
+
+
+def _as_list(x):
+    return list(x) if isinstance(x, tuple) else [x]
 
 
 def kendall_tau(true_order: list, predicted_rank: dict) -> float:
@@ -89,8 +98,11 @@ def match_steps(events: list[dict], truth: dict) -> dict[int, str]:
         loc = step["locator"]
         if "line_start" in loc:
             cands = [e for e in cands if e["source_ref"].get("line_start") == loc["line_start"]]
+        elif "bubble" in loc:
+            cands = [e for e in cands if e["source_ref"].get("bubble") == loc["bubble"]]
         elif "row" in loc:
-            cands = [e for e in cands if e["source_ref"].get("row") == loc["row"]]
+            cands = [e for e in cands if e["source_ref"].get("row") == loc["row"]
+                     and e["source_ref"].get("page") == loc.get("page")]
         if len(cands) == 1:
             out[step["step"]] = cands[0]["event_id"]
     return out
@@ -169,12 +181,48 @@ def evaluate(run: dict) -> dict:
     got_gaps = {g["source"] for g in rec["gaps"]}
 
     clusters = find_clusters(build_evidence_graph(events))
+
+    # links without normalisation: identifiers must be written identically (Phase 1 behaviour)
+    raw_in_file = {}
+    for e in events:
+        for x in e["entities"]:
+            raw = str(x.get("raw") or x["value"]).casefold().strip()
+            raw_in_file.setdefault((x["type"], x["value"]), {}).setdefault(raw, set()).add(e["source_name"])
+    ablation_links = set()
+    for (etype, value), by_raw in raw_in_file.items():
+        for files in by_raw.values():
+            for a, b in combinations(sorted(files), 2):
+                ablation_links.add((etype, value, a, b))
+
+    ocr_files = set(truth.get("ocr_files", []))
+    exp_ocr = {x for x in exp_ents if x[2] in ocr_files}
+    exp_txt = exp_ents - exp_ocr
+
+    pb_truth = truth.get("playbook", {}).get("upi_fraud")
+    playbook = None
+    if pb_truth is not None:
+        from .playbooks import upi_fraud
+        pb = upi_fraud.run(events, timeline=rec["timeline"])
+        playbook = {
+            "expected_match": pb_truth["matched"], "matched": pb["matched"], "confidence": pb["confidence"],
+            "correct": pb["matched"] == pb_truth["matched"],
+            "payees": prf(set(pb["summary"]["payees"]), set(pb_truth["payees"])),
+            "total_loss": pb["summary"]["total_loss"], "expected_total_loss": pb_truth["total_loss"],
+            "loss_correct": pb["summary"]["total_loss"] == pb_truth["total_loss"] if pb_truth["matched"] else None,
+            "stages_matched": pb["summary"]["stages_matched"],
+        }
+
     return {
         "case": truth["case"],
+        "skipped_files": run.get("skipped", {}),
         "events": len(events),
         "files": len(evidence),
         "links": prf(found_links, expected_links),
         "entity_recall": round(entity_recall, 3),
+        "entity_recall_text": round(len(exp_txt & got_ents) / len(exp_txt), 3) if exp_txt else None,
+        "entity_recall_ocr": round(len(exp_ocr & got_ents) / len(exp_ocr), 3) if exp_ocr else None,
+        "links_without_normalisation": prf(ablation_links & found_links | ablation_links, expected_links),
+        "playbook": playbook,
         "steps_matched": f"{len(step_to_event)}/{len(truth['story_steps'])}",
         "timeline_kendall_tau": kendall_tau(true_order, steps_rank_new),
         "timeline_kendall_tau_naive_baseline": kendall_tau(true_order, steps_rank_naive),

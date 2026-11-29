@@ -1,0 +1,268 @@
+{
+  "case": "s11",
+  "summary": "electricity scam, 1 payee(s), chat=screenshot, statements=sbi_csv",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "fraud_chat_screenshot.png",
+    "sbi_csv": "sbi_statement.csv"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@bijli-bill-update.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk54@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.153",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+919000058340",
+      "appears_in": [
+        "alert_email.eml",
+        "fraud_chat_screenshot.png"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bigbasket@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "irctc@sbi",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "kyc.verify94@ibl",
+      "appears_in": [
+        "fraud_chat_screenshot.png",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "rajstores@oksbi",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "425688940543",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "440374577773",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "453610582063",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "459565088372",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "473826607972",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "480118740120",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "482765384122",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "486134347230",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://bijli-bill-update.test/pay?c=23429",
+      "appears_in": [
+        "alert_email.eml",
+        "fraud_chat_screenshot.png"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+919000058340",
+      "source_a": "alert_email.eml",
+      "source_b": "fraud_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify94@ibl",
+      "source_a": "fraud_chat_screenshot.png",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://bijli-bill-update.test/pay?c=23429",
+      "source_a": "alert_email.eml",
+      "source_b": "fraud_chat_screenshot.png"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-09-25T05:41:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-26T13:48:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-26T13:55:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 4,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 13
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-25T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 15,000 debited to kyc.verify94@ibl",
+      "amount": "15000.00",
+      "upi_ref": "486134347230",
+      "true_timestamp_utc": "2026-09-26T13:58:00+00:00"
+    },
+    {
+      "step": 5,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-26T14:00:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "kyc.verify94@ibl"
+      ],
+      "total_loss": "15000.00"
+    }
+  },
+  "ocr_files": [
+    "fraud_chat_screenshot.png"
+  ],
+  "ocr_expected": {
+    "fraud_chat_screenshot.png": {
+      "bubbles": 6,
+      "times": [
+        "19:18",
+        "19:20",
+        "19:21",
+        "19:25",
+        "19:30",
+        "19:37"
+      ]
+    }
+  },
+  "notes": []
+}

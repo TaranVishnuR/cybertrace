@@ -1,0 +1,38 @@
+Received: from hdfc-netbanking-kyc.test (hdfc-netbanking-kyc.test
+ [203.0.113.123]) by mx.mailhost.test with ESMTP id 473247; Mon, 12 Oct 2026
+ 05:36:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=fail smtp.mailfrom=hdfc-netbanking-kyc.test; dmarc=fail
+From: HDFC Bank <alerts@hdfc-netbanking-kyc.test>
+To: Customer <victim@example.test>
+Reply-To: desk74@mailbox.test
+Subject: HDFC Bank: KYC verification pending
+Date: Mon, 12 Oct 2026 05:36:00 +0000
+Message-ID: <s04-526996@hdfc-netbanking-kyc.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==s04-boundary=="
+
+--==s04-boundary==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Customer,
+
+Dear HDFC customer, your NetBanking will be blocked today due to pending KYC.=
+ Verify now: https://hdfc-netbanking-kyc.test/login?ref=3D70705
+
+For help call +91-8000073247.
+
+Regards,
+HDFC Bank
+
+--==s04-boundary==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>For help call +91-8000073247.</p><p>Regar=
+ds,</p><p>HDFC Bank</p><p>Click here: <a href=3D"https://hdfc-netbanking-kyc.=
+test/login?ref=3D70705">https://netbanking.hdfcbank.com</a></p></body></html>
+
+--==s04-boundary==--

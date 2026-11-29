@@ -1,0 +1,18 @@
+Received: from shop-offers.test (shop-offers.test [198.51.100.20]) by
+ mx.mailhost.test with ESMTP id 660095; Mon, 12 Oct 2026 12:30:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=pass smtp.mailfrom=shop-offers.test; dmarc=pass
+From: Shop Offers <news@shop-offers.test>
+To: Customer <victim@example.test>
+Subject: Weekend sale: up to 40% off
+Date: Mon, 12 Oct 2026 12:30:00 +0000
+Message-ID: <s09-936773@shop-offers.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello!
+
+Our weekend sale is live. See the deals at https://shop-offers.test/sale
+
+Thanks

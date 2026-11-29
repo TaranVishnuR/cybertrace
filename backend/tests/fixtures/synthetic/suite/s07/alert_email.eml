@@ -1,0 +1,37 @@
+Received: from paytm-kyc-update.test (paytm-kyc-update.test [203.0.113.225])
+ by mx.mailhost.test with ESMTP id 322435; Mon, 21 Sep 2026 05:07:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=fail smtp.mailfrom=paytm-kyc-update.test; dmarc=fail
+From: Paytm Care <alerts@paytm-kyc-update.test>
+To: Customer <victim@example.test>
+Reply-To: desk13@mailbox.test
+Subject: Paytm wallet KYC expired
+Date: Mon, 21 Sep 2026 05:07:00 +0000
+Message-ID: <s07-2495@paytm-kyc-update.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==s07-boundary=="
+
+--==s07-boundary==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Customer,
+
+Paytm KYC expired. Your wallet will be blocked in 24 hrs. Complete KYC at htt=
+ps://paytm-kyc-update.test/kyc?u=3D11624
+
+For help call +91-8000007319.
+
+Regards,
+Paytm Care
+
+--==s07-boundary==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>For help call +91-8000007319.</p><p>Regar=
+ds,</p><p>Paytm Care</p><p>Click here: <a href=3D"https://paytm-kyc-update.te=
+st/kyc?u=3D11624">https://paytm.com/kyc</a></p></body></html>
+
+--==s07-boundary==--

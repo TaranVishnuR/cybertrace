@@ -38,6 +38,13 @@ LURE_WORDS = (
     "immediately", "verify", "verification", "update", "refund", "cashback", "reward", "lottery", "prize",
     "electricity", "bijli", "disconnect", "customer care", "pan card", "aadhaar", "account will be",
 )
+# At least one of these must appear: generic urgency ("update", "immediately")
+# alone is common in ordinary chats.
+STRONG_LURE_WORDS = frozenset({
+    "kyc", "blocked", "block", "suspend", "suspended", "expired", "refund", "cashback", "reward", "lottery",
+    "prize", "electricity", "bijli", "disconnect", "pan card", "aadhaar", "account will be", "final notice",
+    "customer care",
+})
 OTP_RE = re.compile(r"\b(otp|one[\s-]?time[\s-]?password|upi pin|\bpin\b|cvv|verification code|code received)\b",
                     re.IGNORECASE)
 CODE_RE = re.compile(r"(?<!\d)\d{4,8}(?!\d)")
@@ -157,7 +164,8 @@ def run(events: list[dict], *, timeline: list[dict] | None = None,
             brand = lookalike_brand(a.get("from_domain") or "")
             if brand:
                 email_flags.append(f"sender domain {a.get('from_domain')} imitates {brand.upper()}")
-        if len(words) >= 2 and has_hook or (email_flags and has_hook and words):
+        strong = any(w in STRONG_LURE_WORDS for w in words)
+        if (len(words) >= 2 and strong and has_hook) or (email_flags and has_hook and words):
             lure_events.append(ev)
             actor = _get(ev, "actor")
             if actor:

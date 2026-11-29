@@ -1,0 +1,12 @@
+Account Name       :,TEST USER
+Account Number     :,XXXXXXXX1234
+IFS Code           :,SBIN0001234
+
+Txn Date,Value Date,Description,Ref No./Cheque No.,Debit,Credit,Balance
+23 Aug 2026,23 Aug 2026,UPI/DR/484001249710/ZOMATO/HDFC/zomato@hdfcbank/Payment,TRANSFER,"899.00",,"83,311.50"
+24 Aug 2026,24 Aug 2026,UPI/CR/436744542806/EMPLOYER PAYROLL/ICIC/payroll@icici/Payment,TRANSFER,,"45,000.00","128,311.50"
+08 Sep 2026,08 Sep 2026,UPI/DR/407843069635/SWIGGY/YESB/swiggy@ybl/Payment,TRANSFER,"249.00",,"128,062.50"
+11 Sep 2026,11 Sep 2026,UPI/DR/481385949046/IRCTC/SBIN/irctc@sbi/Payment,TRANSFER,"120.00",,"127,942.50"
+13 Sep 2026,13 Sep 2026,UPI/DR/462417621248/SECURE REFUN/YESB/secure.refund40@ybl/Payment,TRANSFER,"24,999.00",,"102,943.50"
+
+**This is a computer generated statement.

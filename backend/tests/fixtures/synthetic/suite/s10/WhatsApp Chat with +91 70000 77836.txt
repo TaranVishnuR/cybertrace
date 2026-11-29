@@ -1,0 +1,12 @@
+20/09/2026, 19:18 - +91 70000 77836: Dear customer, refund for your cancelled order is approved. Customer care will help you receive it. Verify your account at https://refund-claim-desk.test/claim?o=33243
+20/09/2026, 19:20 - Rohit: Is this genuine? I did not get any notice before
+20/09/2026, 19:21 - +91 70000 77836: Sir/Madam this is final notice. Do it fast
+20/09/2026, 19:24 - Rohit: ok i opened the link and entered details
+20/09/2026, 19:25 - +91 70000 77836: Share the OTP received on your mobile to complete verification
+20/09/2026, 19:26 - Rohit: 557475
+20/09/2026, 19:29 - +91 70000 77836: Pay refundable verification fee to secure.refund17@paytm. It will be returned in 24 hrs
+20/09/2026, 19:35 - Rohit: Rs 19,500 got debited!! what is this
+21/09/2026, 09:09 - +91 70000 77836: Transaction failed due to server. Pay again from another bank to verify.team91@ibl for refund
+21/09/2026, 09:15 - Rohit: Rs 74,000 got debited!! what is this
+21/09/2026, 09:16 - +91 70000 77836: This message was deleted
+21/09/2026, 09:22 - Rohit: hello??

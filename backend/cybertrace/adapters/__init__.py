@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import ModuleType
 
-from . import bank_statement, email_eml, whatsapp
+from . import bank_statement, email_eml, screenshot, whatsapp
 from .common import DraftEvent, UnsupportedEvidence, read_text
 
 __all__ = ["DraftEvent", "UnsupportedEvidence", "select_adapter"]
@@ -23,8 +23,15 @@ def select_adapter(path: Path, original_name: str) -> ModuleType:
         if whatsapp.sniff(text):
             return whatsapp
         raise UnsupportedEvidence("text file is not a recognised WhatsApp chat export")
-    if ext in (".csv", ".xlsx"):
+    if ext in (".csv", ".xlsx", ".pdf"):
         if bank_statement.sniff(path):
             return bank_statement
+        if ext == ".pdf":
+            raise UnsupportedEvidence("no statement table found in the PDF (scanned PDFs are not supported yet)")
         raise UnsupportedEvidence("no statement header (date + debit/credit/amount columns) found")
+    if ext in (".png", ".jpg", ".jpeg"):
+        problem = screenshot.unavailable()
+        if problem:
+            raise UnsupportedEvidence(problem)
+        return screenshot
     raise UnsupportedEvidence(f"no parser for {ext} files yet")

@@ -1,0 +1,38 @@
+Received: from refund-claim-desk.test (refund-claim-desk.test [203.0.113.14])
+ by mx.mailhost.test with ESMTP id 236437; Fri, 13 Nov 2026 05:11:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=fail smtp.mailfrom=refund-claim-desk.test; dmarc=fail
+From: Customer Care <alerts@refund-claim-desk.test>
+To: Customer <victim@example.test>
+Reply-To: desk40@mailbox.test
+Subject: Your refund is approved
+Date: Fri, 13 Nov 2026 08:11:00 +0000
+Message-ID: <s03-826852@refund-claim-desk.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==s03-boundary=="
+
+--==s03-boundary==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Customer,
+
+Dear customer, refund for your cancelled order is approved. Customer care wil=
+l help you receive it. Verify your account at https://refund-claim-desk.test/=
+claim?o=3D28848
+
+For help call +91-9000078079.
+
+Regards,
+Customer Care
+
+--==s03-boundary==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>For help call +91-9000078079.</p><p>Regar=
+ds,</p><p>Customer Care</p><p>Click here: <a href=3D"https://refund-claim-des=
+k.test/claim?o=3D28848">Claim refund</a></p></body></html>
+
+--==s03-boundary==--

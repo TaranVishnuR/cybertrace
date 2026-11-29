@@ -1,0 +1,227 @@
+{
+  "case": "s06",
+  "summary": "lottery scam, 1 payee(s), chat=screenshot, statements=sbi_csv",
+  "synthetic": true,
+  "files": {
+    "fraud_chat": "fraud_chat_screenshot.png",
+    "sbi_csv": "sbi_statement.csv",
+    "friend_chat": "WhatsApp Chat - Fatima.txt"
+  },
+  "key_entities": [
+    {
+      "type": "phone",
+      "value": "+918000052316",
+      "appears_in": [
+        "WhatsApp Chat - Fatima.txt",
+        "fraud_chat_screenshot.png"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "medplus@ybl",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "swiggy@ybl",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "verify.team91@ybl",
+      "appears_in": [
+        "WhatsApp Chat - Fatima.txt",
+        "fraud_chat_screenshot.png",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "410596485939",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "444697775849",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "463509964195",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "467578066831",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "471377352324",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "475538369399",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "478208070032",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000052316",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "fraud_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team91@ybl",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "fraud_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team91@ybl",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team91@ybl",
+      "source_a": "fraud_chat_screenshot.png",
+      "source_b": "sbi_statement.csv"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-21T13:35:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message"
+    },
+    {
+      "step": 2,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-21T13:43:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 3,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-20T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 24,999 debited to verify.team91@ybl",
+      "amount": "24999.00",
+      "upi_ref": "463509964195",
+      "true_timestamp_utc": "2026-10-21T13:45:00+00:00"
+    },
+    {
+      "step": 4,
+      "file": "fraud_chat_screenshot.png",
+      "locator": {
+        "bubble": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-21T13:49:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat - Fatima.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-21T14:39:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "verify.team91@ybl"
+      ],
+      "total_loss": "24999.00"
+    }
+  },
+  "ocr_files": [
+    "fraud_chat_screenshot.png"
+  ],
+  "ocr_expected": {
+    "fraud_chat_screenshot.png": {
+      "bubbles": 6,
+      "times": [
+        "19:05",
+        "19:07",
+        "19:08",
+        "19:13",
+        "19:19",
+        "19:26"
+      ]
+    }
+  },
+  "notes": []
+}

@@ -1,4 +1,4 @@
-"""Bank / UPI account statement adapter (.csv and .xlsx).
+"""Bank / UPI account statement adapter (.csv, .xlsx and text-based .pdf).
 
 Indian bank exports put a preamble (account holder, account number, IFSC,
 period) above the real header row, and every bank names its columns
@@ -19,7 +19,13 @@ within the same day (Phase 3 handles this).
 
 Traceability: `text` is the narration cell. For CSV, locator gives the
 physical line numbers and character span of the row in the decoded file;
-for XLSX, the sheet name and row number.
+for XLSX, the sheet name and row number; for PDF, the page and table row.
+
+PDF notes: tables are read with pdfplumber. Text wrapped inside a cell is
+joined WITHOUT a space, because banks wrap long narrations mid-token and
+identifiers (UPI IDs, references) must stay intact; a counterparty name may
+lose a space as a result. Scanned (image-only) PDFs have no text layer and
+are reported as unsupported.
 """
 from __future__ import annotations
 
@@ -179,8 +185,35 @@ def _xlsx_rows(path: Path) -> tuple[list[tuple[list, dict]], str]:
         wb.close()
 
 
+def _pdf_rows(path: Path) -> tuple[list[tuple[list, dict]], str]:
+    try:
+        import pdfplumber
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("pdfplumber is not installed (pip install pdfplumber)") from exc
+    rows: list[tuple[list, dict]] = []
+    with pdfplumber.open(path) as pdf:
+        for pno, page in enumerate(pdf.pages, start=1):
+            tables = page.find_tables()
+            if pno == 1:
+                top = tables[0].bbox[1] if tables else page.height
+                above = page.crop((0, 0, page.width, top)).extract_text() or ""
+                for i, line in enumerate(above.splitlines(), start=1):
+                    key, sep, value = line.partition(":")
+                    rows.append(([key.strip(), value.strip()] if sep else [line.strip()],
+                                 {"page": pno, "preamble_line": i}))
+            for t in tables:
+                for rno, row in enumerate(t.extract(), start=1):
+                    rows.append(([(c or "").replace("\n", "") for c in row], {"page": pno, "row": rno}))
+    return rows, "pdf"
+
+
 def _rows(path: Path):
-    return _xlsx_rows(path) if path.suffix.lower() == ".xlsx" else _csv_rows(path)
+    suffix = path.suffix.lower()
+    if suffix == ".xlsx":
+        return _xlsx_rows(path)
+    if suffix == ".pdf":
+        return _pdf_rows(path)
+    return _csv_rows(path)
 
 
 def sniff(path: Path) -> bool:

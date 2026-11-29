@@ -46,16 +46,16 @@ def test_freeze_requests(case01):
     assert "19:15" in freeze[0]["when"][0] and "19:22" in freeze[0]["when"][0]
 
 
-def test_otp_is_masked_in_notes(case01):
-    _, pb = case01
-    note = stage(pb, "otp_shared")["notes"][0]
-    assert "482913" not in note and "48••••" in note
-
-
 def test_loss_notes_cover_both_amounts(case01):
     _, pb = case01
     notes = " ".join(stage(pb, "victim_reports")["notes"])
     assert "Rs 49,999.00" in notes and "Rs 25,000.00" in notes
+
+
+def test_otp_is_masked_in_notes(case01):
+    _, pb = case01
+    note = stage(pb, "otp_shared")["notes"][0]
+    assert "482913" not in note and "48••••" in note
 
 
 def test_every_stage_cites_existing_events(case01):

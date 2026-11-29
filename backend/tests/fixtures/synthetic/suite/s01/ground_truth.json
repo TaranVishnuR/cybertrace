@@ -1,0 +1,335 @@
+{
+  "case": "s01",
+  "summary": "kyc_sbi scam, 1 payee(s), chat=android12, statements=sbi_csv",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "WhatsApp Chat with +91 80000 87795.txt",
+    "sbi_csv": "sbi_statement.csv",
+    "friend_chat": "WhatsApp Chat - Fatima.txt"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@sbi-kyc-verify.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk40@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.173",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+918000087795",
+      "appears_in": [
+        "WhatsApp Chat - Fatima.txt",
+        "WhatsApp Chat with +91 80000 87795.txt",
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bigbasket@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "kyc.verify69@ybl",
+      "appears_in": [
+        "WhatsApp Chat - Fatima.txt",
+        "WhatsApp Chat with +91 80000 87795.txt",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "medplus@ybl",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "404003315321",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "405044881346",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "440523285554",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "453359714675",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "473613344650",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "479475002713",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "489217697668",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://sbi-kyc-verify.test/update?id=56264",
+      "appears_in": [
+        "WhatsApp Chat - Fatima.txt",
+        "WhatsApp Chat with +91 80000 87795.txt",
+        "alert_email.eml"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000087795",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "WhatsApp Chat with +91 80000 87795.txt"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000087795",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000087795",
+      "source_a": "WhatsApp Chat with +91 80000 87795.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify69@ybl",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "WhatsApp Chat with +91 80000 87795.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify69@ybl",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify69@ybl",
+      "source_a": "WhatsApp Chat with +91 80000 87795.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=56264",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "WhatsApp Chat with +91 80000 87795.txt"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=56264",
+      "source_a": "WhatsApp Chat - Fatima.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=56264",
+      "source_a": "WhatsApp Chat with +91 80000 87795.txt",
+      "source_b": "alert_email.eml"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-11-18T05:20:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:34:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:40:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:41:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:42:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:45:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 7,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-11-18T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 19,500 debited to kyc.verify69@ybl",
+      "amount": "19500.00",
+      "upi_ref": "404003315321",
+      "true_timestamp_utc": "2026-11-19T13:49:00+00:00"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T13:53:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 80000 87795.txt",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-11-19T13:54:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 10,
+      "file": "WhatsApp Chat - Fatima.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-19T14:49:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "kyc.verify69@ybl"
+      ],
+      "total_loss": "19500.00"
+    }
+  },
+  "ocr_files": [],
+  "ocr_expected": {},
+  "notes": []
+}

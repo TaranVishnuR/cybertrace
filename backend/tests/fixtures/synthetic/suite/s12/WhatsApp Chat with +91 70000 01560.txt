@@ -1,0 +1,14 @@
+[13/09/26, 7:06:00 PM] +91 70000 01560: Dear Customer,
+Your SBI account KYC is pending and will be BLOCKED today.
+Update immediately: https://sbi-kyc-verify.test/update?id=78493
+[13/09/26, 7:09:00 PM] +91 70000 01560: Sir/Madam this is final notice. Do it fast
+[13/09/26, 7:08:00 PM] Arjun: Is this genuine? I did not get any notice before
+[13/09/26, 7:12:00 PM] Arjun: ok i opened the link and entered details
+[13/09/26, 7:13:00 PM] +91 70000 01560: Share the OTP received on your mobile to complete verification
+[13/09/26, 7:14:00 PM] Arjun: 268612
+[13/09/26, 7:16:00 PM] +91 70000 01560: Pay refundable verification fee to claim.help74@axl. It will be returned in 24 hrs
+[13/09/26, 7:23:00 PM] Arjun: Rs 19,500 got debited!! what is this
+[13/09/26, 7:28:00 PM] +91 70000 01560: Transaction failed due to server. Pay again from another bank to secure.refund40@ybl for refund
+[13/09/26, 7:34:00 PM] Arjun: Rs 24,999 got debited!! what is this
+[13/09/26, 7:35:00 PM] +91 70000 01560: This message was deleted
+[13/09/26, 7:41:00 PM] Arjun: hello??

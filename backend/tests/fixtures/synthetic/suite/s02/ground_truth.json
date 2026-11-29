@@ -1,0 +1,318 @@
+{
+  "case": "s02",
+  "summary": "electricity scam, 2 payee(s), chat=android24, statements=icici_timed",
+  "synthetic": true,
+  "files": {
+    "fraud_chat": "WhatsApp Chat with +91 70000 99698.txt",
+    "icici_timed": "icici_statement.csv",
+    "friend_chat": "WhatsApp Chat - Ravi Kumar.txt"
+  },
+  "key_entities": [
+    {
+      "type": "phone",
+      "value": "+917000099698",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 99698.txt"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bigbasket@icici",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "claim.help62@okaxis",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 99698.txt",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "dmart@okhdfcbank",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "secure.refund57@paytm",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 99698.txt",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "413484111113",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "413876891703",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "419585707457",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "441031738851",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "458801173372",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "462158309138",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "464885314282",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "495328739005",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "495707022174",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://bijli-bill-update.test/pay?c=82822",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 99698.txt"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000099698",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 99698.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help62@okaxis",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 99698.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help62@okaxis",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help62@okaxis",
+      "source_a": "WhatsApp Chat with +91 70000 99698.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund57@paytm",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 99698.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund57@paytm",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund57@paytm",
+      "source_a": "WhatsApp Chat with +91 70000 99698.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://bijli-bill-update.test/pay?c=82822",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 99698.txt"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-25T13:48:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-25T13:54:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 3,
+      "file": "icici_statement.csv",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-25T13:58:00+00:00",
+      "time_precision": "minute",
+      "description": "Rs 74,000 debited to claim.help62@okaxis",
+      "amount": "74000.00",
+      "upi_ref": "413876891703"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-25T14:00:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-26T03:36:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 2"
+    },
+    {
+      "step": 6,
+      "file": "icici_statement.csv",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-26T03:40:00+00:00",
+      "time_precision": "minute",
+      "description": "Rs 15,000 debited to secure.refund57@paytm",
+      "amount": "15000.00",
+      "upi_ref": "458801173372"
+    },
+    {
+      "step": 7,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-26T03:44:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 70000 99698.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-10-26T03:45:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat - Ravi Kumar.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-26T04:48:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_gaps": [
+    {
+      "file": "WhatsApp Chat with +91 70000 99698.txt"
+    }
+  ],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "claim.help62@okaxis",
+        "secure.refund57@paytm"
+      ],
+      "total_loss": "89000.00"
+    }
+  },
+  "ocr_files": [],
+  "ocr_expected": {},
+  "notes": []
+}

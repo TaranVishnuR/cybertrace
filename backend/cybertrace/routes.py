@@ -16,7 +16,8 @@ from typing import Iterator
 
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi import Response
 from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -72,11 +73,6 @@ class NCRPComplaint(BaseModel):
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
-
-
-@app.get("/favicon.ico", include_in_schema=False)
-def favicon() -> Response:
-    return Response(status_code=204)
 
 
 @app.get("/cases")
@@ -212,3 +208,8 @@ PORTAL_HTML = Path(__file__).with_name("static") / "portal.html"
 def portal() -> HTMLResponse:
     """MOCK complaint portal for the demo (not a government website)."""
     return HTMLResponse(PORTAL_HTML.read_text(encoding="utf-8"))
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    return Response(status_code=204)

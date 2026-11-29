@@ -1,0 +1,14 @@
+Account Name       :,TEST USER
+Account Number     :,XXXXXXXX1234
+IFS Code           :,SBIN0001234
+
+Txn Date,Value Date,Description,Ref No./Cheque No.,Debit,Credit,Balance
+26 Oct 2026,26 Oct 2026,UPI/DR/405044881346/UBER/UTIB/uber@axisbank/Payment,TRANSFER,"249.00",,"83,961.50"
+26 Oct 2026,26 Oct 2026,UPI/DR/453359714675/MEDPLUS/YESB/medplus@ybl/Payment,TRANSFER,"1,250.00",,"82,711.50"
+30 Oct 2026,30 Oct 2026,UPI/CR/479475002713/EMPLOYER PAYROLL/ICIC/payroll@icici/Payment,TRANSFER,,"45,000.00","127,711.50"
+03 Nov 2026,03 Nov 2026,UPI/DR/440523285554/BIGBASKET/ICIC/bigbasket@icici/Payment,TRANSFER,"2,300.00",,"125,411.50"
+09 Nov 2026,09 Nov 2026,UPI/DR/473613344650/ZOMATO/HDFC/zomato@hdfcbank/Payment,TRANSFER,"120.00",,"125,291.50"
+13 Nov 2026,13 Nov 2026,UPI/DR/489217697668/UBER/UTIB/uber@axisbank/Payment,TRANSFER,"2,300.00",,"122,991.50"
+19 Nov 2026,19 Nov 2026,UPI/DR/404003315321/KYC VERIFY69/YESB/kyc.verify69@ybl/Payment,TRANSFER,"19,500.00",,"103,491.50"
+
+**This is a computer generated statement.

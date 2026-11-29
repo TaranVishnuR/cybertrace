@@ -1,0 +1,314 @@
+{
+  "case": "s04",
+  "summary": "kyc_hdfc scam, 1 payee(s), chat=us_mdy, statements=sbi_pdf",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "WhatsApp Chat with +91 80000 73247.txt",
+    "sbi_pdf": "sbi_statement.pdf",
+    "friend_chat": "WhatsApp Chat - Sneha.txt"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@hdfc-netbanking-kyc.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk74@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.123",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+918000073247",
+      "appears_in": [
+        "WhatsApp Chat - Sneha.txt",
+        "WhatsApp Chat with +91 80000 73247.txt",
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bigbasket@icici",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "claim.help79@ibl",
+      "appears_in": [
+        "WhatsApp Chat - Sneha.txt",
+        "WhatsApp Chat with +91 80000 73247.txt",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "dmart@okhdfcbank",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "404624663347",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "428483176656",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "432299420635",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "475288661306",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "499280870052",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://hdfc-netbanking-kyc.test/login?ref=70705",
+      "appears_in": [
+        "WhatsApp Chat - Sneha.txt",
+        "WhatsApp Chat with +91 80000 73247.txt",
+        "alert_email.eml"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000073247",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "WhatsApp Chat with +91 80000 73247.txt"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000073247",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000073247",
+      "source_a": "WhatsApp Chat with +91 80000 73247.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help79@ibl",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "WhatsApp Chat with +91 80000 73247.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help79@ibl",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help79@ibl",
+      "source_a": "WhatsApp Chat with +91 80000 73247.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://hdfc-netbanking-kyc.test/login?ref=70705",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "WhatsApp Chat with +91 80000 73247.txt"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://hdfc-netbanking-kyc.test/login?ref=70705",
+      "source_a": "WhatsApp Chat - Sneha.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://hdfc-netbanking-kyc.test/login?ref=70705",
+      "source_a": "WhatsApp Chat with +91 80000 73247.txt",
+      "source_b": "alert_email.eml"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-10-12T05:36:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:40:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:46:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:47:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:48:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:52:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 7,
+      "file": "sbi_statement.pdf",
+      "locator": {
+        "page": 1,
+        "row": 6
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-12T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 49,999 debited to claim.help79@ibl",
+      "amount": "49999.00",
+      "upi_ref": "499280870052",
+      "true_timestamp_utc": "2026-10-13T13:55:00+00:00"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-13T13:59:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 80000 73247.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-10-13T14:00:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster deletes a message"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "type": "timezone_mismatch",
+      "files": [
+        "WhatsApp Chat - Sneha.txt",
+        "WhatsApp Chat with +91 80000 73247.txt"
+      ]
+    }
+  ],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "claim.help79@ibl"
+      ],
+      "total_loss": "49999.00"
+    }
+  },
+  "ocr_files": [],
+  "ocr_expected": {},
+  "notes": [
+    "friend's phone exported in UTC; it contains a forwarded copy of the lure"
+  ]
+}

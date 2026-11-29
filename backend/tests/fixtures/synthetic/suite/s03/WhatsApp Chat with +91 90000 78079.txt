@@ -1,0 +1,12 @@
+[14/11/26, 7:13:00 PM] +91 90000 78079: Dear customer, refund for your cancelled order is approved. Customer care will help you receive it. Verify your account at https://refund-claim-desk.test/claim?o=28848
+[14/11/26, 7:15:00 PM] Arjun: Is this genuine? I did not get any notice before
+[14/11/26, 7:16:00 PM] +91 90000 78079: Sir/Madam this is final notice. Do it fast
+[14/11/26, 7:19:00 PM] Arjun: ok i opened the link and entered details
+[14/11/26, 7:20:00 PM] +91 90000 78079: Share the OTP received on your mobile to complete verification
+[14/11/26, 7:21:00 PM] Arjun: 142310
+[14/11/26, 7:26:00 PM] +91 90000 78079: Pay refundable verification fee to secure.refund71@paytm. It will be returned in 24 hrs
+[14/11/26, 7:32:00 PM] Arjun: Rs 15,000 got debited!! what is this
+[14/11/26, 7:35:00 PM] +91 90000 78079: Transaction failed due to server. Pay again from another bank to bill.desk26@ibl for refund
+[14/11/26, 7:41:00 PM] Arjun: Rs 74,000 got debited!! what is this
+[14/11/26, 7:42:00 PM] +91 90000 78079: This message was deleted
+[14/11/26, 7:48:00 PM] Arjun: hello??

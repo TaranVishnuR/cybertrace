@@ -1,0 +1,1516 @@
+{
+  "aggregate": {
+    "cases": 13,
+    "fraud_cases": 11,
+    "benign_cases": 2,
+    "files": 52,
+    "events": 303,
+    "links": {
+      "precision": 1.0,
+      "recall": 0.983,
+      "f1": 0.992,
+      "true_positives": 118,
+      "found": 118,
+      "expected": 120
+    },
+    "links_without_normalisation": {
+      "precision": 1.0,
+      "recall": 0.783,
+      "f1": 0.879,
+      "true_positives": 94,
+      "found": 94,
+      "expected": 120
+    },
+    "entity_recall_text_mean": 1.0,
+    "entity_recall_ocr_mean": 0.95,
+    "kendall_tau_mean": 1.0,
+    "kendall_tau_naive_mean": 0.717,
+    "kendall_tau_min": 1.0,
+    "windows": {
+      "count": 15,
+      "contain_true_time": 15,
+      "median_width_minutes": 6.0,
+      "max_width_minutes": 288.0
+    },
+    "conflicts": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "true_positives": 6,
+      "found": 6,
+      "expected": 6
+    },
+    "gaps": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "true_positives": 3,
+      "found": 3,
+      "expected": 3
+    },
+    "playbook_cases": {
+      "TP": 10,
+      "TN": 2
+    },
+    "playbook_payees": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positives": 17,
+      "expected": 17
+    },
+    "loss_exact": "10/10",
+    "traceability": {
+      "checked": 373,
+      "exact": 373,
+      "rate": 1.0
+    }
+  },
+  "ocr_robustness": {
+    "engine": "tesseract 5.3.4",
+    "rows": [
+      {
+        "condition": "original",
+        "enlarge_small_images": false,
+        "screenshots": 5,
+        "entity_recall": 0.947,
+        "entity_precision": 0.947,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 94.3
+      },
+      {
+        "condition": "original",
+        "enlarge_small_images": true,
+        "screenshots": 5,
+        "entity_recall": 0.947,
+        "entity_precision": 0.947,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 94.3
+      },
+      {
+        "condition": "downscale 60%",
+        "enlarge_small_images": false,
+        "screenshots": 5,
+        "entity_recall": 0.947,
+        "entity_precision": 0.947,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 93.7
+      },
+      {
+        "condition": "downscale 60%",
+        "enlarge_small_images": true,
+        "screenshots": 5,
+        "entity_recall": 0.842,
+        "entity_precision": 0.889,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 94.3
+      },
+      {
+        "condition": "downscale 45%",
+        "enlarge_small_images": false,
+        "screenshots": 5,
+        "entity_recall": 0.474,
+        "entity_precision": 0.75,
+        "bubble_count_exact": "0/5",
+        "times_recovered": 0.0,
+        "mean_ocr_confidence": 79.6
+      },
+      {
+        "condition": "downscale 45%",
+        "enlarge_small_images": true,
+        "screenshots": 5,
+        "entity_recall": 0.895,
+        "entity_precision": 0.944,
+        "bubble_count_exact": "4/5",
+        "times_recovered": 0.92,
+        "mean_ocr_confidence": 94.3
+      },
+      {
+        "condition": "JPEG quality 30",
+        "enlarge_small_images": false,
+        "screenshots": 5,
+        "entity_recall": 0.895,
+        "entity_precision": 0.895,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 94.4
+      },
+      {
+        "condition": "JPEG quality 30",
+        "enlarge_small_images": true,
+        "screenshots": 5,
+        "entity_recall": 0.895,
+        "entity_precision": 0.895,
+        "bubble_count_exact": "5/5",
+        "times_recovered": 1.0,
+        "mean_ocr_confidence": 94.4
+      },
+      {
+        "condition": "60% + JPEG 40 + blur",
+        "enlarge_small_images": false,
+        "screenshots": 5,
+        "entity_recall": 0.421,
+        "entity_precision": 0.727,
+        "bubble_count_exact": "0/5",
+        "times_recovered": 0.36,
+        "mean_ocr_confidence": 89.7
+      },
+      {
+        "condition": "60% + JPEG 40 + blur",
+        "enlarge_small_images": true,
+        "screenshots": 5,
+        "entity_recall": 0.632,
+        "entity_precision": 0.923,
+        "bubble_count_exact": "0/5",
+        "times_recovered": 0.6,
+        "mean_ocr_confidence": 93.2
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "synthetic-case01",
+      "events": 30,
+      "files": 5,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 12,
+        "found": 12,
+        "expected": 12,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 12,
+        "found": 12,
+        "expected": 12,
+        "missed": [],
+        "unexpected": []
+      },
+      "playbook": null,
+      "steps_matched": "12/12",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.576,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 49,999 debited to kyc.verify@ybl",
+          "contains_true_time": true,
+          "width_minutes": 7.0,
+          "window": "between 19:15 and 19:22 on 30 Oct 2026 (inferred)"
+        },
+        {
+          "step": 11,
+          "description": "Rs 25,000 debited to secure.refund@okaxis",
+          "contains_true_time": true,
+          "width_minutes": 133.3,
+          "window": "between 19:28 and 21:41 on 30 Oct 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 26,
+        "exact": 26,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 12,
+        "files": 5
+      }
+    },
+    {
+      "case": "s01",
+      "events": 22,
+      "files": 4,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 9,
+        "found": 9,
+        "expected": 9,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "true_positives": 6,
+        "found": 6,
+        "expected": 9,
+        "missed": [
+          [
+            "phone",
+            "+918000087795",
+            "WhatsApp Chat - Fatima.txt",
+            "WhatsApp Chat with +91 80000 87795.txt"
+          ],
+          [
+            "phone",
+            "+918000087795",
+            "WhatsApp Chat - Fatima.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+918000087795",
+            "WhatsApp Chat with +91 80000 87795.txt",
+            "alert_email.eml"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 1,
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "19500.00",
+        "expected_total_loss": "19500.00",
+        "loss_correct": true,
+        "stages_matched": "8/8"
+      },
+      "steps_matched": "10/10",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.778,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 19,500 debited to kyc.verify69@ybl",
+          "contains_true_time": true,
+          "width_minutes": 8.0,
+          "window": "between 19:15 and 19:23 on 19 Nov 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 24,
+        "exact": 24,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 9,
+        "files": 4
+      }
+    },
+    {
+      "case": "s02",
+      "events": 22,
+      "files": 3,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 8,
+        "found": 8,
+        "expected": 8,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.933,
+        "true_positives": 7,
+        "found": 7,
+        "expected": 8,
+        "missed": [
+          [
+            "phone",
+            "+917000099698",
+            "WhatsApp Chat - Ravi Kumar.txt",
+            "WhatsApp Chat with +91 70000 99698.txt"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 2,
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "89000.00",
+        "expected_total_loss": "89000.00",
+        "loss_correct": true,
+        "stages_matched": "6/8"
+      },
+      "steps_matched": "9/9",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 1.0,
+      "date_only_windows": [],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 25,
+        "exact": 25,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 9,
+        "files": 3
+      }
+    },
+    {
+      "case": "s03",
+      "events": 31,
+      "files": 5,
+      "links": {
+        "precision": 1.0,
+        "recall": 0.867,
+        "f1": 0.929,
+        "true_positives": 13,
+        "found": 13,
+        "expected": 15,
+        "missed": [
+          [
+            "url",
+            "https://refund-claim-desk.test/claim?o=28848",
+            "WhatsApp Chat with +91 90000 78079.txt",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "url",
+            "https://refund-claim-desk.test/claim?o=28848",
+            "alert_email.eml",
+            "friend_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "entity_recall": 0.977,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": 0.75,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "true_positives": 10,
+        "found": 10,
+        "expected": 15,
+        "missed": [
+          [
+            "phone",
+            "+919000078079",
+            "WhatsApp Chat with +91 90000 78079.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+919000078079",
+            "WhatsApp Chat with +91 90000 78079.txt",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "phone",
+            "+919000078079",
+            "alert_email.eml",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "url",
+            "https://refund-claim-desk.test/claim?o=28848",
+            "WhatsApp Chat with +91 90000 78079.txt",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "url",
+            "https://refund-claim-desk.test/claim?o=28848",
+            "alert_email.eml",
+            "friend_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 2,
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "89000.00",
+        "expected_total_loss": "89000.00",
+        "loss_correct": true,
+        "stages_matched": "8/8"
+      },
+      "steps_matched": "13/13",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.692,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 15,000 debited to secure.refund71@paytm",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 19:26 and 19:32 on 14 Nov 2026 (inferred)"
+        },
+        {
+          "step": 10,
+          "description": "Rs 74,000 debited to bill.desk26@ibl",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 19:35 and 19:41 on 14 Nov 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 47,
+        "exact": 47,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 11,
+        "files": 5
+      }
+    },
+    {
+      "case": "s04",
+      "events": 21,
+      "files": 4,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 9,
+        "found": 9,
+        "expected": 9,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "true_positives": 6,
+        "found": 6,
+        "expected": 9,
+        "missed": [
+          [
+            "phone",
+            "+918000073247",
+            "WhatsApp Chat - Sneha.txt",
+            "WhatsApp Chat with +91 80000 73247.txt"
+          ],
+          [
+            "phone",
+            "+918000073247",
+            "WhatsApp Chat - Sneha.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+918000073247",
+            "WhatsApp Chat with +91 80000 73247.txt",
+            "alert_email.eml"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 1,
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "49999.00",
+        "expected_total_loss": "49999.00",
+        "loss_correct": true,
+        "stages_matched": "6/8"
+      },
+      "steps_matched": "9/9",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.722,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 49,999 debited to claim.help79@ibl",
+          "contains_true_time": true,
+          "width_minutes": 7.0,
+          "window": "between 19:22 and 19:29 on 13 Oct 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 21,
+        "exact": 21,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 10,
+        "files": 4
+      }
+    },
+    {
+      "case": "s05",
+      "events": 23,
+      "files": 4,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 12,
+        "found": 12,
+        "expected": 12,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": 1.0,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857,
+        "true_positives": 9,
+        "found": 9,
+        "expected": 12,
+        "missed": [
+          [
+            "phone",
+            "+918000013937",
+            "WhatsApp Chat with +91 80000 13937.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+918000013937",
+            "WhatsApp Chat with +91 80000 13937.txt",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "phone",
+            "+918000013937",
+            "alert_email.eml",
+            "friend_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 2,
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "34998.00",
+        "expected_total_loss": "34998.00",
+        "loss_correct": true,
+        "stages_matched": "7/8"
+      },
+      "steps_matched": "11/11",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.564,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 24,999 debited to bill.desk29@axl",
+          "contains_true_time": true,
+          "width_minutes": 288.0,
+          "window": "between 19:12 and 24:00 on 16 Nov 2026 (inferred)"
+        },
+        {
+          "step": 9,
+          "description": "Rs 9,999 debited to kyc.verify89@ybl",
+          "contains_true_time": true,
+          "width_minutes": 280.0,
+          "window": "between 19:20 and 24:00 on 16 Nov 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 24,
+        "exact": 24,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 11,
+        "files": 4
+      }
+    },
+    {
+      "case": "s06",
+      "events": 17,
+      "files": 3,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 4,
+        "found": 4,
+        "expected": 4,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": 1.0,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857,
+        "true_positives": 3,
+        "found": 3,
+        "expected": 4,
+        "missed": [
+          [
+            "phone",
+            "+918000052316",
+            "WhatsApp Chat - Fatima.txt",
+            "fraud_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 1,
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "24999.00",
+        "expected_total_loss": "24999.00",
+        "loss_correct": true,
+        "stages_matched": "4/8"
+      },
+      "steps_matched": "5/5",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.6,
+      "date_only_windows": [
+        {
+          "step": 3,
+          "description": "Rs 24,999 debited to verify.team91@ybl",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 19:13 and 19:19 on 21 Oct 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 18,
+        "exact": 18,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 6,
+        "files": 3
+      }
+    },
+    {
+      "case": "s07",
+      "events": 33,
+      "files": 5,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 18,
+        "found": 18,
+        "expected": 18,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": 1.0,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.833,
+        "f1": 0.909,
+        "true_positives": 15,
+        "found": 15,
+        "expected": 18,
+        "missed": [
+          [
+            "phone",
+            "+918000007319",
+            "WhatsApp Chat with +91 80000 07319.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+918000007319",
+            "WhatsApp Chat with +91 80000 07319.txt",
+            "friend_chat_screenshot.png"
+          ],
+          [
+            "phone",
+            "+918000007319",
+            "alert_email.eml",
+            "friend_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 3,
+          "found": 3,
+          "expected": 3,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "113999.00",
+        "expected_total_loss": "113999.00",
+        "loss_correct": true,
+        "stages_matched": "8/8"
+      },
+      "steps_matched": "16/16",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.867,
+      "date_only_windows": [
+        {
+          "step": 10,
+          "description": "Rs 24,999 debited to verify.team10@paytm",
+          "contains_true_time": true,
+          "width_minutes": 5.0,
+          "window": "between 19:21 and 19:26 on 22 Sep 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 47,
+        "exact": 47,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 15,
+        "files": 5
+      }
+    },
+    {
+      "case": "s08",
+      "events": 13,
+      "files": 3,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": false,
+        "matched": false,
+        "confidence": "low",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 0,
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "0.00",
+        "expected_total_loss": "0.00",
+        "loss_correct": null,
+        "stages_matched": "0/8"
+      },
+      "steps_matched": "0/0",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 1.0,
+      "date_only_windows": [],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 19,
+        "exact": 19,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 2,
+        "files": 2
+      }
+    },
+    {
+      "case": "s09",
+      "events": 16,
+      "files": 3,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": false,
+        "matched": false,
+        "confidence": "low",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 0,
+          "found": 0,
+          "expected": 0,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "0.00",
+        "expected_total_loss": "0.00",
+        "loss_correct": null,
+        "stages_matched": "0/8"
+      },
+      "steps_matched": "0/0",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 1.0,
+      "date_only_windows": [],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 20,
+        "exact": 20,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 2,
+        "files": 2
+      }
+    },
+    {
+      "case": "s10",
+      "events": 29,
+      "files": 5,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 14,
+        "found": 14,
+        "expected": 14,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.786,
+        "f1": 0.88,
+        "true_positives": 11,
+        "found": 11,
+        "expected": 14,
+        "missed": [
+          [
+            "phone",
+            "+917000077836",
+            "WhatsApp Chat - Vikram.txt",
+            "WhatsApp Chat with +91 70000 77836.txt"
+          ],
+          [
+            "phone",
+            "+917000077836",
+            "WhatsApp Chat - Vikram.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+917000077836",
+            "WhatsApp Chat with +91 70000 77836.txt",
+            "alert_email.eml"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 2,
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "93500.00",
+        "expected_total_loss": "93500.00",
+        "loss_correct": true,
+        "stages_matched": "6/8"
+      },
+      "steps_matched": "12/12",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.818,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 19,500 debited to secure.refund17@paytm",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 19:29 and 19:35 on 20 Sep 2026 (inferred)"
+        },
+        {
+          "step": 10,
+          "description": "Rs 74,000 debited to verify.team91@ibl",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 09:09 and 09:15 on 21 Sep 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 2,
+        "found": 2,
+        "expected": 2,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 2,
+        "found": 2,
+        "expected": 2,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 40,
+        "exact": 40,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 14,
+        "files": 5
+      }
+    },
+    {
+      "case": "s11",
+      "events": 15,
+      "files": 3,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 3,
+        "found": 3,
+        "expected": 3,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": 1.0,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.667,
+        "f1": 0.8,
+        "true_positives": 2,
+        "found": 2,
+        "expected": 3,
+        "missed": [
+          [
+            "phone",
+            "+919000058340",
+            "alert_email.eml",
+            "fraud_chat_screenshot.png"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 1,
+          "found": 1,
+          "expected": 1,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "15000.00",
+        "expected_total_loss": "15000.00",
+        "loss_correct": true,
+        "stages_matched": "5/8"
+      },
+      "steps_matched": "5/5",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.6,
+      "date_only_windows": [
+        {
+          "step": 4,
+          "description": "Rs 15,000 debited to kyc.verify94@ibl",
+          "contains_true_time": true,
+          "width_minutes": 5.0,
+          "window": "between 19:25 and 19:30 on 26 Sep 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 23,
+        "exact": 23,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 5,
+        "files": 3
+      }
+    },
+    {
+      "case": "s12",
+      "events": 31,
+      "files": 5,
+      "links": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 14,
+        "found": 14,
+        "expected": 14,
+        "missed": [],
+        "unexpected": []
+      },
+      "entity_recall": 1.0,
+      "entity_recall_text": 1.0,
+      "entity_recall_ocr": null,
+      "links_without_normalisation": {
+        "precision": 1.0,
+        "recall": 0.786,
+        "f1": 0.88,
+        "true_positives": 11,
+        "found": 11,
+        "expected": 14,
+        "missed": [
+          [
+            "phone",
+            "+917000001560",
+            "WhatsApp Chat - Ravi Kumar.txt",
+            "WhatsApp Chat with +91 70000 01560.txt"
+          ],
+          [
+            "phone",
+            "+917000001560",
+            "WhatsApp Chat - Ravi Kumar.txt",
+            "alert_email.eml"
+          ],
+          [
+            "phone",
+            "+917000001560",
+            "WhatsApp Chat with +91 70000 01560.txt",
+            "alert_email.eml"
+          ]
+        ],
+        "unexpected": []
+      },
+      "playbook": {
+        "expected_match": true,
+        "matched": true,
+        "confidence": "high",
+        "correct": true,
+        "payees": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_positives": 2,
+          "found": 2,
+          "expected": 2,
+          "missed": [],
+          "unexpected": []
+        },
+        "total_loss": "44499.00",
+        "expected_total_loss": "44499.00",
+        "loss_correct": true,
+        "stages_matched": "8/8"
+      },
+      "steps_matched": "13/13",
+      "timeline_kendall_tau": 1.0,
+      "timeline_kendall_tau_naive_baseline": 0.667,
+      "date_only_windows": [
+        {
+          "step": 7,
+          "description": "Rs 19,500 debited to claim.help74@axl",
+          "contains_true_time": true,
+          "width_minutes": 7.0,
+          "window": "between 19:16 and 19:23 on 13 Sep 2026 (inferred)"
+        },
+        {
+          "step": 10,
+          "description": "Rs 24,999 debited to secure.refund40@ybl",
+          "contains_true_time": true,
+          "width_minutes": 6.0,
+          "window": "between 19:28 and 19:34 on 13 Sep 2026 (inferred)"
+        }
+      ],
+      "conflicts": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1,
+        "found": 1,
+        "expected": 1,
+        "missed": [],
+        "unexpected": []
+      },
+      "gaps": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 0,
+        "found": 0,
+        "expected": 0,
+        "missed": [],
+        "unexpected": []
+      },
+      "traceability": {
+        "checked": 39,
+        "exact": 39,
+        "rate": 1.0,
+        "failures": []
+      },
+      "largest_cluster": {
+        "events": 11,
+        "files": 5
+      }
+    }
+  ]
+}

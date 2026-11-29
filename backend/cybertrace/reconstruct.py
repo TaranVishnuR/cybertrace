@@ -22,9 +22,12 @@ On top of the plain chronological order from timeline.py this adds:
      * email_date_after_received / email_sent_long_before_received
      * transaction_date_mismatch: same UPI reference, different dates
      * timezone_mismatch: identical message text in two files, offset by a
-       whole number of half-hours (e.g. +5:30 suggests one export is UTC)
+       whole number of half-hours (e.g. +5:30 suggests one export is UTC).
+       Because a forwarded copy cannot exist before the original, the file
+       showing the copy EARLIER is the one whose clock is behind: its timed
+       events are shifted for analysis (labelled "clock corrected"; the
+       original timestamps are kept).
      * future_timestamp: event dated after the evidence was received
-     * window_anchors_inverted: the "not after" anchor precedes "not before"
 
 Times are UTC internally and displayed in IST.
 """
@@ -33,6 +36,7 @@ from __future__ import annotations
 import re
 import statistics
 from collections import defaultdict
+from itertools import combinations
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Iterable
@@ -115,13 +119,11 @@ def _window_for(ev: Any, timed: list[tuple[datetime, Any]], tz: ZoneInfo) -> dic
         amount = Decimal(str(_attrs(ev).get("amount"))) if _attrs(ev).get("amount") else None
     except InvalidOperation:
         pass
-    inverted = None
     if amount is not None:
         for t, other in same_day:
             if mentions_amount(_text(other), amount):
                 if lower is not None and t < lower:
-                    inverted = (t, other)
-                    continue
+                    continue  # mentioned before the payee was known, e.g. "my share was 850"
                 upper = t
                 basis.append({"bound": "not_after", "event_id": str(_get(other, "event_id")),
                               "at_utc": t.isoformat(),
@@ -136,7 +138,7 @@ def _window_for(ev: Any, timed: list[tuple[datetime, Any]], tz: ZoneInfo) -> dic
     else:
         display = f"some time on {local.strftime('%d %b %Y')} (date only)"
     return {"window_start_utc": w_start.isoformat(), "window_end_utc": w_end.isoformat(),
-            "window_display": display, "window_basis": basis, "_inverted": inverted}
+            "window_display": display, "window_basis": basis}
 
 
 # -------------------------------------------------------------------- gaps
@@ -184,7 +186,7 @@ def find_conflicts(events: list, timed: list[tuple[datetime, Any]], tz: ZoneInfo
         (_, t1, e1), (_, t2, e2) = a, b
         if _precision(e1) == "date" or _precision(e2) == "date":
             return t2.astimezone(tz).date() < t1.astimezone(tz).date()  # day level only
-        return t2 < t1 - tol
+        return t2 < t1  # same device clock within one file: no tolerance needed
 
     for src, items in by_src.items():
         items.sort(key=lambda x: x[0])
@@ -233,24 +235,6 @@ def find_conflicts(events: list, timed: list[tuple[datetime, Any]], tz: ZoneInfo
                         "reason": f"UPI reference {ref} has different dates in {', '.join(sorted(srcs))}: "
                                   f"{', '.join(d.strftime('%d %b %Y') for d in sorted(days))}"})
 
-    # identical message text in two files offset by whole half-hours -> time zone problem
-    by_text = defaultdict(list)
-    for t, ev in timed:
-        txt = " ".join(_text(ev).split()).casefold()
-        if len(txt) >= 25 and _get(ev, "action") == "message":
-            by_text[txt].append((t, ev))
-    for txt, items in by_text.items():
-        for (t1, e1), (t2, e2) in zip(items, items[1:]):
-            if _source_of(e1) == _source_of(e2):
-                continue
-            diff = abs((t2 - t1).total_seconds()) / 60
-            half_hours = round(diff / 30)
-            if half_hours >= 1 and abs(diff - half_hours * 30) <= 2:
-                out.append({"type": "timezone_mismatch", "severity": "warning",
-                            "event_ids": [str(_get(e1, "event_id")), str(_get(e2, "event_id"))],
-                            "reason": f"The same message appears in {_source_of(e1)} and {_source_of(e2)} "
-                                      f"{diff / 60:.1f} h apart; one export may use a different time zone"})
-
     # dated after the evidence was received
     for ev in events:
         rec = (received_at or {}).get(str(_get(ev, "evidence_id")))
@@ -260,6 +244,63 @@ def find_conflicts(events: list, timed: list[tuple[datetime, Any]], tz: ZoneInfo
                         "event_ids": [str(_get(ev, "event_id"))],
                         "reason": f"Event time {_fmt(t, tz)} is after the evidence file was received; "
                                   f"wrong device clock or time zone"})
+    return out
+
+
+# ------------------------------------------------------------ clock offsets
+def detect_clock_offsets(events: list, tz: ZoneInfo) -> tuple[dict[str, timedelta], list[dict]]:
+    """Find files whose clock is off by whole half-hours, using messages that
+    appear in two files (forwarded copies). Returns ({source: correction}, conflicts)."""
+    by_text = defaultdict(list)
+    for ev in events:
+        t = _utc(ev)
+        if t is None or _precision(ev) == "date" or _get(ev, "action") != "message":
+            continue
+        txt = " ".join(_text(ev).split()).casefold()
+        if len(txt) >= 25:
+            by_text[txt].append((t, ev))
+    corrections: dict[str, timedelta] = {}
+    conflicts = []
+    seen = set()
+    for items in by_text.values():
+        items.sort(key=lambda x: x[0])
+        for (t1, e1), (t2, e2) in combinations(items, 2):
+            s1, s2 = _source_of(e1), _source_of(e2)
+            if s1 == s2 or (s1, s2) in seen:
+                continue
+            diff = (t2 - t1).total_seconds() / 60
+            half_hours = round(diff / 30)
+            if half_hours < 1 or abs(diff - half_hours * 30) > 2:
+                continue
+            seen.add((s1, s2))
+            # Which one is the copy? The original is the earlier message in a file where
+            # someone else sent it; a forward cannot precede its original. The file that
+            # shows the message earlier (t1) is therefore the one whose clock is behind.
+            behind = s1
+            delta = timedelta(minutes=half_hours * 30)
+            corrections.setdefault(behind, delta)
+            h, m = divmod(half_hours * 30, 60)
+            conflicts.append({
+                "type": "timezone_mismatch", "severity": "warning",
+                "event_ids": [str(_get(e1, "event_id")), str(_get(e2, "event_id"))],
+                "correction": {"source": behind, "minutes": half_hours * 30},
+                "reason": f"The same message appears in {s1} and {s2} {diff / 60:.1f} h apart. A forwarded copy "
+                          f"cannot precede the original, so {behind}'s clock looks {h}:{m:02d} h behind "
+                          f"(e.g. exported in UTC); its times are corrected by +{h}:{m:02d} for analysis"})
+    return corrections, conflicts
+
+
+def _apply_corrections(events: list, corrections: dict[str, timedelta]) -> list:
+    if not corrections:
+        return events
+    out = []
+    for ev in events:
+        delta = corrections.get(_source_of(ev))
+        t = _utc(ev)
+        if delta and t is not None and _precision(ev) != "date" and isinstance(ev, dict):
+            ev = {**ev, "timestamp_utc": (t + delta).isoformat(),
+                  "attributes": {**_attrs(ev), "clock_correction_minutes": int(delta.total_seconds() // 60)}}
+        out.append(ev)
     return out
 
 
@@ -279,10 +320,12 @@ def reconstruct_timeline(
     unparsed = [{"event_id": str(_get(e, "event_id")), "timestamp_original": _get(e, "timestamp_original"),
                  "reason": "timestamp missing or not understood"} for e in events if _utc(e) is None]
     dated = [e for e in events if _utc(e) is not None]
+    corrections, tz_conflicts = detect_clock_offsets(dated, tz)
+    dated = _apply_corrections(dated, corrections)
     timed = sorted(((_utc(e), e) for e in dated if _precision(e) != "date"),
                    key=lambda x: (x[0], str(_get(x[1], "event_id"))))
 
-    rows, conflicts = [], []
+    rows, conflicts = [], list(tz_conflicts)
     for ev in dated:
         t = _utc(ev)
         precision = _precision(ev)
@@ -299,11 +342,6 @@ def reconstruct_timeline(
         }
         if precision == "date":
             w = _window_for(ev, timed, tz)
-            if w.pop("_inverted"):
-                conflicts.append({"type": "window_anchors_inverted", "severity": "info",
-                                  "event_ids": [row["event_id"]],
-                                  "reason": "the amount is mentioned before the payee identifier first "
-                                            "appears; the mention may refer to a different payment"})
             row.update(w)
             row["timestamp_display"] = w["window_display"]
             sort_at = datetime.fromisoformat(w["window_start_utc"])
@@ -312,6 +350,10 @@ def reconstruct_timeline(
                         "window_basis": []})
             row["timestamp_display"] = t.astimezone(tz).strftime(
                 "%d %b %Y, %H:%M:%S %Z" if precision == "second" else "%d %b %Y, %H:%M %Z")
+            corr = _attrs(ev).get("clock_correction_minutes")
+            if corr:
+                row["clock_correction_minutes"] = corr
+                row["timestamp_display"] += f" (clock corrected +{corr // 60}:{corr % 60:02d})"
             sort_at = t
         row["_sort"] = (sort_at, 1 if precision == "date" else 0, row["event_id"])
         rows.append(row)

@@ -1,0 +1,167 @@
+{
+  "case": "s09",
+  "summary": "benign: ordinary family chat, statement and newsletter (tricky: urgent wording, links and UPI requests)",
+  "synthetic": true,
+  "files": {
+    "email": "newsletter.eml",
+    "chat": "WhatsApp Chat with Priya.txt",
+    "sbi_csv": "sbi_statement.csv"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "news@shop-offers.test",
+      "appears_in": [
+        "newsletter.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "newsletter.eml"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "198.51.100.20",
+      "appears_in": [
+        "newsletter.eml"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "priya.s@okicici",
+      "appears_in": [
+        "WhatsApp Chat with Priya.txt",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "rajstores@oksbi",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "swiggy@ybl",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "403863865165",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "436152789310",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "458632894951",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "467967038121",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "471608748654",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "499344839141",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "499443504285",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://appstore.test/app/91",
+      "appears_in": [
+        "WhatsApp Chat with Priya.txt"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://shop-offers.test/sale",
+      "appears_in": [
+        "newsletter.eml"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://videos.test/watch?v=abc12",
+      "appears_in": [
+        "WhatsApp Chat with Priya.txt"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "upi",
+      "entity_value": "priya.s@okicici",
+      "source_a": "WhatsApp Chat with Priya.txt",
+      "source_b": "sbi_statement.csv"
+    }
+  ],
+  "story_steps": [],
+  "expected_conflicts": [],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": false,
+      "payees": [],
+      "total_loss": "0.00"
+    }
+  },
+  "ocr_files": [],
+  "ocr_expected": {},
+  "notes": []
+}

@@ -1,0 +1,494 @@
+{
+  "case": "s12",
+  "summary": "kyc_sbi scam, 2 payee(s), chat=ios, statements=sbi_pdf+sbi_csv",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "WhatsApp Chat with +91 70000 01560.txt",
+    "sbi_pdf": "sbi_statement.pdf",
+    "sbi_csv": "sbi_statement.csv",
+    "friend_chat": "WhatsApp Chat - Ravi Kumar.txt"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@sbi-kyc-verify.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk19@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.151",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+917000001560",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 01560.txt",
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bigbasket@icici",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "claim.help74@axl",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 01560.txt",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "irctc@sbi",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "medplus@ybl",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "sbi_statement.csv",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "rajstores@oksbi",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "secure.refund40@ybl",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 01560.txt",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "swiggy@ybl",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "405687033908",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "406457222659",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "407843069635",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "421913308166",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "428551037643",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "436744542806",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "438418854268",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "462417621248",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "470071788087",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "474059087398",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "481385949046",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "484001249710",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "496334541280",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://sbi-kyc-verify.test/update?id=78493",
+      "appears_in": [
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "WhatsApp Chat with +91 70000 01560.txt",
+        "alert_email.eml"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000001560",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 01560.txt"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000001560",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000001560",
+      "source_a": "WhatsApp Chat with +91 70000 01560.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help74@axl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 01560.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help74@axl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "claim.help74@axl",
+      "source_a": "WhatsApp Chat with +91 70000 01560.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "payroll@icici",
+      "source_a": "sbi_statement.csv",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "rajstores@oksbi",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund40@ybl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 01560.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund40@ybl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund40@ybl",
+      "source_a": "WhatsApp Chat with +91 70000 01560.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=78493",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 01560.txt"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=78493",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=78493",
+      "source_a": "WhatsApp Chat with +91 70000 01560.txt",
+      "source_b": "alert_email.eml"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-09-12T05:24:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:36:00+00:00",
+      "time_precision": "second",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:42:00+00:00",
+      "time_precision": "second",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:43:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:44:00+00:00",
+      "time_precision": "second",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:46:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 7,
+      "file": "sbi_statement.pdf",
+      "locator": {
+        "page": 1,
+        "row": 9
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-12T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 19,500 debited to claim.help74@axl",
+      "amount": "19500.00",
+      "upi_ref": "421913308166",
+      "true_timestamp_utc": "2026-09-13T13:50:00+00:00"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:53:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T13:58:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 2"
+    },
+    {
+      "step": 10,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-12T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 24,999 debited to secure.refund40@ybl",
+      "amount": "24999.00",
+      "upi_ref": "462417621248",
+      "true_timestamp_utc": "2026-09-13T14:00:00+00:00"
+    },
+    {
+      "step": 11,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T14:04:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 12,
+      "file": "WhatsApp Chat with +91 70000 01560.txt",
+      "locator": {
+        "line_start": 13
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-09-13T14:05:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 13,
+      "file": "WhatsApp Chat - Ravi Kumar.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-13T15:38:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "type": "out_of_order",
+      "files": [
+        "WhatsApp Chat with +91 70000 01560.txt"
+      ]
+    }
+  ],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "claim.help74@axl",
+        "secure.refund40@ybl"
+      ],
+      "total_loss": "44499.00"
+    }
+  },
+  "ocr_files": [],
+  "ocr_expected": {},
+  "notes": [
+    "WhatsApp Chat with +91 70000 01560.txt: two lines swapped (edited export)"
+  ]
+}

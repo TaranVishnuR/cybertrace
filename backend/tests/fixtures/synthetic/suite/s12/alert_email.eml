@@ -1,0 +1,36 @@
+Received: from sbi-kyc-verify.test (sbi-kyc-verify.test [203.0.113.151]) by
+ mx.mailhost.test with ESMTP id 706460; Sat, 12 Sep 2026 05:24:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=fail smtp.mailfrom=sbi-kyc-verify.test; dmarc=fail
+From: SBI Alerts <alerts@sbi-kyc-verify.test>
+To: Customer <victim@example.test>
+Reply-To: desk19@mailbox.test
+Subject: URGENT: Your SBI account KYC is suspended
+Date: Sat, 12 Sep 2026 05:24:00 +0000
+Message-ID: <s12-516134@sbi-kyc-verify.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==s12-boundary=="
+
+--==s12-boundary==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+Update immediately: https://sbi-kyc-verify.test/update?id=78493
+
+For help call +91-7000001560.
+
+Regards,
+SBI Alerts
+
+--==s12-boundary==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>For help call +91-7000001560.</p><p>Regar=
+ds,</p><p>SBI Alerts</p><p>Click here: <a href=3D"https://sbi-kyc-verify.test=
+/update?id=3D78493">https://www.onlinesbi.sbi/kyc</a></p></body></html>
+
+--==s12-boundary==--

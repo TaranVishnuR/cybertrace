@@ -1,0 +1,534 @@
+{
+  "case": "s03",
+  "summary": "refund scam, 2 payee(s), chat=ios, statements=hdfc_xlsx+sbi_pdf",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "WhatsApp Chat with +91 90000 78079.txt",
+    "hdfc_xlsx": "hdfc_statement.xlsx",
+    "sbi_pdf": "sbi_statement.pdf",
+    "friend_chat": "friend_chat_screenshot.png"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@refund-claim-desk.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk40@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "HDFC0000222",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "ICIC0000789",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "PYTM0123456",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "UTIB0000123",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "YESB0000001",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.14",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+919000078079",
+      "appears_in": [
+        "WhatsApp Chat with +91 90000 78079.txt",
+        "alert_email.eml",
+        "friend_chat_screenshot.png"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bill.desk26@ibl",
+      "appears_in": [
+        "WhatsApp Chat with +91 90000 78079.txt",
+        "friend_chat_screenshot.png",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "irctc@sbi",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "medplus@ybl",
+      "appears_in": [
+        "hdfc_statement.xlsx",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "hdfc_statement.xlsx",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "secure.refund71@paytm",
+      "appears_in": [
+        "WhatsApp Chat with +91 90000 78079.txt",
+        "friend_chat_screenshot.png",
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "zomato@hdfcbank",
+      "appears_in": [
+        "hdfc_statement.xlsx",
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "403219113030",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "418408886411",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "419410396644",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "420116170740",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "437567243680",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "447334206415",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "453817592893",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "459429630029",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "461431801235",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "461762377208",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "465015861629",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "469463967059",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "477570731654",
+      "appears_in": [
+        "sbi_statement.pdf"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "496201495608",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://refund-claim-desk.test/claim?o=28848",
+      "appears_in": [
+        "WhatsApp Chat with +91 90000 78079.txt",
+        "alert_email.eml",
+        "friend_chat_screenshot.png"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+919000078079",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+919000078079",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+919000078079",
+      "source_a": "alert_email.eml",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk26@ibl",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk26@ibl",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk26@ibl",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "medplus@ybl",
+      "source_a": "hdfc_statement.xlsx",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "payroll@icici",
+      "source_a": "hdfc_statement.xlsx",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund71@paytm",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund71@paytm",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "hdfc_statement.xlsx"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund71@paytm",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "hdfc_statement.xlsx"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "zomato@hdfcbank",
+      "source_a": "hdfc_statement.xlsx",
+      "source_b": "sbi_statement.pdf"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://refund-claim-desk.test/claim?o=28848",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://refund-claim-desk.test/claim?o=28848",
+      "source_a": "WhatsApp Chat with +91 90000 78079.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://refund-claim-desk.test/claim?o=28848",
+      "source_a": "alert_email.eml",
+      "source_b": "friend_chat_screenshot.png"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-11-13T08:11:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T13:43:00+00:00",
+      "time_precision": "second",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T13:49:00+00:00",
+      "time_precision": "second",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T13:50:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T13:51:00+00:00",
+      "time_precision": "second",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T13:56:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 7,
+      "file": "hdfc_statement.xlsx",
+      "locator": {
+        "row": 12
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-11-13T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 15,000 debited to secure.refund71@paytm",
+      "amount": "15000.00",
+      "upi_ref": "447334206415",
+      "true_timestamp_utc": "2026-11-14T13:58:00+00:00"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T14:02:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T14:05:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 2"
+    },
+    {
+      "step": 10,
+      "file": "sbi_statement.pdf",
+      "locator": {
+        "page": 1,
+        "row": 8
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-11-13T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 74,000 debited to bill.desk26@ibl",
+      "amount": "74000.00",
+      "upi_ref": "418408886411",
+      "true_timestamp_utc": "2026-11-14T14:09:00+00:00"
+    },
+    {
+      "step": 11,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T14:11:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 12,
+      "file": "WhatsApp Chat with +91 90000 78079.txt",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-11-14T14:12:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 13,
+      "file": "friend_chat_screenshot.png",
+      "locator": {
+        "bubble": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-11-14T15:33:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "type": "email_date_after_received",
+      "files": [
+        "alert_email.eml"
+      ]
+    }
+  ],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "bill.desk26@ibl",
+        "secure.refund71@paytm"
+      ],
+      "total_loss": "89000.00"
+    }
+  },
+  "ocr_files": [
+    "friend_chat_screenshot.png"
+  ],
+  "ocr_expected": {
+    "friend_chat_screenshot.png": {
+      "bubbles": 4,
+      "times": [
+        "21:03",
+        "21:04",
+        "21:05",
+        "21:07"
+      ]
+    }
+  },
+  "notes": [
+    "alert_email.eml: Date header forged 3 h later than server receipt"
+  ]
+}

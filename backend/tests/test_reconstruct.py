@@ -60,14 +60,16 @@ def test_anchors_only_from_other_files_and_same_day():
     assert row["window_basis"] == []
 
 
-def test_inverted_anchors_reported():
+def test_amount_mentioned_before_payee_is_not_an_upper_bound():
     events = [
-        ev("c1", "chat", "2026-10-30T10:00:00+00:00", text="I paid 5,000 already"),
+        ev("c1", "chat", "2026-10-30T10:00:00+00:00", text="my share was 5,000"),
         ev("c2", "chat", "2026-10-30T12:00:00+00:00", text="send to x@ybl", entities=[("upi", "x@ybl")]),
         ev("b1", "bank", DAY, precision="date", action="debit", amount="5000.00", entities=[("upi", "x@ybl")]),
     ]
     out = reconstruct_timeline(events)
-    assert "window_anchors_inverted" in conflict_types(out)
+    row = next(r for r in out["timeline"] if r["event_id"] == "b1")
+    assert [b["bound"] for b in row["window_basis"]] == ["not_before"]
+    assert out["conflicts"] == []
 
 
 def test_mentions_amount_forms():
@@ -103,6 +105,14 @@ def test_out_of_order_lines_flagged():
     assert out["conflicts"][0]["event_ids"] == ["a", "b"]
 
 
+def test_one_minute_swap_in_same_file_is_flagged():
+    events = [ev("a", "chat", "2026-10-30T13:00:00+00:00", line=1),
+              ev("b", "chat", "2026-10-30T13:03:00+00:00", line=2),
+              ev("c", "chat", "2026-10-30T13:02:00+00:00", line=3),
+              ev("d", "chat", "2026-10-30T13:04:00+00:00", line=4)]
+    assert conflict_types(reconstruct_timeline(events)) == ["out_of_order"]
+
+
 def test_newest_first_statement_is_not_out_of_order():
     days = ["2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28"]
     events = [ev(f"r{i}", "bank", f"{d}T18:30:00+00:00", precision="date", action="debit", row=i + 2,
@@ -128,10 +138,31 @@ def test_same_upi_ref_different_dates():
 def test_timezone_mismatch_between_exports():
     text = "Dear customer your KYC is pending, update now"
     a = ev("a", "phone1", "2026-10-30T13:35:00+00:00", text=text)
-    b = ev("b", "phone2", "2026-10-30T08:05:00+00:00", text=text)  # 5h30 earlier: exported as UTC
+    b = ev("b", "phone2", "2026-10-30T08:06:00+00:00", text=text)  # forwarded 1 min later, phone exported in UTC
     out = reconstruct_timeline([a, b])
     assert conflict_types(out) == ["timezone_mismatch"]
     assert "5.5 h" in out["conflicts"][0]["reason"]
+    assert out["conflicts"][0]["correction"] == {"source": "phone2", "minutes": 330}
+
+
+def test_clock_correction_fixes_order_and_anchors():
+    lure = "Dear customer your KYC is pending, update now"
+    events = [
+        ev("f1", "fraud", "2026-10-30T13:35:00+00:00", text=lure, line=1),
+        ev("f2", "fraud", "2026-10-30T13:45:00+00:00", text="pay x@ybl", entities=[("upi", "x@ybl")], line=2),
+        ev("g1", "friend", "2026-10-30T08:06:00+00:00", text=lure, line=1),             # forwarded, clock -5:30
+        ev("g2", "friend", "2026-10-30T09:40:00+00:00", text="they took money to x@ybl",  # really 15:10 UTC
+           entities=[("upi", "x@ybl")], line=2),
+        ev("b1", "bank", DAY, precision="date", action="debit", amount="900.00", entities=[("upi", "x@ybl")]),
+    ]
+    out = reconstruct_timeline(events)
+    rows = {r["event_id"]: r for r in out["timeline"]}
+    assert rows["g2"]["timestamp_utc"] == "2026-10-30T15:10:00+00:00"
+    assert "clock corrected +5:30" in rows["g2"]["timestamp_display"]
+    assert rows["g2"]["timestamp_original"] is None or "08" not in str(rows["g2"]["timestamp_utc"])
+    # the bank window now starts at the fraudster's message, not at the mis-zoned friend message
+    assert rows["b1"]["window_start_utc"] == "2026-10-30T13:45:00+00:00"
+    assert [r["event_id"] for r in out["timeline"]].index("f1") < [r["event_id"] for r in out["timeline"]].index("g1")
 
 
 def test_forward_minutes_later_is_not_a_timezone_problem():

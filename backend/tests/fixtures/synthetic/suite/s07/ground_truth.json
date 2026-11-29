@@ -1,0 +1,580 @@
+{
+  "case": "s07",
+  "summary": "kyc_paytm scam, 3 payee(s), chat=ios, statements=icici_timed+hdfc_xlsx",
+  "synthetic": true,
+  "files": {
+    "email": "alert_email.eml",
+    "fraud_chat": "WhatsApp Chat with +91 80000 07319.txt",
+    "icici_timed": "icici_statement.csv",
+    "hdfc_xlsx": "hdfc_statement.xlsx",
+    "friend_chat": "friend_chat_screenshot.png"
+  },
+  "key_entities": [
+    {
+      "type": "email",
+      "value": "alerts@paytm-kyc-update.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "desk13@mailbox.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "victim@example.test",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "ICIC0000789",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "PYTM0123456",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "UTIB0000123",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ifsc",
+      "value": "YESB0000001",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.225",
+      "appears_in": [
+        "alert_email.eml"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+918000007319",
+      "appears_in": [
+        "WhatsApp Chat with +91 80000 07319.txt",
+        "alert_email.eml",
+        "friend_chat_screenshot.png"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "bill.desk36@ibl",
+      "appears_in": [
+        "WhatsApp Chat with +91 80000 07319.txt",
+        "friend_chat_screenshot.png",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "dmart@okhdfcbank",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "jiorecharge@paytm",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "medplus@ybl",
+      "appears_in": [
+        "friend_chat_screenshot.png",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "payroll@icici",
+      "appears_in": [
+        "hdfc_statement.xlsx",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "rajstores@oksbi",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "secure.refund94@okaxis",
+      "appears_in": [
+        "WhatsApp Chat with +91 80000 07319.txt",
+        "friend_chat_screenshot.png",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "swiggy@ybl",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "uber@axisbank",
+      "appears_in": [
+        "hdfc_statement.xlsx",
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "verify.team10@paytm",
+      "appears_in": [
+        "WhatsApp Chat with +91 80000 07319.txt",
+        "friend_chat_screenshot.png",
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "407160768424",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "412614008682",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "413534773678",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "420965045438",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "425101808759",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "434897244218",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "452306107771",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "456035672067",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "470420776243",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "475071134327",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "488816528778",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "493991971570",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "498613918632",
+      "appears_in": [
+        "icici_statement.csv"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://paytm-kyc-update.test/kyc?u=11624",
+      "appears_in": [
+        "WhatsApp Chat with +91 80000 07319.txt",
+        "alert_email.eml",
+        "friend_chat_screenshot.png"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000007319",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000007319",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+918000007319",
+      "source_a": "alert_email.eml",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk36@ibl",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk36@ibl",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "bill.desk36@ibl",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "medplus@ybl",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "payroll@icici",
+      "source_a": "hdfc_statement.xlsx",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund94@okaxis",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund94@okaxis",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund94@okaxis",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "uber@axisbank",
+      "source_a": "hdfc_statement.xlsx",
+      "source_b": "icici_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team10@paytm",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team10@paytm",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "hdfc_statement.xlsx"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "verify.team10@paytm",
+      "source_a": "friend_chat_screenshot.png",
+      "source_b": "hdfc_statement.xlsx"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://paytm-kyc-update.test/kyc?u=11624",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "alert_email.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://paytm-kyc-update.test/kyc?u=11624",
+      "source_a": "WhatsApp Chat with +91 80000 07319.txt",
+      "source_b": "friend_chat_screenshot.png"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://paytm-kyc-update.test/kyc?u=11624",
+      "source_a": "alert_email.eml",
+      "source_b": "friend_chat_screenshot.png"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "alert_email.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-09-21T05:07:00+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail received"
+    },
+    {
+      "step": 2,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:32:00+00:00",
+      "time_precision": "second",
+      "description": "Lure message"
+    },
+    {
+      "step": 3,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 4
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:38:00+00:00",
+      "time_precision": "second",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 5
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:39:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 6
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:40:00+00:00",
+      "time_precision": "second",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 7
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:42:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 1"
+    },
+    {
+      "step": 7,
+      "file": "icici_statement.csv",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-22T13:45:00+00:00",
+      "time_precision": "minute",
+      "description": "Rs 74,000 debited to secure.refund94@okaxis",
+      "amount": "74000.00",
+      "upi_ref": "434897244218"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:49:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:51:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 2"
+    },
+    {
+      "step": 10,
+      "file": "hdfc_statement.xlsx",
+      "locator": {
+        "row": 11
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-21T18:30:00+00:00",
+      "time_precision": "date",
+      "description": "Rs 24,999 debited to verify.team10@paytm",
+      "amount": "24999.00",
+      "upi_ref": "407160768424",
+      "true_timestamp_utc": "2026-09-22T13:53:00+00:00"
+    },
+    {
+      "step": 11,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T13:56:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 12,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T14:00:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster gives UPI ID 3"
+    },
+    {
+      "step": 13,
+      "file": "icici_statement.csv",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-09-22T14:02:00+00:00",
+      "time_precision": "minute",
+      "description": "Rs 15,000 debited to bill.desk36@ibl",
+      "amount": "15000.00",
+      "upi_ref": "412614008682"
+    },
+    {
+      "step": 14,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T14:04:00+00:00",
+      "time_precision": "second",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 15,
+      "file": "WhatsApp Chat with +91 80000 07319.txt",
+      "locator": {
+        "line_start": 13
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-09-22T14:05:00+00:00",
+      "time_precision": "second",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 16,
+      "file": "friend_chat_screenshot.png",
+      "locator": {
+        "bubble": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-09-22T15:43:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim tells friend"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_gaps": [],
+  "playbook": {
+    "upi_fraud": {
+      "matched": true,
+      "payees": [
+        "bill.desk36@ibl",
+        "secure.refund94@okaxis",
+        "verify.team10@paytm"
+      ],
+      "total_loss": "113999.00"
+    }
+  },
+  "ocr_files": [
+    "friend_chat_screenshot.png"
+  ],
+  "ocr_expected": {
+    "friend_chat_screenshot.png": {
+      "bubbles": 5,
+      "times": [
+        "21:13",
+        "21:14",
+        "21:15",
+        "21:17",
+        "21:19"
+      ]
+    }
+  },
+  "notes": []
+}

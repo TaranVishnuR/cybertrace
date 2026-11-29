@@ -1,0 +1,14 @@
+Account Name       :,TEST USER
+Account Number     :,XXXXXXXX1234
+IFS Code           :,SBIN0001234
+
+Txn Date,Value Date,Description,Ref No./Cheque No.,Debit,Credit,Balance
+04 Oct 2026,04 Oct 2026,UPI/CR/464640940469/EMPLOYER PAYROLL/ICIC/payroll@icici/Payment,TRANSFER,,"45,000.00","129,210.50"
+08 Oct 2026,08 Oct 2026,UPI/DR/402516810758/JIO PREPAID/PYTM/jiorecharge@paytm/Payment,TRANSFER,"2,300.00",,"126,910.50"
+10 Oct 2026,10 Oct 2026,UPI/DR/440215606013/MEDPLUS/YESB/medplus@ybl/Payment,TRANSFER,"249.00",,"126,661.50"
+11 Oct 2026,11 Oct 2026,UPI/DR/440404705637/DMART/HDFC/dmart@okhdfcbank/Payment,TRANSFER,"249.00",,"126,412.50"
+17 Oct 2026,17 Oct 2026,UPI/DR/493042051600/MEDPLUS/YESB/medplus@ybl/Payment,TRANSFER,"2,300.00",,"124,112.50"
+19 Oct 2026,19 Oct 2026,UPI/DR/411745033458/MEDPLUS/YESB/medplus@ybl/Payment,TRANSFER,"2,300.00",,"121,812.50"
+24 Oct 2026,24 Oct 2026,UPI/DR/499526570247/PRIYA S/ICIC/priya.s@okicici/Payment,TRANSFER,"850.00",,"120,962.50"
+
+**This is a computer generated statement.

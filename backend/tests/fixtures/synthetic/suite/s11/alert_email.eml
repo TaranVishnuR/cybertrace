@@ -1,0 +1,38 @@
+Received: from bijli-bill-update.test (bijli-bill-update.test [203.0.113.153])
+ by mx.mailhost.test with ESMTP id 701747; Fri, 25 Sep 2026 05:41:02 +0000
+Authentication-Results:
+ mx.mailhost.test; spf=fail smtp.mailfrom=bijli-bill-update.test; dmarc=fail
+From: Power Distribution Dept <alerts@bijli-bill-update.test>
+To: Customer <victim@example.test>
+Reply-To: desk54@mailbox.test
+Subject: Electricity disconnection notice
+Date: Fri, 25 Sep 2026 05:41:00 +0000
+Message-ID: <s11-11930@bijli-bill-update.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==s11-boundary=="
+
+--==s11-boundary==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Customer,
+
+Dear consumer, your electricity connection will be disconnected tonight becau=
+se last month bill is not updated. Pay immediately at https://bijli-bill-upda=
+te.test/pay?c=3D23429 or call our officer
+
+For help call +91-9000058340.
+
+Regards,
+Power Distribution Dept
+
+--==s11-boundary==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>For help call +91-9000058340.</p><p>Regar=
+ds,</p><p>Power Distribution Dept</p><p>Click here: <a href=3D"https://bijli-=
+bill-update.test/pay?c=3D23429">Pay bill</a></p></body></html>
+
+--==s11-boundary==--
