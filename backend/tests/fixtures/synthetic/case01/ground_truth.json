@@ -154,32 +154,6 @@
     },
     {
       "step": 2,
-      "file": "sbi_statement.csv",
-      "locator": {
-        "line_start": 12
-      },
-      "action": "debit",
-      "timestamp_utc": "2026-10-29T18:30:00+00:00",
-      "time_precision": "date",
-      "amount": "49999.00",
-      "upi_ref": "430312345678",
-      "description": "Rs 49,999 debited to kyc.verify@ybl"
-    },
-    {
-      "step": 3,
-      "file": "hdfc_statement.xlsx",
-      "locator": {
-        "row": 8
-      },
-      "action": "debit",
-      "timestamp_utc": "2026-10-29T18:30:00+00:00",
-      "time_precision": "date",
-      "amount": "25000.00",
-      "upi_ref": "430312349999",
-      "description": "Rs 25,000 debited to secure.refund@okaxis"
-    },
-    {
-      "step": 4,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 2
@@ -190,7 +164,7 @@
       "description": "Lure message with the same KYC link"
     },
     {
-      "step": 5,
+      "step": 3,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 8
@@ -201,7 +175,7 @@
       "description": "Victim opens link"
     },
     {
-      "step": 6,
+      "step": 4,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 9
@@ -212,7 +186,7 @@
       "description": "Fraudster asks for OTP"
     },
     {
-      "step": 7,
+      "step": 5,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 10
@@ -223,7 +197,7 @@
       "description": "Victim shares OTP"
     },
     {
-      "step": 8,
+      "step": 6,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 11
@@ -234,7 +208,21 @@
       "description": "Fraudster gives first UPI ID"
     },
     {
-      "step": 9,
+      "step": 7,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-29T18:30:00+00:00",
+      "time_precision": "date",
+      "amount": "49999.00",
+      "upi_ref": "430312345678",
+      "description": "Rs 49,999 debited to kyc.verify@ybl",
+      "true_timestamp_utc": "2026-10-30T13:47:00+00:00"
+    },
+    {
+      "step": 8,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 12
@@ -245,7 +233,7 @@
       "description": "Victim notices debit"
     },
     {
-      "step": 10,
+      "step": 9,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 13
@@ -256,7 +244,7 @@
       "description": "Fraudster deletes a message"
     },
     {
-      "step": 11,
+      "step": 10,
       "file": "WhatsApp Chat with +91 70000 12345.txt",
       "locator": {
         "line_start": 14
@@ -265,6 +253,20 @@
       "timestamp_utc": "2026-10-30T13:58:00+00:00",
       "time_precision": "minute",
       "description": "Fraudster gives second UPI ID"
+    },
+    {
+      "step": 11,
+      "file": "hdfc_statement.xlsx",
+      "locator": {
+        "row": 8
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-29T18:30:00+00:00",
+      "time_precision": "date",
+      "amount": "25000.00",
+      "upi_ref": "430312349999",
+      "description": "Rs 25,000 debited to secure.refund@okaxis",
+      "true_timestamp_utc": "2026-10-30T14:00:00+00:00"
     },
     {
       "step": 12,

@@ -62,3 +62,10 @@ def test_ingest_and_analysis_routes(tmp_path, monkeypatch):
         values = {l["entity_value"] for l in analysis["correlation"]["links"]}
         assert {"kyc.verify@ybl", "+917000012345", "https://sbi-kyc-verify.test/update?id=88231"} <= values
         assert analysis["timeline"]["unparsed"] == []
+        assert analysis["clusters"][0]["cluster_id"] == "C1"
+        sbi = next(r for r in analysis["timeline"]["timeline"]
+                   if r["source"] == "sbi_statement.csv" and r["window_basis"])
+        assert "19:15" in sbi["timestamp_display"] and "19:22" in sbi["timestamp_display"]
+
+        graph = client.get(f"/cases/{case_id}/graph").json()
+        assert any(n["data"]["id"] == "ent:upi:kyc.verify@ybl" for n in graph["nodes"])

@@ -23,7 +23,8 @@ import json
 from . import custody, db, ingest
 from .adapters import UnsupportedEvidence
 from .correlation import correlate_across_sources
-from .timeline import build_timeline
+from .graph import build_evidence_graph, find_clusters, graph_summary, to_cytoscape
+from .reconstruct import reconstruct_timeline
 from .settings import ensure_dirs, get_settings
 
 settings = get_settings()
@@ -152,12 +153,7 @@ def case_events(case_id: str, evidence_id: str | None = None,
     return db.list_events(conn, case_id, evidence_id)
 
 
-@app.get("/cases/{case_id}/analysis")
-def case_analysis(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
-    """First analysis view: cross-file links and the merged timeline.
-
-    Candidate links are leads for the officer to check, not proof.
-    """
+def _case_inputs(conn: sqlite3.Connection, case_id: str) -> tuple[list[dict], list, dict]:
     case = db.get_case(conn, case_id)
     if case is None:
         raise HTTPException(status_code=404, detail="case not found")
@@ -166,9 +162,31 @@ def case_analysis(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) ->
         e["source_name"] = e["source_ref"].get("source_name")
     complaint = json.loads(case["complaint_json"])
     ignore = [("phone", complaint["complainant_phone"])] if complaint.get("complainant_phone") else []
+    received = {ev["evidence_id"]: ev["received_at"] for ev in db.list_evidence(conn, case_id)}
+    return events, ignore, received
+
+
+@app.get("/cases/{case_id}/analysis")
+def case_analysis(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    """Clusters, cross-file links and the reconstructed timeline (windows, gaps, conflicts).
+
+    Links, clusters and inferred windows are leads for the officer to check, not proof.
+    """
+    events, ignore, received = _case_inputs(conn, case_id)
+    g = build_evidence_graph(events, ignore=ignore)
     return {
         "case_id": case_id,
         "event_count": len(events),
+        "graph": graph_summary(g),
+        "clusters": find_clusters(g),
         "correlation": correlate_across_sources(events, ignore=ignore),
-        "timeline": build_timeline(events, default_tz=settings.default_tz, display_tz=settings.display_tz),
+        "timeline": reconstruct_timeline(events, display_tz=settings.display_tz, received_at=received),
     }
+
+
+@app.get("/cases/{case_id}/graph")
+def case_graph(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    """Evidence graph in Cytoscape.js format, for the dashboard."""
+    events, ignore, _ = _case_inputs(conn, case_id)
+    g = build_evidence_graph(events, ignore=ignore)
+    return to_cytoscape(g, find_clusters(g))

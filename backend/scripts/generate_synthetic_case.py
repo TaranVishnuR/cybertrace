@@ -44,6 +44,27 @@ FRAUD_PHONE = "+917000012345"
 UPI_1, UPI_2 = "kyc.verify@ybl", "secure.refund@okaxis"
 MAIL_IP = "203.0.113.45"
 
+# The true order of the story. Bank rows only carry a date, so their place in
+# the story (and their true time below) is known only because we wrote it.
+STORY_ORDER = [
+    "Phishing e-mail with KYC link received",
+    "Lure message with the same KYC link",
+    "Victim opens link",
+    "Fraudster asks for OTP",
+    "Victim shares OTP",
+    "Fraudster gives first UPI ID",
+    "Rs 49,999 debited to kyc.verify@ybl",
+    "Victim notices debit",
+    "Fraudster deletes a message",
+    "Fraudster gives second UPI ID",
+    "Rs 25,000 debited to secure.refund@okaxis",
+    "Victim tells friend",
+]
+TRUE_DEBIT_TIMES = {  # ground truth only; never written into the evidence files
+    "Rs 49,999 debited to kyc.verify@ybl": datetime(2026, 10, 30, 19, 17, tzinfo=IST),
+    "Rs 25,000 debited to secure.refund@okaxis": datetime(2026, 10, 30, 19, 30, tzinfo=IST),
+}
+
 FILES = {
     "email": "email_kyc_alert.eml",
     "chat_fraud": "WhatsApp Chat with +91 70000 12345.txt",
@@ -256,7 +277,10 @@ def make_ground_truth(out: Path, steps: list) -> None:
     ]
     links = [{"entity_type": e["type"], "entity_value": e["value"], "source_a": a, "source_b": b}
              for e in key_entities for a, b in combinations(sorted(e["appears_in"]), 2)]
-    steps = sorted(steps, key=lambda s: (s["timestamp_utc"], s["time_precision"] == "date"))
+    steps = sorted(steps, key=lambda s: STORY_ORDER.index(s["description"]))
+    for s in steps:
+        if s["description"] in TRUE_DEBIT_TIMES:
+            s["true_timestamp_utc"] = utc(TRUE_DEBIT_TIMES[s["description"]])
     truth = {
         "case": "synthetic-case01",
         "summary": "Fake SBI KYC phishing leading to two UPI debits (Rs 49,999 and Rs 25,000).",
@@ -264,6 +288,8 @@ def make_ground_truth(out: Path, steps: list) -> None:
         "files": FILES,
         "key_entities": key_entities,
         "expected_cross_source_links": links,
+        # Listed in true story order. "timestamp_utc" is what the evidence shows (00:00 IST
+        # for date-only rows); "true_timestamp_utc" is when the debit really happened.
         "story_steps": [{"step": i, **s} for i, s in enumerate(steps, start=1)],
         "notes": [
             "Bank rows have date-only precision; within 30 Oct they cannot be ordered against chat "
@@ -272,9 +298,7 @@ def make_ground_truth(out: Path, steps: list) -> None:
             "Victim's own details are not in the files; the complainant's phone comes from the NCRP intake.",
         ],
     }
-    # newline="\n": write_text would otherwise emit CRLF on Windows and break the fixture hash.
-    (out / "ground_truth.json").write_text(json.dumps(truth, indent=2, ensure_ascii=False) + "\n",
-                                           encoding="utf-8", newline="\n")
+    (out / "ground_truth.json").write_text(json.dumps(truth, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(out_dir: str | None = None) -> Path:
