@@ -69,3 +69,35 @@ def test_ingest_and_analysis_routes(tmp_path, monkeypatch):
 
         graph = client.get(f"/cases/{case_id}/graph").json()
         assert any(n["data"]["id"] == "ent:upi:kyc.verify@ybl" for n in graph["nodes"])
+
+
+def test_phase4_routes(tmp_path, monkeypatch):
+    from pathlib import Path
+    monkeypatch.setenv("CYBERTRACE_DATA_DIR", str(tmp_path / "data"))
+    from cybertrace import routes
+    importlib.reload(routes)
+    from fastapi.testclient import TestClient
+
+    case_dir = Path(__file__).parent / "fixtures/synthetic/case01"
+    with TestClient(routes.app) as client:
+        h = {"X-Officer-Id": "officer-4"}
+        case_id = client.post("/cases", headers=h, json={"complaint_no": "MOCK-4", "category": "Online Financial Fraud"}).json()["case_id"]
+        for p in sorted(case_dir.iterdir()):
+            if p.name == "ground_truth.json":
+                continue
+            ev = client.post(f"/cases/{case_id}/evidence", headers=h, files={"file": (p.name, p.read_bytes())}).json()
+            assert client.post(f"/evidence/{ev['evidence_id']}/ingest", headers=h).status_code == 200
+
+        assert client.get("/cases").json()[0]["evidence_count"] == 5
+        (pb,) = client.post(f"/cases/{case_id}/playbooks/run", headers=h).json()
+        assert pb["matched"] and pb["summary"]["total_loss"] == "74999.00"
+        assert client.get(f"/cases/{case_id}/analysis").json()["playbooks"][0]["confidence"] == "high"
+
+        r = client.get(f"/cases/{case_id}/report?officer=officer-q")
+        assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+        assert "Rs 74,999.00" in r.text
+        assert client.get(f"/cases/{case_id}/audit").json()[-1]["actor"] == "officer-q"
+
+        portal = client.get("/portal")
+        assert portal.status_code == 200 and "NOT A GOVERNMENT WEBSITE" in portal.text
+        assert client.get("/cases/nope/report").status_code == 404

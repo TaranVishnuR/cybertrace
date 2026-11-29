@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOCK complaint portal – CyberTrace demo</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d5dae3; --accent:#3b4a6b; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  .mock { background:repeating-linear-gradient(45deg,#ffe7a8,#ffe7a8 12px,#fff1c9 12px,#fff1c9 24px);
+          color:#5a4300; text-align:center; padding:6px; font-weight:700; letter-spacing:.3px; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  header label { margin-left:auto; font-size:12px; color:var(--muted); }
+  header input { width:140px; }
+  main { display:grid; grid-template-columns:320px 1fr; gap:16px; padding:16px 20px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .list button { display:block; width:100%; text-align:left; padding:8px 10px; margin-bottom:6px; border:1px solid var(--line);
+                 border-radius:6px; background:#fff; cursor:pointer; font:inherit; }
+  .list button.active { border-color:var(--accent); background:#eef1f7; }
+  .list small { color:var(--muted); display:block; }
+  form label { display:block; font-size:12px; color:var(--muted); margin-top:8px; }
+  input, select, textarea { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:5px; font:inherit; }
+  .btn { margin-top:10px; padding:7px 14px; border:0; border-radius:5px; background:var(--accent); color:#fff; cursor:pointer; font:inherit; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code { font-size:11px; }
+  .empty { color:var(--muted); }
+  .msg { margin-top:8px; font-size:12px; }
+  .msg.err { color:#a8201a; }
+  dl { display:grid; grid-template-columns:150px 1fr; gap:4px 10px; margin:0 0 14px; }
+  dt { color:var(--muted); }
+  .hint { background:#eef1f7; border-radius:6px; padding:8px 10px; font-size:12px; color:var(--muted); margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="mock">MOCK PORTAL FOR A STUDENT PROJECT DEMO · NOT A GOVERNMENT WEBSITE · SYNTHETIC DATA ONLY</div>
+<header>
+  <div>
+    <h1>Cyber Complaint Portal (mock)</h1>
+    <div class="sub">Stand-in for an officer's complaint view, used to demonstrate the CyberTrace extension</div>
+  </div>
+  <label>Officer ID <input id="officer" value="officer-demo"></label>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Complaints</h2>
+      <div id="cases" class="list"><div class="empty">Loading…</div></div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Register a complaint</h2>
+      <form id="new-case">
+        <label>Complaint number<input name="complaint_no" required placeholder="MOCK-2026-0001"></label>
+        <label>Category
+          <select name="category">
+            <option>Online Financial Fraud</option><option>Phishing</option><option>Cyber Bullying / Harassment</option>
+            <option>Ransomware</option><option>Data Theft / Insider</option>
+          </select></label>
+        <label>Complainant name<input name="complainant_name"></label>
+        <label>Complainant phone (excluded from linking)<input name="complainant_phone"></label>
+        <label>Description<textarea name="description" rows="2"></textarea></label>
+        <button class="btn">Register</button>
+        <div id="new-case-msg" class="msg"></div>
+      </form>
+    </section>
+  </div>
+
+  <section id="complaint" data-cybertrace-case-id="" data-complaint-no="">
+    <div id="detail" class="empty">Select a complaint.</div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (sel) => document.querySelector(sel);
+const officerInput = $("#officer");
+try { officerInput.value = localStorage.getItem("officer") || officerInput.value; } catch (e) {}
+officerInput.addEventListener("change", () => { try { localStorage.setItem("officer", officerInput.value); } catch (e) {} });
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({"X-Officer-Id": officerInput.value || "officer-demo"}, opts.headers || {});
+  const res = await fetch(path, Object.assign({}, opts, {headers}));
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+  return res.json();
+}
+
+function el(tag, attrs = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const c of children) n.append(c instanceof Node ? c : document.createTextNode(c ?? ""));
+  return n;
+}
+
+let currentCase = null;
+
+async function loadCases() {
+  const box = $("#cases");
+  try {
+    const cases = await api("/cases");
+    box.replaceChildren(...(cases.length ? cases.map((c) =>
+      el("button", {class: c.case_id === currentCase ? "active" : "", onclick: () => selectCase(c.case_id)},
+         el("b", {}, c.ncrp_complaint_no), el("small", {}, `${c.category} · ${c.evidence_count} file(s)`)))
+      : [el("div", {class: "empty"}, "No complaints yet. Register one, or run scripts/load_demo_case.py.")]));
+  } catch (e) {
+    box.replaceChildren(el("div", {class: "msg err"}, "Cannot reach the backend: " + e.message));
+  }
+}
+
+async function selectCase(caseId) {
+  currentCase = caseId;
+  location.hash = "case=" + caseId;
+  const c = await api(`/cases/${caseId}`);
+  const section = $("#complaint");
+  section.dataset.cybertraceCaseId = c.case_id;      // read by the CyberTrace extension
+  section.dataset.complaintNo = c.ncrp_complaint_no;
+  const complaint = JSON.parse(c.complaint_json);
+  const rows = c.evidence.map((ev) => el("tr", {},
+    el("td", {}, ev.original_name), el("td", {}, `${ev.size_bytes.toLocaleString()} B`),
+    el("td", {}, el("code", {}, ev.sha256.slice(0, 16) + "…")),
+    el("td", {}, new Date(ev.received_at).toLocaleString("en-IN", {timeZone: "Asia/Kolkata"}))));
+  const upload = el("form", {onsubmit: uploadFiles},
+    el("label", {}, "Attach evidence files", el("input", {type: "file", name: "files", multiple: ""})),
+    el("button", {class: "btn"}, "Upload"), el("div", {id: "upload-msg", class: "msg"}));
+  $("#detail").replaceChildren(
+    el("h2", {}, `Complaint ${c.ncrp_complaint_no}`),
+    el("dl", {},
+      el("dt", {}, "Category"), el("dd", {}, c.category),
+      el("dt", {}, "Complainant"), el("dd", {}, complaint.complainant_name || "—"),
+      el("dt", {}, "Description"), el("dd", {}, complaint.description || "—"),
+      el("dt", {}, "Registered"), el("dd", {}, new Date(c.created_at).toLocaleString("en-IN", {timeZone: "Asia/Kolkata"}))),
+    el("h2", {}, "Evidence"),
+    c.evidence.length ? el("table", {}, el("tr", {}, el("th", {}, "File"), el("th", {}, "Size"), el("th", {}, "SHA-256"),
+                                          el("th", {}, "Received")), ...rows)
+                      : el("div", {class: "empty"}, "No evidence attached."),
+    upload,
+    el("div", {class: "hint"}, "Open the CyberTrace extension (toolbar icon) to analyse this complaint's evidence."));
+  loadCases();
+}
+
+async function uploadFiles(evt) {
+  evt.preventDefault();
+  const msg = $("#upload-msg");
+  const files = evt.target.files.files;
+  let ok = 0;
+  for (const f of files) {
+    const body = new FormData();
+    body.append("file", f, f.name);
+    try { await api(`/cases/${currentCase}/evidence`, {method: "POST", body}); ok++; }
+    catch (e) { msg.className = "msg err"; msg.textContent = `${f.name}: ${e.message}`; }
+  }
+  if (ok) selectCase(currentCase);
+}
+
+$("#new-case").addEventListener("submit", async (evt) => {
+  evt.preventDefault();
+  const data = Object.fromEntries(new FormData(evt.target).entries());
+  for (const k of Object.keys(data)) if (!data[k]) delete data[k];
+  const msg = $("#new-case-msg");
+  try {
+    const c = await api("/cases", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    evt.target.reset(); msg.className = "msg"; msg.textContent = "Registered.";
+    selectCase(c.case_id);
+  } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+});
+
+loadCases().then(() => {
+  const m = location.hash.match(/case=([\w-]+)/);
+  if (m) selectCase(m[1]).catch(() => {});
+});
+</script>
+</body>
+</html>

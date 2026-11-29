@@ -1,0 +1,48 @@
+# CyberTrace demo: mock portal + browser extension
+
+Everything here uses **synthetic data**. The portal is a **mock** built for this
+project; it is not, and must not be presented as, a government website.
+
+## 1. Start the backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+python scripts/load_demo_case.py          # adds complaint MOCK-2026-0001 with the 5 case01 files
+uvicorn app.main:app --reload             # or: uvicorn cybertrace.routes:app --reload
+```
+
+Check: http://localhost:8000/health shows `{"status": "ok"}`.
+
+## 2. Load the extension in Chrome (once)
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the `extension/` folder.
+4. Pin **CyberTrace (student demo)** from the puzzle-piece menu.
+
+Requires Chrome 114 or later (side panel support).
+
+## 3. Run the demo
+
+1. Open http://localhost:8000/portal and click **MOCK-2026-0001**.
+2. Click the CyberTrace icon. The side panel opens and shows the complaint.
+3. **1 · Process**: parses the five files (hash re-checked first; every step audited).
+4. **2 · Analyse**: runs the UPI fraud playbook and shows:
+   - *Summary*: verdict, Rs 74,999 lost, freeze requests with UPI references, phishing domain, fraud number,
+     and the 8-step chain. "Show source" opens the exact line or row behind each item.
+   - *Timeline*: key events, with the bank debits placed in inferred windows (e.g. 19:15–19:22).
+   - *Graph*: files and shared identifiers; click a dot to see its source.
+   - *Evidence*: per-file integrity check.
+5. **3 · Report**: opens the printable report in a new tab (Ctrl+P → Save as PDF).
+
+To reset: stop the server and delete `backend/storage/`.
+
+## Talking points
+
+- Evidence is hashed on upload, originals are read-only, and every action is in the audit log.
+- Every finding links back to its file, line/row and SHA-256.
+- Inferred times, links and playbook matches are labelled as leads, not proof.
+- OTPs are masked in the panel and the report.
+- Measured result on case01: timeline order Kendall τ 1.0 vs 0.576 for the naive baseline
+  (`python scripts/evaluate_case.py`).

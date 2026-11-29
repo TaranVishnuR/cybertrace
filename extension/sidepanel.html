@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberTrace</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icons/icon32.png" alt=""> CyberTrace</div>
+  <button id="settings-toggle" class="ghost" title="Settings">⚙</button>
+</header>
+
+<div id="settings" hidden>
+  <label>Backend URL <input id="backend" value="http://localhost:8000"></label>
+  <label>Officer ID <input id="officer" value="officer-demo"></label>
+</div>
+
+<div id="case-bar" class="case-bar">Open a complaint in the mock portal to begin.</div>
+
+<div class="actions">
+  <button id="btn-process" disabled>1 · Process</button>
+  <button id="btn-analyse" disabled>2 · Analyse</button>
+  <button id="btn-report" disabled>3 · Report</button>
+</div>
+<div id="status" class="status"></div>
+
+<nav id="tabs" hidden>
+  <button data-tab="summary" class="active">Summary</button>
+  <button data-tab="timeline">Timeline</button>
+  <button data-tab="graph">Graph</button>
+  <button data-tab="evidence">Evidence</button>
+</nav>
+
+<main>
+  <section id="tab-summary"></section>
+  <section id="tab-timeline" hidden></section>
+  <section id="tab-graph" hidden></section>
+  <section id="tab-evidence" hidden></section>
+</main>
+
+<footer>Leads for the investigating officer, not proof. Every item links to its source.</footer>
+<script src="sidepanel.js"></script>
+</body>
+</html>

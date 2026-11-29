@@ -14,17 +14,16 @@ import sqlite3
 from contextlib import asynccontextmanager
 from typing import Iterator
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-import json
 
-from . import custody, db, ingest
+from . import case_service, custody, db, ingest
 from .adapters import UnsupportedEvidence
-from .correlation import correlate_across_sources
-from .graph import build_evidence_graph, find_clusters, graph_summary, to_cytoscape
-from .reconstruct import reconstruct_timeline
 from .settings import ensure_dirs, get_settings
 
 settings = get_settings()
@@ -73,6 +72,11 @@ class NCRPComplaint(BaseModel):
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/cases")
+def list_cases(conn: sqlite3.Connection = Depends(get_conn)) -> list[dict]:
+    return db.list_cases(conn)
 
 
 @app.post("/cases", status_code=201)
@@ -153,40 +157,53 @@ def case_events(case_id: str, evidence_id: str | None = None,
     return db.list_events(conn, case_id, evidence_id)
 
 
-def _case_inputs(conn: sqlite3.Connection, case_id: str) -> tuple[list[dict], list, dict]:
-    case = db.get_case(conn, case_id)
-    if case is None:
-        raise HTTPException(status_code=404, detail="case not found")
-    events = db.list_events(conn, case_id)
-    for e in events:
-        e["source_name"] = e["source_ref"].get("source_name")
-    complaint = json.loads(case["complaint_json"])
-    ignore = [("phone", complaint["complainant_phone"])] if complaint.get("complainant_phone") else []
-    received = {ev["evidence_id"]: ev["received_at"] for ev in db.list_evidence(conn, case_id)}
-    return events, ignore, received
-
-
 @app.get("/cases/{case_id}/analysis")
 def case_analysis(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
-    """Clusters, cross-file links and the reconstructed timeline (windows, gaps, conflicts).
+    """Clusters, cross-file links, the reconstructed timeline and playbook results.
 
-    Links, clusters and inferred windows are leads for the officer to check, not proof.
+    Links, clusters, inferred windows and playbook matches are leads for the officer to check, not proof.
     """
-    events, ignore, received = _case_inputs(conn, case_id)
-    g = build_evidence_graph(events, ignore=ignore)
-    return {
-        "case_id": case_id,
-        "event_count": len(events),
-        "graph": graph_summary(g),
-        "clusters": find_clusters(g),
-        "correlation": correlate_across_sources(events, ignore=ignore),
-        "timeline": reconstruct_timeline(events, display_tz=settings.display_tz, received_at=received),
-    }
+    try:
+        return case_service.public_analysis(case_service.analyse_case(conn, settings, case_id))
+    except case_service.CaseNotFound as exc:
+        raise HTTPException(status_code=404, detail="case not found") from exc
 
 
 @app.get("/cases/{case_id}/graph")
 def case_graph(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
-    """Evidence graph in Cytoscape.js format, for the dashboard."""
-    events, ignore, _ = _case_inputs(conn, case_id)
-    g = build_evidence_graph(events, ignore=ignore)
-    return to_cytoscape(g, find_clusters(g))
+    """Evidence graph in Cytoscape.js format, for the extension / dashboard."""
+    try:
+        return case_service.analyse_case(conn, settings, case_id)["graph_cytoscape"]
+    except case_service.CaseNotFound as exc:
+        raise HTTPException(status_code=404, detail="case not found") from exc
+
+
+@app.post("/cases/{case_id}/playbooks/run")
+def run_playbooks(case_id: str, conn: sqlite3.Connection = Depends(get_conn),
+                  actor: str = Depends(officer)) -> list[dict]:
+    """Run scenario playbooks, tag matched events and record the run in the audit log."""
+    try:
+        return case_service.run_playbooks(conn, settings, case_id, actor)
+    except case_service.CaseNotFound as exc:
+        raise HTTPException(status_code=404, detail="case not found") from exc
+
+
+@app.get("/cases/{case_id}/report", response_class=HTMLResponse)
+def case_report(case_id: str, conn: sqlite3.Connection = Depends(get_conn),
+                x_officer_id: str | None = Header(default=None),
+                officer_q: str | None = Query(default=None, alias="officer")) -> HTMLResponse:
+    """Printable HTML report. The officer can be given as ?officer= when opened from a link."""
+    actor = x_officer_id or officer_q or "demo-officer"
+    try:
+        return HTMLResponse(case_service.generate_report(conn, settings, case_id, actor))
+    except case_service.CaseNotFound as exc:
+        raise HTTPException(status_code=404, detail="case not found") from exc
+
+
+PORTAL_HTML = Path(__file__).with_name("static") / "portal.html"
+
+
+@app.get("/portal", response_class=HTMLResponse, include_in_schema=False)
+def portal() -> HTMLResponse:
+    """MOCK complaint portal for the demo (not a government website)."""
+    return HTMLResponse(PORTAL_HTML.read_text(encoding="utf-8"))

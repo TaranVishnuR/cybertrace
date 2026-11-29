@@ -167,6 +167,14 @@ def create_case(conn: sqlite3.Connection, complaint: dict[str, Any], actor: str)
     return get_case(conn, case_id)  # type: ignore[return-value]
 
 
+def list_cases(conn: sqlite3.Connection) -> list[dict]:
+    rows = conn.execute(
+        "SELECT c.case_id, c.ncrp_complaint_no, c.category, c.created_at, COUNT(e.evidence_id) AS evidence_count"
+        " FROM cases c LEFT JOIN evidence e ON e.case_id = c.case_id"
+        " GROUP BY c.case_id ORDER BY c.created_at DESC, c.ncrp_complaint_no").fetchall()
+    return [dict(r) for r in rows]
+
+
 def get_case(conn: sqlite3.Connection, case_id: str) -> dict | None:
     row = conn.execute("SELECT * FROM cases WHERE case_id = ?", (case_id,)).fetchone()
     return dict(row) if row else None
