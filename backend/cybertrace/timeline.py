@@ -10,7 +10,9 @@ Rules:
     "2026-10-05" as 10 May.
   * Unparseable timestamps are returned separately, never silently dropped.
 
-Gap and conflict detection are added in Phase 3.
+Events that only have a date (most bank statements) are marked
+time_precision="date"; they sort at 00:00 local time for now. Phase 3 adds
+proper same-day handling, gap and conflict detection.
 """
 from __future__ import annotations
 
@@ -69,19 +71,33 @@ def build_timeline(
     rows, unparsed = [], []
     for ev in events:
         raw = _get(ev, timestamp_field) or _get(ev, "timestamp")
-        parsed = parse_timestamp(raw, default_tz=default_tz, dayfirst=dayfirst)
         event_id = str(_get(ev, "event_id"))
-        if parsed is None:
-            unparsed.append({"event_id": event_id, "timestamp_original": raw,
-                             "reason": "timestamp missing or not understood"})
-            continue
-        utc, assumed = parsed
+        stored_utc = _get(ev, "timestamp_utc")
+        if stored_utc:
+            # Already converted at ingestion (adapters know their own date order),
+            # so trust it instead of re-parsing the original string.
+            utc = datetime.fromisoformat(str(stored_utc)).astimezone(timezone.utc)
+            assumed = bool(_get(ev, "tz_assumed", False))
+        else:
+            parsed = parse_timestamp(raw, default_tz=default_tz, dayfirst=dayfirst)
+            if parsed is None:
+                unparsed.append({"event_id": event_id, "timestamp_original": raw,
+                                 "reason": "timestamp missing or not understood"})
+                continue
+            utc, assumed = parsed
+        attrs = _get(ev, "attributes") or {}
+        precision = attrs.get("time_precision", "second") if isinstance(attrs, dict) else "second"
+        fmt = "%d %b %Y (date only)" if precision == "date" else "%d %b %Y, %H:%M:%S %Z"
         rows.append({
             "event_id": event_id,
             "timestamp_utc": utc.isoformat(),
-            "timestamp_display": utc.astimezone(show).strftime("%d %b %Y, %H:%M:%S %Z"),
+            "timestamp_display": utc.astimezone(show).strftime(fmt),
             "timestamp_original": raw if not isinstance(raw, datetime) else raw.isoformat(),
             "tz_assumed": assumed,
+            "time_precision": precision,
+            "evidence_id": _get(ev, "evidence_id"),
+            "actor": _get(ev, "actor"),
+            "action": _get(ev, "action"),
             "_sort": utc,
         })
     rows.sort(key=lambda r: (r["_sort"], r["event_id"]))  # stable, deterministic

@@ -1,4 +1,5 @@
-"""FastAPI routes for Phase 1: case intake, evidence upload, integrity check, audit log.
+"""FastAPI routes: case intake, evidence upload, integrity check, audit log,
+ingestion (Phase 2) and a first analysis view.
 
 Run from the backend folder:
     uvicorn cybertrace.routes:app --reload
@@ -17,7 +18,12 @@ from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import custody, db
+import json
+
+from . import custody, db, ingest
+from .adapters import UnsupportedEvidence
+from .correlation import correlate_across_sources
+from .timeline import build_timeline
 from .settings import ensure_dirs, get_settings
 
 settings = get_settings()
@@ -120,3 +126,49 @@ def verify(
 @app.get("/cases/{case_id}/audit")
 def audit(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> list[dict]:
     return db.list_audit(conn, case_id)
+
+
+@app.post("/evidence/{evidence_id}/ingest")
+def ingest_evidence(
+    evidence_id: str,
+    conn: sqlite3.Connection = Depends(get_conn),
+    actor: str = Depends(officer),
+) -> dict:
+    try:
+        return ingest.ingest_evidence(conn, settings, evidence_id, actor)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="evidence not found") from exc
+    except ingest.IntegrityError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except UnsupportedEvidence as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/cases/{case_id}/events")
+def case_events(case_id: str, evidence_id: str | None = None,
+                conn: sqlite3.Connection = Depends(get_conn)) -> list[dict]:
+    if db.get_case(conn, case_id) is None:
+        raise HTTPException(status_code=404, detail="case not found")
+    return db.list_events(conn, case_id, evidence_id)
+
+
+@app.get("/cases/{case_id}/analysis")
+def case_analysis(case_id: str, conn: sqlite3.Connection = Depends(get_conn)) -> dict:
+    """First analysis view: cross-file links and the merged timeline.
+
+    Candidate links are leads for the officer to check, not proof.
+    """
+    case = db.get_case(conn, case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail="case not found")
+    events = db.list_events(conn, case_id)
+    for e in events:
+        e["source_name"] = e["source_ref"].get("source_name")
+    complaint = json.loads(case["complaint_json"])
+    ignore = [("phone", complaint["complainant_phone"])] if complaint.get("complainant_phone") else []
+    return {
+        "case_id": case_id,
+        "event_count": len(events),
+        "correlation": correlate_across_sources(events, ignore=ignore),
+        "timeline": build_timeline(events, default_tz=settings.default_tz, display_tz=settings.display_tz),
+    }

@@ -1,0 +1,42 @@
+Received: from mail.sbi-kyc-verify.test (mail.sbi-kyc-verify.test
+ [203.0.113.45]) by mx.mailhost.test with ESMTP id 4QxYz1; Thu, 29 Oct 2026
+ 05:32:12 +0000
+Authentication-Results: mx.mailhost.test; spf=fail
+ smtp.mailfrom=sbi-kyc-verify.test; dkim=none; dmarc=fail
+ header.from=sbi-kyc-verify.test
+Return-Path: <bounce@sbi-kyc-verify.test>
+From: SBI Alerts <alerts@sbi-kyc-verify.test>
+To: Ananya Rao <ananya.rao@example.test>
+Reply-To: kyc.desk@mailbox.test
+Subject: URGENT: Your SBI account KYC is suspended
+Date: Thu, 29 Oct 2026 05:32:10 +0000
+Message-ID: <synth-case01-0001@sbi-kyc-verify.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="==CYBERTRACE-SYNTH-0001=="
+
+--==CYBERTRACE-SYNTH-0001==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+Your KYC has expired and your account will be BLOCKED within 24 hours.
+Update now: https://sbi-kyc-verify.test/update?id=88231
+
+For help call our KYC helpline +91 70000 12345.
+
+Regards,
+SBI KYC Team
+
+--==CYBERTRACE-SYNTH-0001==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear Customer,</p><p>Your KYC has expired and your account wil=
+l be <b>BLOCKED</b> within 24 hours.</p><p>Update now: <a href=3D"https://sbi=
+-kyc-verify.test/update?id=3D88231">https://www.onlinesbi.sbi/kyc</a></p><p>F=
+or help call our KYC helpline +91 70000 12345.</p><p>Regards,<br>SBI KYC Team=
+</p></body></html>
+
+--==CYBERTRACE-SYNTH-0001==--

@@ -3,6 +3,7 @@
 Column <-> field mapping (tests/test_event_schema.py enforces it):
     entities_json   <-> entities     (list of cybertrace.entities.Entity dicts)
     source_ref_json <-> source_ref   (where in the evidence file this came from)
+    attributes_json <-> attributes   (adapter-specific details: amount, subject, time_precision...)
     tz_assumed      <-> tz_assumed   (INTEGER 0/1 <-> bool)
     every other column has a field of the same name.
 
@@ -23,7 +24,8 @@ from pydantic import BaseModel, Field
 #   page, line, row, char_start, char_end, bbox [x, y, w, h], excerpt, confidence
 SOURCE_REF_KEYS = ("page", "line", "row", "char_start", "char_end", "bbox", "excerpt", "confidence")
 
-_JSON_COLUMNS = {"entities": "entities_json", "source_ref": "source_ref_json"}
+_JSON_COLUMNS = {"entities": "entities_json", "source_ref": "source_ref_json",
+                 "attributes": "attributes_json"}
 
 
 class EvidenceEvent(BaseModel):
@@ -38,6 +40,7 @@ class EvidenceEvent(BaseModel):
     entities: list[dict[str, Any]] = Field(default_factory=list)
     source_ref: dict[str, Any] = Field(default_factory=dict)
     scenario_tag: str | None = None         # assigned by playbooks, not at ingestion
+    attributes: dict[str, Any] = Field(default_factory=dict)  # adapter-specific details
 
     def to_row(self) -> dict[str, Any]:
         """Column -> value dict, ready for INSERT INTO events."""
@@ -52,6 +55,6 @@ class EvidenceEvent(BaseModel):
         """Build from a sqlite3.Row or dict read from the events table."""
         data = dict(row)
         for field, column in _JSON_COLUMNS.items():
-            data[field] = json.loads(data.pop(column) or ("[]" if field == "entities" else "{}"))
+            data[field] = json.loads(data.pop(column, None) or ("[]" if field == "entities" else "{}"))
         data["tz_assumed"] = bool(data["tz_assumed"])
         return cls(**data)

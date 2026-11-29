@@ -62,7 +62,8 @@ CREATE TABLE IF NOT EXISTS events (
     action              TEXT,
     entities_json       TEXT NOT NULL DEFAULT '[]',
     source_ref_json     TEXT NOT NULL DEFAULT '{}',
-    scenario_tag        TEXT           -- nullable: assigned by playbooks, not at ingestion
+    scenario_tag        TEXT,          -- nullable: assigned by playbooks, not at ingestion
+    attributes_json     TEXT NOT NULL DEFAULT '{}'   -- adapter-specific details (amount, subject...)
 );
 
 CREATE INDEX IF NOT EXISTS idx_evidence_case ON evidence(case_id);
@@ -84,7 +85,15 @@ def connect(settings: Settings) -> sqlite3.Connection:
 
 def init_db(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    _migrate(conn)
     conn.commit()
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Bring databases created by older versions up to date."""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(events)")}
+    if "attributes_json" not in cols:  # added in Phase 2
+        conn.execute("ALTER TABLE events ADD COLUMN attributes_json TEXT NOT NULL DEFAULT '{}'")
 
 
 # ---------------------------------------------------------------- audit log
@@ -174,3 +183,38 @@ def list_evidence(conn: sqlite3.Connection, case_id: str) -> list[dict]:
         "SELECT * FROM evidence WHERE case_id = ? ORDER BY received_at", (case_id,)
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+# ------------------------------------------------------------------- events
+EVENT_COLUMNS = ("event_id", "case_id", "evidence_id", "timestamp_utc", "timestamp_original",
+                 "tz_assumed", "actor", "action", "entities_json", "source_ref_json",
+                 "scenario_tag", "attributes_json")
+
+
+def replace_events(conn: sqlite3.Connection, evidence_id: str, rows: list[dict]) -> int:
+    """Replace all events of one evidence file. Does not commit. Returns how many were replaced."""
+    old = conn.execute("DELETE FROM events WHERE evidence_id = ?", (evidence_id,)).rowcount
+    conn.executemany(
+        f"INSERT INTO events ({', '.join(EVENT_COLUMNS)}) VALUES ({', '.join('?' * len(EVENT_COLUMNS))})",
+        [tuple(r[c] for c in EVENT_COLUMNS) for r in rows],
+    )
+    return old
+
+
+def _decode_event(row: sqlite3.Row) -> dict:
+    d = dict(row)
+    d["tz_assumed"] = bool(d["tz_assumed"])
+    d["entities"] = json.loads(d.pop("entities_json") or "[]")
+    d["source_ref"] = json.loads(d.pop("source_ref_json") or "{}")
+    d["attributes"] = json.loads(d.pop("attributes_json") or "{}")
+    return d
+
+
+def list_events(conn: sqlite3.Connection, case_id: str, evidence_id: str | None = None) -> list[dict]:
+    sql = "SELECT * FROM events WHERE case_id = ?"
+    args: list = [case_id]
+    if evidence_id:
+        sql += " AND evidence_id = ?"
+        args.append(evidence_id)
+    sql += " ORDER BY timestamp_utc IS NULL, timestamp_utc, event_id"
+    return [_decode_event(r) for r in conn.execute(sql, args).fetchall()]

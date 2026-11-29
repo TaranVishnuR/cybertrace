@@ -1,0 +1,286 @@
+{
+  "case": "synthetic-case01",
+  "summary": "Fake SBI KYC phishing leading to two UPI debits (Rs 49,999 and Rs 25,000).",
+  "synthetic": true,
+  "files": {
+    "email": "email_kyc_alert.eml",
+    "chat_fraud": "WhatsApp Chat with +91 70000 12345.txt",
+    "chat_friend": "WhatsApp Chat - Ravi Kumar.txt",
+    "sbi": "sbi_statement.csv",
+    "hdfc": "hdfc_statement.xlsx"
+  },
+  "key_entities": [
+    {
+      "type": "url",
+      "value": "https://sbi-kyc-verify.test/update?id=88231",
+      "appears_in": [
+        "email_kyc_alert.eml",
+        "WhatsApp Chat with +91 70000 12345.txt",
+        "WhatsApp Chat - Ravi Kumar.txt"
+      ]
+    },
+    {
+      "type": "phone",
+      "value": "+917000012345",
+      "appears_in": [
+        "email_kyc_alert.eml",
+        "WhatsApp Chat with +91 70000 12345.txt",
+        "WhatsApp Chat - Ravi Kumar.txt"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "kyc.verify@ybl",
+      "appears_in": [
+        "WhatsApp Chat with +91 70000 12345.txt",
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi",
+      "value": "secure.refund@okaxis",
+      "appears_in": [
+        "WhatsApp Chat with +91 70000 12345.txt",
+        "WhatsApp Chat - Ravi Kumar.txt",
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "430312345678",
+      "appears_in": [
+        "sbi_statement.csv"
+      ]
+    },
+    {
+      "type": "upi_ref",
+      "value": "430312349999",
+      "appears_in": [
+        "hdfc_statement.xlsx"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.45",
+      "appears_in": [
+        "email_kyc_alert.eml"
+      ]
+    }
+  ],
+  "expected_cross_source_links": [
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=88231",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 12345.txt"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=88231",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "email_kyc_alert.eml"
+    },
+    {
+      "entity_type": "url",
+      "entity_value": "https://sbi-kyc-verify.test/update?id=88231",
+      "source_a": "WhatsApp Chat with +91 70000 12345.txt",
+      "source_b": "email_kyc_alert.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000012345",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 12345.txt"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000012345",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "email_kyc_alert.eml"
+    },
+    {
+      "entity_type": "phone",
+      "entity_value": "+917000012345",
+      "source_a": "WhatsApp Chat with +91 70000 12345.txt",
+      "source_b": "email_kyc_alert.eml"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify@ybl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 12345.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify@ybl",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "kyc.verify@ybl",
+      "source_a": "WhatsApp Chat with +91 70000 12345.txt",
+      "source_b": "sbi_statement.csv"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund@okaxis",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "WhatsApp Chat with +91 70000 12345.txt"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund@okaxis",
+      "source_a": "WhatsApp Chat - Ravi Kumar.txt",
+      "source_b": "hdfc_statement.xlsx"
+    },
+    {
+      "entity_type": "upi",
+      "entity_value": "secure.refund@okaxis",
+      "source_a": "WhatsApp Chat with +91 70000 12345.txt",
+      "source_b": "hdfc_statement.xlsx"
+    }
+  ],
+  "story_steps": [
+    {
+      "step": 1,
+      "file": "email_kyc_alert.eml",
+      "locator": {},
+      "action": "email_received",
+      "timestamp_utc": "2026-10-29T05:32:10+00:00",
+      "time_precision": "second",
+      "description": "Phishing e-mail with KYC link received"
+    },
+    {
+      "step": 2,
+      "file": "sbi_statement.csv",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-29T18:30:00+00:00",
+      "time_precision": "date",
+      "amount": "49999.00",
+      "upi_ref": "430312345678",
+      "description": "Rs 49,999 debited to kyc.verify@ybl"
+    },
+    {
+      "step": 3,
+      "file": "hdfc_statement.xlsx",
+      "locator": {
+        "row": 8
+      },
+      "action": "debit",
+      "timestamp_utc": "2026-10-29T18:30:00+00:00",
+      "time_precision": "date",
+      "amount": "25000.00",
+      "upi_ref": "430312349999",
+      "description": "Rs 25,000 debited to secure.refund@okaxis"
+    },
+    {
+      "step": 4,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 2
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:35:00+00:00",
+      "time_precision": "minute",
+      "description": "Lure message with the same KYC link"
+    },
+    {
+      "step": 5,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 8
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:41:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim opens link"
+    },
+    {
+      "step": 6,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 9
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:42:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster asks for OTP"
+    },
+    {
+      "step": 7,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 10
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:43:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim shares OTP"
+    },
+    {
+      "step": 8,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 11
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:45:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives first UPI ID"
+    },
+    {
+      "step": 9,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 12
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:52:00+00:00",
+      "time_precision": "minute",
+      "description": "Victim notices debit"
+    },
+    {
+      "step": 10,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 13
+      },
+      "action": "message_deleted",
+      "timestamp_utc": "2026-10-30T13:53:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster deletes a message"
+    },
+    {
+      "step": 11,
+      "file": "WhatsApp Chat with +91 70000 12345.txt",
+      "locator": {
+        "line_start": 14
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T13:58:00+00:00",
+      "time_precision": "minute",
+      "description": "Fraudster gives second UPI ID"
+    },
+    {
+      "step": 12,
+      "file": "WhatsApp Chat - Ravi Kumar.txt",
+      "locator": {
+        "line_start": 1
+      },
+      "action": "message",
+      "timestamp_utc": "2026-10-30T16:11:03+00:00",
+      "time_precision": "second",
+      "description": "Victim tells friend"
+    }
+  ],
+  "notes": [
+    "Bank rows have date-only precision; within 30 Oct they cannot be ordered against chat messages from the timestamp alone.",
+    "The HTML link text in the e-mail shows onlinesbi.sbi but points to sbi-kyc-verify.test.",
+    "Victim's own details are not in the files; the complainant's phone comes from the NCRP intake."
+  ]
+}

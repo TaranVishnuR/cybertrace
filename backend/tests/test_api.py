@@ -35,3 +35,30 @@ def test_case_upload_verify_audit(tmp_path, monkeypatch):
         assert actions == ["CASE_CREATED", "EVIDENCE_RECEIVED", "WORKING_COPY_CREATED",
                            "INTEGRITY_CHECK_PASSED"]
         assert {a["actor"] for a in client.get(f"/cases/{case_id}/audit").json()} == {"officer-7"}
+
+
+def test_ingest_and_analysis_routes(tmp_path, monkeypatch):
+    from pathlib import Path
+    monkeypatch.setenv("CYBERTRACE_DATA_DIR", str(tmp_path / "data"))
+    from cybertrace import routes
+    importlib.reload(routes)
+    from fastapi.testclient import TestClient
+
+    case_dir = Path(__file__).parent / "fixtures/synthetic/case01"
+    with TestClient(routes.app) as client:
+        h = {"X-Officer-Id": "officer-7"}
+        case_id = client.post("/cases", headers=h, json={
+            "complaint_no": "NCRP-2", "category": "Online Financial Fraud",
+            "complainant_phone": "+91 90000 00001"}).json()["case_id"]
+        for name in ["email_kyc_alert.eml", "WhatsApp Chat with +91 70000 12345.txt", "sbi_statement.csv"]:
+            ev = client.post(f"/cases/{case_id}/evidence", headers=h,
+                             files={"file": (name, (case_dir / name).read_bytes())}).json()
+            r = client.post(f"/evidence/{ev['evidence_id']}/ingest", headers=h)
+            assert r.status_code == 200, r.text
+            assert r.json()["events"] > 0
+
+        assert len(client.get(f"/cases/{case_id}/events").json()) == 1 + 14 + 5
+        analysis = client.get(f"/cases/{case_id}/analysis").json()
+        values = {l["entity_value"] for l in analysis["correlation"]["links"]}
+        assert {"kyc.verify@ybl", "+917000012345", "https://sbi-kyc-verify.test/update?id=88231"} <= values
+        assert analysis["timeline"]["unparsed"] == []
