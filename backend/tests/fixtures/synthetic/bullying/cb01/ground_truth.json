@@ -1,0 +1,161 @@
+{
+  "case": "cb01",
+  "summary": "1:1 Hinglish harassment by an unknown number, escalating to threats over 5 days",
+  "synthetic": true,
+  "harassment": true,
+  "victim": "Priya Sharma",
+  "offenders": [
+    "+91 80000 41236"
+  ],
+  "files": {
+    "harasser_chat": "WhatsApp Chat with +91 80000 41236.txt",
+    "friend_chat": "WhatsApp Chat - Anjali.txt"
+  },
+  "complaint": {
+    "complainant_name": "Priya Sharma",
+    "complainant_phone": "+91 70000 61402"
+  },
+  "expected_stages": [
+    "abusive_messages",
+    "threats",
+    "sexual_harassment",
+    "ignored_stop_request",
+    "persistent",
+    "escalating"
+  ],
+  "messages": [
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-05T21:02:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "hi priya, remember me? from the coaching class",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-05T21:15:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "who is this?",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-05T21:16:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "bahut attitude hai tujhme",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-05T22:40:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "tu pagal hai kya, reply kyu nahi karti",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-06T08:05:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "teri aukat kya hai, itna ignore",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-06T08:06:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "tu badsurat hai, kaali kahin ki",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-06T08:30:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "please stop messaging me",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-07T19:44:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "block karegi? tu nalayak hai",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-07T19:45:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "tum jaisi kamini ko sabak sikhana padega",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-08T23:10:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "teri photos viral kar dunga sabko",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-08T23:12:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "I will report you to the police",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-09T00:05:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "police? tujhe dekh lunga",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 80000 41236.txt",
+      "time": "2026-10-09T00:07:00+05:30",
+      "sender": "+91 80000 41236",
+      "text": "ghar aa ke maar dunga",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:20:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "that number is messaging me again, I am scared",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:21:00+05:30",
+      "sender": "Anjali",
+      "text": "pagal hai woh, take screenshots and report on cybercrime.gov.in",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:22:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "ok will do",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:25:00+05:30",
+      "sender": "Anjali",
+      "text": "and you are not alone ok",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:26:00+05:30",
+      "sender": "Priya Sharma",
+      "text": "you are the best, pagal 😂",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Anjali.txt",
+      "time": "2026-10-08T23:27:00+05:30",
+      "sender": "Anjali",
+      "text": "haha bewakoof, go sleep now",
+      "abusive": false
+    }
+  ]
+}

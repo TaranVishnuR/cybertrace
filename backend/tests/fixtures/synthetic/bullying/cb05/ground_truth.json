@@ -1,0 +1,74 @@
+{
+  "case": "cb05",
+  "summary": "BENIGN: friends' banter both ways over 3 days",
+  "synthetic": true,
+  "harassment": false,
+  "victim": "Arjun Nair",
+  "offenders": [],
+  "files": {
+    "friend_chat": "WhatsApp Chat - Rohan.txt"
+  },
+  "complaint": {
+    "complainant_name": "Arjun Nair",
+    "complainant_phone": null
+  },
+  "expected_stages": [],
+  "messages": [
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-01T20:00:00+05:30",
+      "sender": "Rohan",
+      "text": "abe pagal hai kya 😂 that was an own goal",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-01T20:01:00+05:30",
+      "sender": "Arjun Nair",
+      "text": "lol you idiot, it was a pass",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-01T20:02:00+05:30",
+      "sender": "Rohan",
+      "text": "haha bewakoof",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-02T13:00:00+05:30",
+      "sender": "Arjun Nair",
+      "text": "bro lunch?",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-02T13:01:00+05:30",
+      "sender": "Rohan",
+      "text": "shut up lol, I'm already eating",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-02T13:02:00+05:30",
+      "sender": "Arjun Nair",
+      "text": "you're so dumb haha",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-03T22:00:00+05:30",
+      "sender": "Rohan",
+      "text": "match tomorrow 7am, don't be late gadha 😂",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Rohan.txt",
+      "time": "2026-07-03T22:01:00+05:30",
+      "sender": "Arjun Nair",
+      "text": "ok ok, see you",
+      "abusive": false
+    }
+  ]
+}

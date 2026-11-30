@@ -3,6 +3,7 @@
   MOCK-2026-0001  UPI fraud (synthetic case 01: chats, e-mail, two bank statements)
   MOCK-2026-0002  insider threat (one employee's logs from the synthetic CERT-format data)
   MOCK-2026-0003  ransomware (Windows Security, System and Sysmon logs of a file server)
+  MOCK-2026-0004  cyberbullying (WhatsApp exports: harassment by an unknown number + a friend's chat)
 
 The files are uploaded (hashed, stored read-only, audited) but NOT processed,
 so the demo can show the extension doing the processing and analysis.
@@ -45,6 +46,17 @@ RANSOMWARE_COMPLAINT = {
     "description": "Files on the file server FS01 became unreadable overnight and a HOW_TO_RESTORE_FILES note "
                    "appeared. IT exported the server's Security, System and Sysmon event logs. SYNTHETIC DEMO DATA.",
 }
+BULLYING_DIR = BACKEND / "tests/fixtures/synthetic/bullying/cb01"
+BULLYING_COMPLAINT = {
+    "complaint_no": "MOCK-2026-0004",
+    "category": "Cyber Bullying / Stalking",
+    "complainant_name": "Priya Sharma (synthetic)",
+    "complainant_phone": "+91 70000 61402",
+    "description": "An unknown number has been sending abusive messages for several days, kept going after I asked "
+                   "them to stop, and is now threatening to make my photos viral and come to my house. "
+                   "SYNTHETIC DEMO DATA.",
+    "incident_date": "2026-10-05",
+}
 INSIDER_USER = "QMC5071"
 INSIDER_COMPLAINT = {
     "complaint_no": "MOCK-2026-0002",
@@ -72,7 +84,8 @@ def main(argv: list[str] | None = None) -> int:
         for complaint, files in ((COMPLAINT, [CASE_DIR / n for n in json.loads(
                 (CASE_DIR / "ground_truth.json").read_text(encoding="utf-8"))["files"].values()]),
                                  (INSIDER_COMPLAINT, insider_files),
-                                 (RANSOMWARE_COMPLAINT, sorted(RANSOMWARE_DIR.glob("*.xml")))):
+                                 (RANSOMWARE_COMPLAINT, sorted(RANSOMWARE_DIR.glob("*.xml"))),
+                                 (BULLYING_COMPLAINT, sorted(BULLYING_DIR.glob("*.txt")))):
             existing = conn.execute("SELECT case_id FROM cases WHERE ncrp_complaint_no = ?",
                                     (complaint["complaint_no"],)).fetchone()
             if existing:

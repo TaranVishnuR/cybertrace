@@ -1,0 +1,81 @@
+{
+  "case": "cb03",
+  "summary": "sextortion: recorded video call, money demand, threat to make it viral",
+  "synthetic": true,
+  "harassment": true,
+  "victim": "Rahul Verma",
+  "offenders": [
+    "+91 70000 33908"
+  ],
+  "files": {
+    "extortion_chat": "WhatsApp Chat with +91 70000 33908.txt"
+  },
+  "complaint": {
+    "complainant_name": "Rahul Verma",
+    "complainant_phone": "+91 70000 18820"
+  },
+  "expected_stages": [
+    "abusive_messages",
+    "threats",
+    "sexual_harassment",
+    "ignored_stop_request"
+  ],
+  "messages": [
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:10:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "hi dear, video call?",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:31:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "I have recorded your video call. send 20000 rs otherwise your video will be viral to all your contacts",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:33:00+05:30",
+      "sender": "Rahul Verma",
+      "text": "what? please delete it",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:35:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "pay to verify.pay88@ybl in 1 hour",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:40:00+05:30",
+      "sender": "Rahul Verma",
+      "text": "please leave me alone",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T22:41:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "pay now or i will upload your videos on youtube",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-02T23:50:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "last chance. i know where you live",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with +91 70000 33908.txt",
+      "time": "2026-11-03T09:15:00+05:30",
+      "sender": "+91 70000 33908",
+      "text": "your family will see everything today",
+      "abusive": true
+    }
+  ]
+}

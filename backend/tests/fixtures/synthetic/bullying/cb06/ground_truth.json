@@ -1,0 +1,67 @@
+{
+  "case": "cb06",
+  "summary": "BENIGN: one evening's argument both ways, apologies next day",
+  "synthetic": true,
+  "harassment": false,
+  "victim": "Ishita",
+  "offenders": [],
+  "files": {
+    "friend_chat": "WhatsApp Chat - Kavya.txt"
+  },
+  "complaint": {
+    "complainant_name": "Ishita",
+    "complainant_phone": null
+  },
+  "expected_stages": [],
+  "messages": [
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-10T21:00:00+05:30",
+      "sender": "Kavya",
+      "text": "you never returned my notes, so selfish",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-10T21:02:00+05:30",
+      "sender": "Ishita",
+      "text": "you are the one who is useless",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-10T21:03:00+05:30",
+      "sender": "Kavya",
+      "text": "shut up, you're an idiot",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-10T21:04:00+05:30",
+      "sender": "Ishita",
+      "text": "you're stupid",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-10T21:05:00+05:30",
+      "sender": "Kavya",
+      "text": "whatever, get lost",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-11T10:00:00+05:30",
+      "sender": "Kavya",
+      "text": "sorry for yesterday",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat - Kavya.txt",
+      "time": "2026-06-11T10:05:00+05:30",
+      "sender": "Ishita",
+      "text": "me too, my bad. bringing the notes today",
+      "abusive": false
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "case": "cb02",
+  "summary": "class group pile-on: three students, phone number shared, self-harm encouragement",
+  "synthetic": true,
+  "harassment": true,
+  "victim": "Aditya Rao",
+  "offenders": [
+    "Karan Mehta",
+    "Sneha",
+    "Vikram"
+  ],
+  "files": {
+    "group_chat": "WhatsApp Chat with Class 12-B.txt"
+  },
+  "complaint": {
+    "complainant_name": "Aditya Rao",
+    "complainant_phone": "+91 70000 52814"
+  },
+  "expected_stages": [
+    "abusive_messages",
+    "self_harm_encouragement",
+    "ignored_stop_request",
+    "persistent",
+    "pile_on",
+    "personal_details_exposed"
+  ],
+  "messages": [
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:00:00+05:30",
+      "sender": "Rahul",
+      "text": "did anyone finish the physics assignment?",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:02:00+05:30",
+      "sender": "Meera",
+      "text": "yes, will share the pdf",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:05:00+05:30",
+      "sender": "Aditya Rao",
+      "text": "can someone send chapter 4 notes",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:06:00+05:30",
+      "sender": "Karan Mehta",
+      "text": "aditya you are such a loser lol",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:07:00+05:30",
+      "sender": "Vikram",
+      "text": "you fat pig, do your own work",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-14T18:08:00+05:30",
+      "sender": "Rahul",
+      "text": "lol karan you idiot 😂",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-15T20:10:00+05:30",
+      "sender": "Sneha",
+      "text": "everyone hates you aditya",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-15T20:11:00+05:30",
+      "sender": "Karan Mehta",
+      "text": "this is his number 70000 52814, everyone call him and tell him what a freak he is",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-15T20:15:00+05:30",
+      "sender": "Meera",
+      "text": "guys stop it, this is not funny",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-15T20:20:00+05:30",
+      "sender": "Aditya Rao",
+      "text": "please stop this guys",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-16T21:30:00+05:30",
+      "sender": "Vikram",
+      "text": "cry more you idiot",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-16T21:31:00+05:30",
+      "sender": "Sneha",
+      "text": "lol he's crying now, nobody likes you aditya",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-16T21:33:00+05:30",
+      "sender": "Karan Mehta",
+      "text": "u r so pathetic",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-16T21:35:00+05:30",
+      "sender": "Vikram",
+      "text": "just go die",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-17T17:00:00+05:30",
+      "sender": "Rahul",
+      "text": "test is on monday right?",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-17T17:01:00+05:30",
+      "sender": "Meera",
+      "text": "yes, chapters 3 to 5",
+      "abusive": false
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-17T17:10:00+05:30",
+      "sender": "Karan Mehta",
+      "text": "leave this group you loser",
+      "abusive": true
+    },
+    {
+      "file": "WhatsApp Chat with Class 12-B.txt",
+      "time": "2026-09-17T17:11:00+05:30",
+      "sender": "Sneha",
+      "text": "nobody wants you here",
+      "abusive": true
+    }
+  ]
+}

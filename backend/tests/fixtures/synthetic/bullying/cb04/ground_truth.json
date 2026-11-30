@@ -1,0 +1,75 @@
+{
+  "case": "cb04",
+  "summary": "screenshots only: classmate insults, exclusion and a threat to post photos",
+  "synthetic": true,
+  "harassment": true,
+  "victim": "Neha Gupta",
+  "offenders": [
+    "Tanya"
+  ],
+  "files": {
+    "shot1": "screenshot_1.png",
+    "shot2": "screenshot_2.png"
+  },
+  "complaint": {
+    "complainant_name": "Neha Gupta",
+    "complainant_phone": "+91 70000 74190"
+  },
+  "expected_stages": [
+    "abusive_messages",
+    "sexual_harassment",
+    "ignored_stop_request",
+    "escalating"
+  ],
+  "messages": [
+    {
+      "file": "screenshot_1.png",
+      "time": "2026-08-20T16:20:00+05:30",
+      "sender": "Tanya",
+      "text": "you are so ugly",
+      "abusive": true
+    },
+    {
+      "file": "screenshot_1.png",
+      "time": "2026-08-20T16:21:00+05:30",
+      "sender": "Tanya",
+      "text": "nobody likes you in class",
+      "abusive": true
+    },
+    {
+      "file": "screenshot_1.png",
+      "time": "2026-08-20T16:30:00+05:30",
+      "sender": "owner",
+      "text": "why are you doing this",
+      "abusive": false
+    },
+    {
+      "file": "screenshot_1.png",
+      "time": "2026-08-20T16:31:00+05:30",
+      "sender": "owner",
+      "text": "please stop",
+      "abusive": false
+    },
+    {
+      "file": "screenshot_2.png",
+      "time": "2026-08-22T19:05:00+05:30",
+      "sender": "Tanya",
+      "text": "cry baby, you are pathetic",
+      "abusive": true
+    },
+    {
+      "file": "screenshot_2.png",
+      "time": "2026-08-22T19:06:00+05:30",
+      "sender": "Tanya",
+      "text": "everyone hates you",
+      "abusive": true
+    },
+    {
+      "file": "screenshot_2.png",
+      "time": "2026-08-22T19:08:00+05:30",
+      "sender": "Tanya",
+      "text": "I will post your photos everywhere",
+      "abusive": true
+    }
+  ]
+}

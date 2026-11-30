@@ -8,7 +8,7 @@ project; it is not, and must not be presented as, a government website.
 ```bash
 cd backend
 pip install -r requirements.txt
-python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud), -0002 (insider threat), -0003 (ransomware)
+python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud), -0002 (insider threat), -0003 (ransomware), -0004 (cyberbullying)
 uvicorn app.main:app --reload             # or: uvicorn cybertrace.routes:app --reload
 ```
 
@@ -60,3 +60,8 @@ To reset: stop the server and delete `backend/storage/`.
   files in minutes), so a backup job writing 400 .bak files is not an alarm (`python scripts/evaluate_ransomware.py`).
 - Measured result on case01: timeline order Kendall τ 1.0 vs 0.576 for the naive baseline
   (`python scripts/evaluate_case.py`).
+
+Then open **MOCK-2026-0004** (cyberbullying, two WhatsApp exports from the victim's phone). The Summary names the
+victim and the unknown number harassing her, and shows that the abuse went on for 5 days, continued after she asked
+it to stop, and escalated to threats and a threat to make her photos viral. Her friend's chat ("pagal 😂") is
+recognised as banter, not abuse. Each step links to the exact message lines.
