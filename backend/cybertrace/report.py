@@ -195,7 +195,18 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
     rows = rows[:MAX_ROWS]
     w("<h2>4. Reconstructed timeline (key events)</h2><table><tr><th>When</th><th>File</th><th>Who</th>"
       "<th>What</th><th>Evidence</th></tr>")
+    grouped: list[tuple[dict, int]] = []  # (first row of a run, how many more rows in the run)
     for r in rows:
+        if grouped and r["action"] == grouped[-1][0]["action"] and r["source"] == grouped[-1][0]["source"] \
+                and r["action"] not in ("message", "debit", "credit"):
+            grouped[-1] = (grouped[-1][0], grouped[-1][1] + 1)
+        else:
+            grouped.append((r, 0))
+    run_ids = {}
+    for first, extra in grouped:
+        i = rows.index(first)
+        run_ids[first["event_id"]] = [x["event_id"] for x in rows[i:i + extra + 1]]
+    for r, extra in grouped:
         ev = by_id[r["event_id"]]
         a = ev.get("attributes", {})
         what = r["action"]
@@ -211,8 +222,10 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
                 snippet = mask_code(snippet)
             what = f"“{snippet[:90]}{'…' if len(snippet) > 90 else ''}”"
         flags = " †" if r["tz_assumed"] else ""
+        if extra:
+            what += f" (+{extra} more like this until {rows[rows.index(r) + extra]['timestamp_display']})"
         w(f"<tr><td>{_e(r['timestamp_display'])}{flags}</td><td>{_e(r['source'])}</td><td>{_e(r['actor'])}</td>"
-          f"<td>{_e(what)}</td><td>{notes.cite(r['event_id'])}</td></tr>")
+          f"<td>{_e(what)}</td><td>{notes.cite(run_ids[r['event_id']])}</td></tr>")
     if more > 0:
         w(f"<tr><td colspan=\"5\" class=\"muted\">… {more} more key event(s) not listed</td></tr>")
     w("</table><p class=\"muted\">† time zone not stated in the source; shown in IST, except organisation logs, "

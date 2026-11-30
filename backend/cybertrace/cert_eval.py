@@ -3,13 +3,17 @@
 Works on the real CERT r4.2 release and on the synthetic copy in
 tests/fixtures/synthetic/cert_small (same layout).
 
-Measures (user level: is this person one of the insiders?):
+Measures (user level: is this person one of the insiders?). The detector's
+rules and thresholds are NOT changed by anything here; the ranking measures and
+the flag breakdown are computed from the same scores:
   precision / recall / F1 of flagged users
   precision@k with k = number of true insiders (ranking quality)
   recall per scenario
   localisation: share of detected insiders with a flagged day inside the
                 incident (days of their answer-key records)
   false alarms on known decoys (synthetic data only)
+  average precision and recall within the top 50 / 100 / 200 ranked users
+  which patterns and indicators the true and false flags rest on
 and the same for a BASELINE of static rules without personal history:
   flag anyone with an after-hours USB connect, or any leak-site / keylogger visit.
 """
@@ -108,6 +112,30 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
     decoys_file = Path(answers_dir) / "decoys.json"
     decoys = {u for v in json.loads(decoys_file.read_text()).values() for u in v} if decoys_file.exists() else set()
 
+    # ranking measures, from the same scores (users with no indicator score 0 and rank last)
+    scores = {r["user"]: r["score"] for r in results}
+    ranking = sorted(users_seen, key=lambda u: (-scores.get(u, 0.0), u))
+    hits, precisions = 0, []
+    for i, u in enumerate(ranking, start=1):
+        if u in truth_users:
+            hits += 1
+            precisions.append(hits / i)
+    avg_precision = round(sum(precisions) / len(truth_users), 3) if truth_users else None
+    recall_at = {n: round(len(set(ranking[:n]) & truth_users) / len(truth_users), 3) for n in (50, 100, 200) if truth_users}
+    rank_of = {u: i for i, u in enumerate(ranking, start=1)}
+    insider_ranks = sorted(rank_of[u] for u in truth_users if u in rank_of)
+
+    # what drives the flags: patterns and indicator kinds among true and false positives
+    def breakdown(users: set[str]) -> dict:
+        pat, ind = defaultdict(int), defaultdict(int)
+        for u in users:
+            r = by_user[u]
+            for p in (r["patterns"] or [{"pattern": "none"}]):
+                pat[p["pattern"]] += 1
+            for kind in {i["indicator"] for i in r["indicators"]}:
+                ind[kind] += 1
+        return {"patterns": dict(sorted(pat.items())), "indicators": dict(sorted(ind.items(), key=lambda x: -x[1]))}
+
     top = []
     for r in results[:max(k * 2, 10)]:
         top.append({"user": r["user"], "score": r["score"], "flagged": r["flagged"], "insider": r["user"] in truth_users,
@@ -123,6 +151,14 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
         "localised": f"{localised}/{len(truth_users & flagged)}",
         "decoy_false_alarms": sorted(decoys & flagged) if decoys else None,
         "missed": sorted(truth_users - flagged),
+        "average_precision": avg_precision, "recall_at": recall_at,
+        "insider_rank_median": insider_ranks[len(insider_ranks) // 2] if insider_ranks else None,
+        "flag_drivers": {"true_positives": breakdown(flagged & truth_users),
+                         "false_positives": breakdown(flagged - truth_users)},
+        "user_scores": [{"user": r["user"], "score": r["score"], "flagged": r["flagged"], "insider": r["user"] in truth_users,
+                   "scenario": truth.get(r["user"], {}).get("scenario"), "patterns": [p["pattern"] for p in r["patterns"]],
+                   "indicators": sorted({i["indicator"] for i in r["indicators"]}), "departed": r["departed"]}
+                  for r in results],
         "false_positives": sorted(flagged - truth_users)[:50],
         "top": top,
     }
@@ -141,6 +177,20 @@ def to_markdown(r: dict) -> str:
     if r["decoy_false_alarms"] is not None:
         L.append(f"- False alarms on planted decoys: {len(r['decoy_false_alarms'])}"
                  + (f" ({', '.join(r['decoy_false_alarms'])})" if r["decoy_false_alarms"] else ""))
+    if r.get("recall_at"):
+        L += ["", "Ranking (for an investigator reviewing the highest-scoring users first):", "",
+              "| Average precision | Insiders in top 50 | top 100 | top 200 | Median insider rank |", "|---|---|---|---|---|",
+              f"| {r['average_precision']} | {r['recall_at'].get(50)} | {r['recall_at'].get(100)} | "
+              f"{r['recall_at'].get(200)} | {r['insider_rank_median']} of {r['users']} |"]
+    if r.get("flag_drivers"):
+        tp, fp = r["flag_drivers"]["true_positives"], r["flag_drivers"]["false_positives"]
+        pats = sorted(set(tp["patterns"]) | set(fp["patterns"]))
+        L += ["", "What the flags rest on (users can have several patterns):", "",
+              "| Pattern | Insiders flagged | Non-insiders flagged |", "|---|---|---|"]
+        L += [f"| {p} | {tp['patterns'].get(p, 0)} | {fp['patterns'].get(p, 0)} |" for p in pats]
+        kinds = sorted(set(tp["indicators"]) | set(fp["indicators"]), key=lambda k: -(fp["indicators"].get(k, 0)))
+        L += ["", "| Indicator present | Insiders flagged | Non-insiders flagged |", "|---|---|---|"]
+        L += [f"| {k} | {tp['indicators'].get(k, 0)} | {fp['indicators'].get(k, 0)} |" for k in kinds]
     L += ["", "| Scenario | Insiders | Detected (CyberTrace) | Detected (baseline) |", "|---|---|---|---|"]
     for s, v in r["per_scenario"].items():
         L.append(f"| {s} | {v['insiders']} | {v['detected']} ({v['recall']}) | {v['baseline_detected']} |")

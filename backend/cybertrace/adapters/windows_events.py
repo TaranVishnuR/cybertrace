@@ -11,8 +11,12 @@ UTC, so no time zone is assumed. Recognised records get a readable action:
              4728/4732/4756 group_member_added, 4688 process_created,
              4698 task_created, 4663 file_access, 1102 log_cleared
   System     7045 service_installed, 104 log_cleared
-  Sysmon     1 process_created, 11 file_created, 23/26 file_deleted
+  Sysmon     1 process_created, 11 file_created, 23/26 file_deleted, 17/18 pipe_created/connected
+  Security   5145 share_access (network share / named pipe access)
   Defender   5001 defender_disabled
+1102 and 104 count as "log cleared" only when written by Microsoft-Windows-Eventlog,
+and 5001 only from Defender, as Windows does; the same numbers from other
+providers mean other things.
 Anything else is kept as "windows_event" with its fields, so nothing is lost.
 
 Entities added from fields: IP addresses, user accounts (DOMAIN\\user) and the
@@ -42,7 +46,11 @@ ACTIONS = {
     ("system", 7045): "service_installed", ("system", 104): "log_cleared",
     ("sysmon", 1): "process_created", ("sysmon", 11): "file_created", ("sysmon", 23): "file_deleted",
     ("sysmon", 26): "file_deleted", ("defender", 5001): "defender_disabled",
+    ("sysmon", 17): "pipe_created", ("sysmon", 18): "pipe_connected", ("security", 5145): "share_access",
 }
+# Some event IDs mean the documented thing only when written by a specific source;
+# 104 or 1102 from another provider is a different event.
+REQUIRED_PROVIDER = {1102: "eventlog", 104: "eventlog", 5001: "defender"}
 LOGON_TYPES = {"2": "interactive", "3": "network", "4": "batch", "5": "service", "7": "unlock",
                "8": "network cleartext", "9": "new credentials", "10": "remote desktop", "11": "cached"}
 
@@ -157,6 +165,9 @@ def summarise(r: dict) -> tuple[str, str, str | None]:
     """(action, readable text, actor) for a normalised record."""
     f, fam, eid = r["fields"], r["family"], r["event_id"]
     action = ACTIONS.get((fam, eid), "windows_event")
+    need = REQUIRED_PROVIDER.get(eid)
+    if need and need not in r["provider"].lower():
+        action = "windows_event"
     actor = _account(f, "Target") if eid in (4624, 4625, 4720) else _account(f, "Subject")
     if action == "logon":
         lt = LOGON_TYPES.get(f.get("LogonType", ""), f.get("LogonType", "?"))
@@ -186,6 +197,11 @@ def summarise(r: dict) -> tuple[str, str, str | None]:
         text = f"File access: {f.get('ObjectName')} by {f.get('SubjectUserName')} ({f.get('AccessList', '').strip()})"
     elif action == "defender_disabled":
         text = "Microsoft Defender real-time protection disabled"
+    elif action in ("pipe_created", "pipe_connected"):
+        text = f"Named pipe {f.get('PipeName')} {'created' if action == 'pipe_created' else 'connected'} by {f.get('Image')}"
+    elif action == "share_access":
+        text = (f"Share access {f.get('ShareName')}\\{f.get('RelativeTargetName', '')} by {f.get('SubjectUserName')} "
+                f"from {f.get('IpAddress', '-')}")
     else:
         text = f"Event {eid} from {r['provider'] or r['channel']}"
     return action, text, actor

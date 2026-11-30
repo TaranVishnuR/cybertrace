@@ -182,8 +182,16 @@ function renderTimeline(a) {
   const keyOnly = el("input", { type: "checkbox", checked: "" });
   const list = el("div", { class: "tl" });
   const draw = () => {
-    const rows = t.timeline.filter((r) => !keyOnly.checked || state.keyIds.has(r.event_id));
-    fill(list, rows.map((r) => {
+    const all = t.timeline.filter((r) => !keyOnly.checked || state.keyIds.has(r.event_id));
+    // collapse runs of the same action in the same file (e.g. 140 failed logons) into one row
+    const rows = [];
+    for (const r of all) {
+      const last = rows[rows.length - 1];
+      if (last && last.r.action === r.action && last.r.source === r.source && !["message", "debit", "credit"].includes(r.action)) {
+        last.more.push(r);
+      } else rows.push({ r, more: [] });
+    }
+    fill(list, rows.map(({ r, more }) => {
       const ev = state.events[r.event_id] || {};
       const attrs = ev.attributes || {};
       let text = r.action;
@@ -195,8 +203,9 @@ function renderTimeline(a) {
         el("div", { class: "when" }, r.timestamp_display + (r.tz_assumed ? " †" : "")),
         el("div", { class: "src" }, `${r.source}${r.actor ? " · " + r.actor : ""}`),
         el("div", { class: "txt" }, text),
+        more.length ? el("div", { class: "muted" }, `+${more.length} more like this, until ${more[more.length - 1].timestamp_display}`) : null,
         (r.window_basis || []).map((b) => el("div", { class: "muted" }, `${b.bound === "not_before" ? "Not before" : "Not after"}: ${b.reason}`)),
-        sourcesToggle([r.event_id]));
+        sourcesToggle([r.event_id, ...more.map((m) => m.event_id)]));
     }));
   };
   keyOnly.addEventListener("change", draw);
@@ -215,6 +224,12 @@ function renderGraph(graph, a) {
   // The graph shows links BETWEEN files: keep identifiers seen in two or more files.
   const crossIds = new Set(g.nodes.filter((n) => n.data.kind === "entity" && n.data.source_count >= 2 && !n.data.hub).map((n) => n.data.id));
   const multi = a.clusters.filter((c) => c.sources.length >= 2);
+  const crossNodes = g.nodes.filter((n) => crossIds.has(n.data.id));
+  if (crossNodes.length && crossNodes.every((n) => n.data.entity_type === "host")) {
+    fill($("#tab-graph"), el("h3", {}, "Evidence graph"),
+      el("p", { class: "muted" }, `These files are linked only by the computer they came from (${crossNodes.map((n) => n.data.label).join(", ")}): they are logs of the same machine. The attack itself is in the Summary and Timeline tabs.`));
+    return;
+  }
   if (!crossIds.size) {
     fill($("#tab-graph"), el("h3", {}, "Evidence graph"),
       el("p", { class: "muted" }, "No phone number, UPI ID, link, e-mail address or IP appears in more than one evidence file, so there are no cross-file links to draw. For single-source logs, see the Summary and Timeline tabs."));
@@ -270,7 +285,7 @@ function renderGraph(graph, a) {
   const hidden = g.nodes.filter((n) => n.data.kind === "event").length - events.length - trimmed;
   fill($("#tab-graph"), 
     el("h3", {}, "Evidence graph"),
-    el("div", { class: "muted" }, "Diamonds: shared phone numbers, UPI IDs, links. Dots: events, coloured by file; black ring = part of the matched pattern. Click a dot for its source. Only identifiers found in two or more files are drawn."),
+    el("div", { class: "muted" }, "Diamonds: identifiers found in two or more files (phone numbers, UPI IDs, links, e-mail addresses, accounts, computers). Dots: events, coloured by file; black ring = part of the matched pattern. Click a dot for its source."),
     svg,
     el("div", { class: "legend" }, sources.map((s) => el("span", {}, el("i", { style: `background:${color[s]}` }), s))),
     hidden ? el("div", { class: "muted" }, `${hidden} event(s) share nothing with other evidence and are not drawn.`) : null,

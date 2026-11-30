@@ -26,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder")
     ap.add_argument("--limit", type=int, default=500)
+    ap.add_argument("--details", action="store_true", help="print the reason behind each stage found")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -45,6 +46,11 @@ def main(argv: list[str] | None = None) -> int:
         stages = [s["stage"] for s in r["stages"] if s["matched"]]
         totals.update(stages)
         print(f"{p.relative_to(args.folder)}: {len(recs)} events; stages: {', '.join(stages) or '-'}")
+        if args.details:
+            for s in r["stages"]:
+                if s["matched"]:
+                    for note in s["notes"][:3]:
+                        print(f"    {s['stage']}: {note[:200]}")
     print(f"\n{len(files)} files, {failed} unreadable. Files per stage: {dict(totals)}")
     return 0
 

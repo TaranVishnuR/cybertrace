@@ -6,7 +6,8 @@ usual attack chain, each step citing its events:
   brute_force          >= 10 failed logons from one IP within 10 minutes
   initial_access       a successful network / RDP logon from that IP (or RDP from a public IP)
   new_admin            an account created and/or added to an administrators group
-  persistence          a service or scheduled task pointing at a user-writable path, or PsExec
+  persistence          a service or scheduled task pointing at a user-writable path, or PsExec-style
+                       remote execution (tool name, its named pipes, or access to them over a share)
   defense_evasion      event log cleared, Defender real-time protection turned off
   recovery_inhibited   shadow copies / backups / recovery deleted (vssadmin, wmic, bcdedit, wbadmin, PowerShell)
   mass_encryption      >= 50 files within 10 minutes renamed to <original name>.<same new extension>
@@ -45,6 +46,9 @@ DOC_EXT = {"doc", "docx", "xls", "xlsx", "ppt", "pptx", "pdf", "txt", "csv", "jp
            "rtf", "mp4", "mov", "eml", "pst", "ost", "py", "js", "java", "cs", "html", "htm", "log", "ini", "key"}
 DOUBLE_EXT_RE = re.compile(r"\.([A-Za-z0-9]{1,5})\.([A-Za-z0-9_\-]{2,16})$")
 ADMIN_GROUP_RE = re.compile(r"admin", re.IGNORECASE)
+# PsExec-style remote execution: known tool pipes, or the -stdin/-stdout/-stderr pipes
+# PsExec creates for each session, which keep that suffix even when the tool is renamed.
+REMOTE_EXEC_PIPE_RE = re.compile(r"psexesvc|remcom|paexec|csexec|-(stdin|stdout|stderr)$", re.IGNORECASE)
 
 STAGES = [
     ("brute_force", "Password guessing (many failed logons)"),
@@ -143,6 +147,12 @@ def analyse(records: list[dict]) -> dict:
             content = " ".join(f.values())
             if USER_WRITABLE_RE.search(content):
                 hit("persistence", [r["ref"]], f"{_fmt(r['time'])}: scheduled task {f.get('TaskName')} runs from a user-writable path")
+        elif r["action"] in ("pipe_created", "pipe_connected") and REMOTE_EXEC_PIPE_RE.search(f.get("PipeName", "")):
+            hit("persistence", [r["ref"]], f"{_fmt(r['time'])}: remote-execution pipe {f.get('PipeName')} on {r['computer']}")
+        elif (r["action"] == "share_access" and f.get("ShareName", "").upper().endswith("IPC$")
+              and REMOTE_EXEC_PIPE_RE.search(f.get("RelativeTargetName", ""))):
+            hit("persistence", [r["ref"]], f"{_fmt(r['time'])}: remote-execution pipe {f.get('RelativeTargetName')} "
+                                           f"opened over the network from {f.get('IpAddress', '?')} on {r['computer']}")
         elif r["action"] == "log_cleared":
             hit("defense_evasion", [r["ref"]], f"{_fmt(r['time'])}: {r['channel'] or 'event'} log cleared on {r['computer']}")
         elif r["action"] == "defender_disabled":

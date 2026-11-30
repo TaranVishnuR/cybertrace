@@ -5,7 +5,10 @@ Defender.xml) in the format of Event Viewer "Save as XML" / `wevtutil qe /f:xml`
 plus ground_truth.json. Everything is invented: corp.local hosts, documentation
 IP ranges (198.51.100.0/24, 203.0.113.0/24), made-up extensions and notes.
 
-  rw01  RDP brute force -> logon -> new admin -> logs cleared -> shadow copies deleted -> encryption + notes
+  rw01  RDP brute force -> logon -> new admin -> shadow copies deleted -> encryption + notes -> logs cleared.
+        The logs are cleared on the server, so the exported files stand for copies forwarded to a central
+        log collector (Windows Event Forwarding / SIEM) before clearing, which is how such cases are usually
+        reconstructed.
   rw02  no password guessing: a user's PowerShell -> PsExec to the file server -> Defender off ->
         wmic + bcdedit -> encryption on the file server, HTA note
   rw03  brute force, then encryption on TWO computers (workstation and file server)
@@ -29,11 +32,12 @@ from xml.sax.saxutils import escape
 
 NS = "http://schemas.microsoft.com/win/2004/08/events/event"
 PROVIDERS = {"security": ("Microsoft-Windows-Security-Auditing", "Security"),
+             "security_eventlog": ("Microsoft-Windows-Eventlog", "Security"),  # 1102 "audit log cleared"
              "system": ("Service Control Manager", "System"),
              "eventlog": ("Microsoft-Windows-Eventlog", "System"),
              "sysmon": ("Microsoft-Windows-Sysmon", "Microsoft-Windows-Sysmon/Operational"),
              "defender": ("Microsoft-Windows-Windows Defender", "Microsoft-Windows-Windows Defender/Operational")}
-FILE_OF = {"security": "Security.xml", "system": "System.xml", "eventlog": "System.xml", "sysmon": "Sysmon.xml",
+FILE_OF = {"security": "Security.xml", "security_eventlog": "Security.xml", "system": "System.xml", "eventlog": "System.xml", "sysmon": "Sysmon.xml",
            "defender": "Defender.xml"}
 DOCS = ["budget", "invoice", "contract", "payroll", "minutes", "plan", "report", "photo", "scan", "design", "notes"]
 EXTS = ["docx", "xlsx", "pdf", "jpg", "pptx", "csv"]
@@ -131,7 +135,7 @@ class Case:
         self.truth["expected_stages"].add("new_admin")
 
     def clear_logs(self, t, host, by):
-        self.ev("security", t, 1102, host, user_data=(f"<LogFileCleared xmlns='http://manifests.microsoft.com/win/2004/08/"
+        self.ev("security_eventlog", t, 1102, host, user_data=(f"<LogFileCleared xmlns='http://manifests.microsoft.com/win/2004/08/"
                                                       f"windows/eventlog'><SubjectUserName>{by}</SubjectUserName>"
                                                       f"<SubjectDomainName>CORP</SubjectDomainName></LogFileCleared>"))
         self.ev("eventlog", t + timedelta(seconds=2), 104, host, user_data=(

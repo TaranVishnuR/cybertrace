@@ -71,7 +71,8 @@ def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc
         if r["encryption"]:
             first = r["encryption"][0]
             note = r["ransom_notes"][0]["name"] if r["ransom_notes"] else None
-            ids = stage["mass_encryption"]["event_ids"] + stage["ransom_note"]["event_ids"]
+            ids = (stage["recovery_inhibited"]["event_ids"] + stage["mass_encryption"]["event_ids"][:2]
+                   + stage["ransom_note"]["event_ids"][:1])
             alerts.append({"type": "recovery", "priority": "high", "title": "Recover from backups taken before encryption",
                            "lines": [f"Encryption started {_short(first['start_utc'])}: restore from backups made before this",
                                      f"Extension {first['extension']}" + (f", note '{note}'" if note else "")

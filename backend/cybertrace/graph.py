@@ -147,7 +147,8 @@ def to_cytoscape(g: nx.Graph, clusters: list[dict] | None = None) -> dict:
                                    "actor": d["actor"], "timestamp_utc": d["timestamp_utc"],
                                    "event_id": d["event_id"], "cluster": cluster_of.get(d["event_id"])}})
         else:
-            nodes.append({"data": {"id": n, "kind": "entity", "label": d["value"], "entity_type": d["entity_type"],
+            nodes.append({"data": {"id": n, "kind": "entity", "label": (d["raw_forms"] or [d["value"]])[0],
+                                   "entity_type": d["entity_type"],
                                    "hub": d["hub"], "weight": d["weight"], "source_count": d["source_count"]}})
     for a, b, d in g.edges(data=True):
         if a in keep and b in keep:
