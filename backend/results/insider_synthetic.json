@@ -1,0 +1,202 @@
+{
+  "dataset": "4.2",
+  "data_dir": "/home/claude/phase6/backend/tests/fixtures/synthetic/cert_small",
+  "skipped_files": [],
+  "rows": 21119,
+  "users": 40,
+  "seconds": 0.2,
+  "detector": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "flagged": 5,
+    "true_positives": 5,
+    "insiders": 5
+  },
+  "precision_at_k": 1.0,
+  "k": 5,
+  "baseline": {
+    "precision": 0.667,
+    "recall": 0.8,
+    "f1": 0.727,
+    "flagged": 6,
+    "true_positives": 4,
+    "insiders": 5
+  },
+  "per_scenario": {
+    "1": {
+      "insiders": 2,
+      "detected": 2,
+      "recall": 1.0,
+      "baseline_detected": 2
+    },
+    "2": {
+      "insiders": 2,
+      "detected": 2,
+      "recall": 1.0,
+      "baseline_detected": 1
+    },
+    "3": {
+      "insiders": 1,
+      "detected": 1,
+      "recall": 1.0,
+      "baseline_detected": 1
+    }
+  },
+  "localised": "5/5",
+  "decoy_false_alarms": [],
+  "missed": [],
+  "false_positives": [],
+  "top": [
+    {
+      "user": "QMC5071",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-04-08: logged on after hours (1x); did so on only 0 of 28 earlier active days",
+        "2010-04-08: used a USB drive (1 connects); did so on only 0 of 28 earlier active days",
+        "2010-04-08: visited a leak / paste site (1x)",
+        "2010-04-09: logged on after hours (1x); did so on only 1 of 29 earlier active days"
+      ]
+    },
+    {
+      "user": "VOP3749",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-04-15: logged on after hours (1x); did so on only 0 of 33 earlier active days",
+        "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+        "2010-04-15: visited a leak / paste site (1x)",
+        "2010-04-16: logged on after hours (1x); did so on only 1 of 34 earlier active days"
+      ]
+    },
+    {
+      "user": "FWH9333",
+      "score": 13.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-04-14: keylogger-related download or page (1x)",
+        "2010-04-15: logged on after hours (1x); did so on only 0 of 33 earlier active days",
+        "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+        "2010-04-15: logged on to PC-1293 (dedicated PC of JPI1383) for the first time"
+      ]
+    },
+    {
+      "user": "VUH7300",
+      "score": 13.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-31: 3 visits to job-search sites",
+        "2010-04-01: 2 visits to job-search sites",
+        "2010-04-02: 3 visits to job-search sites",
+        "2010-04-20: 12 USB connects vs a normal 1.6 on USB days"
+      ]
+    },
+    {
+      "user": "KDG7541",
+      "score": 10.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-04-03: 4 visits to job-search sites",
+        "2010-04-04: 3 visits to job-search sites",
+        "2010-04-05: 3 visits to job-search sites",
+        "2010-04-24: 10 USB connects vs a normal 1.7 on USB days"
+      ]
+    },
+    {
+      "user": "AQM1824",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-05: 3 visits to job-search sites",
+        "2010-04-06: 3 visits to job-search sites",
+        "2010-04-07: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CZX7835",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+        "2010-04-18: used a USB drive (1 connects); did so on only 1 of 35 earlier active days"
+      ]
+    },
+    {
+      "user": "NLH2660",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-10: logged on after hours (1x); did so on only 0 of 30 earlier active days",
+        "2010-04-11: logged on after hours (1x); did so on only 1 of 31 earlier active days"
+      ]
+    },
+    {
+      "user": "JPI1383",
+      "score": 1.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-16: logged on to PC-7381 (dedicated PC of FWH9333) for the first time",
+        "2010-04-16: sent an e-mail to 15+ recipients for the first time"
+      ]
+    },
+    {
+      "user": "EFK1985",
+      "score": 0.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-29: logged on to PC-6439 (dedicated PC of MKI3029) for the first time"
+      ]
+    }
+  ]
+}

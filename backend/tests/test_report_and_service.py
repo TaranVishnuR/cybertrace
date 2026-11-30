@@ -53,7 +53,8 @@ def test_report_escapes_hostile_evidence(conn, settings, case):
 
 def test_run_playbooks_tags_events_and_audits(conn, settings, case):
     load_case01(conn, settings, case)
-    (pb,) = case_service.run_playbooks(conn, settings, case["case_id"], "officer-1")
+    pb = next(p for p in case_service.run_playbooks(conn, settings, case["case_id"], "officer-1")
+              if p["playbook"] == "upi_fraud")
     tagged = {r[0] for r in conn.execute("SELECT event_id FROM events WHERE scenario_tag = 'upi_fraud'")}
     assert tagged == set(pb["event_ids"]) and len(tagged) >= 10
     last = db.list_audit(conn, case["case_id"])[-1]
@@ -82,7 +83,8 @@ def test_demo_loader_is_idempotent(tmp_path, monkeypatch, capsys):
     spec.loader.exec_module(mod)
     assert mod.main(["--ingest"]) == 0
     assert mod.main([]) == 0
-    assert "already loaded" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert out.count("already loaded") == 2 and "MOCK-2026-0002" in out
 
 
 def test_portal_is_labelled_as_mock():

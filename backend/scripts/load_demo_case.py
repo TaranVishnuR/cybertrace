@@ -1,4 +1,7 @@
-"""Load synthetic case 01 into the CyberTrace database as a demo complaint.
+"""Load demo complaints into the CyberTrace database.
+
+  MOCK-2026-0001  UPI fraud (synthetic case 01: chats, e-mail, two bank statements)
+  MOCK-2026-0002  insider threat (one employee's logs from the synthetic CERT-format data)
 
 The files are uploaded (hashed, stored read-only, audited) but NOT processed,
 so the demo can show the extension doing the processing and analysis.
@@ -20,6 +23,9 @@ sys.path.insert(0, str(BACKEND))
 from cybertrace import custody, db, ingest  # noqa: E402
 from cybertrace.settings import ensure_dirs, get_settings  # noqa: E402
 
+sys.path.insert(0, str(BACKEND / "scripts"))
+from cert_extract_user import extract  # noqa: E402
+
 CASE_DIR = BACKEND / "tests/fixtures/synthetic/case01"
 COMPLAINT = {
     "complaint_no": "MOCK-2026-0001",
@@ -29,6 +35,14 @@ COMPLAINT = {
     "description": "Received an SBI KYC update message, shared an OTP and lost Rs 74,999 over two UPI payments. "
                    "SYNTHETIC DEMO DATA.",
     "incident_date": "2026-10-30",
+}
+INSIDER_USER = "QMC5071"
+INSIDER_COMPLAINT = {
+    "complaint_no": "MOCK-2026-0002",
+    "category": "Data Theft / Insider",
+    "complainant_name": "DTAA Corp security team (synthetic)",
+    "description": f"Suspected leak of confidential plans by employee {INSIDER_USER}, who left the company. "
+                   "Organisation supplied the employee's logon, USB, file, e-mail and web logs. SYNTHETIC DEMO DATA.",
 }
 
 
@@ -41,21 +55,28 @@ def main(argv: list[str] | None = None) -> int:
     ensure_dirs(settings)
     conn = db.connect(settings)
     db.init_db(conn)
-    existing = conn.execute("SELECT case_id FROM cases WHERE ncrp_complaint_no = ?",
-                            (COMPLAINT["complaint_no"],)).fetchone()
-    if existing:
-        print(f"Demo complaint already loaded: case {existing['case_id']} (data: {settings.data_dir})")
-        return 0
-    case = db.create_case(conn, COMPLAINT, actor="demo-loader")
-    truth = json.loads((CASE_DIR / "ground_truth.json").read_text(encoding="utf-8"))
-    for name in truth["files"].values():
-        with open(CASE_DIR / name, "rb") as f:
-            ev = custody.store_upload(conn, settings, case_id=case["case_id"], stream=f,
-                                      original_name=name, actor="demo-loader")
-        if args.ingest:
-            ingest.ingest_evidence(conn, settings, ev["evidence_id"], "demo-loader")
-        print(f"  uploaded {name}")
-    print(f"Demo complaint {COMPLAINT['complaint_no']} loaded as case {case['case_id']} (data: {settings.data_dir})")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        extract(BACKEND / "tests/fixtures/synthetic/cert_small", INSIDER_USER, Path(tmp))
+        insider_files = sorted(Path(tmp).iterdir())
+        for complaint, files in ((COMPLAINT, [CASE_DIR / n for n in json.loads(
+                (CASE_DIR / "ground_truth.json").read_text(encoding="utf-8"))["files"].values()]),
+                                 (INSIDER_COMPLAINT, insider_files)):
+            existing = conn.execute("SELECT case_id FROM cases WHERE ncrp_complaint_no = ?",
+                                    (complaint["complaint_no"],)).fetchone()
+            if existing:
+                print(f"Demo complaint {complaint['complaint_no']} already loaded: case {existing['case_id']}")
+                continue
+            case = db.create_case(conn, complaint, actor="demo-loader")
+            for path in files:
+                with open(path, "rb") as f:
+                    ev = custody.store_upload(conn, settings, case_id=case["case_id"], stream=f,
+                                              original_name=path.name, actor="demo-loader")
+                if args.ingest:
+                    ingest.ingest_evidence(conn, settings, ev["evidence_id"], "demo-loader")
+                print(f"  uploaded {path.name}")
+            print(f"Demo complaint {complaint['complaint_no']} loaded as case {case['case_id']}")
+    print(f"(data: {settings.data_dir})")
     return 0
 
 

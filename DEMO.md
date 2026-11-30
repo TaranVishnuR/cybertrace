@@ -8,7 +8,7 @@ project; it is not, and must not be presented as, a government website.
 ```bash
 cd backend
 pip install -r requirements.txt
-python scripts/load_demo_case.py          # adds complaint MOCK-2026-0001 with the 5 case01 files
+python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud) and MOCK-2026-0002 (insider threat)
 uvicorn app.main:app --reload             # or: uvicorn cybertrace.routes:app --reload
 ```
 
@@ -36,6 +36,11 @@ Requires Chrome 114 or later (side panel support).
    - *Evidence*: per-file integrity check.
 5. **3 · Report**: opens the printable report in a new tab (Ctrl+P → Save as PDF).
 
+Then open **MOCK-2026-0002** (insider threat) and repeat Process → Analyse → Report. The Summary shows the
+flagged employee, the matched scenario pattern (after-hours work + new USB use + leak-site upload) and every
+dated reason, each with "Show source" to the exact log row. The Graph tab explains that one person's logs
+have no cross-file identifiers; that analysis lives in Summary and Timeline.
+
 To reset: stop the server and delete `backend/storage/`.
 
 ## Talking points
@@ -44,5 +49,7 @@ To reset: stop the server and delete `backend/storage/`.
 - Every finding links back to its file, line/row and SHA-256.
 - Inferred times, links and playbook matches are labelled as leads, not proof.
 - OTPs are masked in the panel and the report.
+- Insider threat: each employee is compared with their own history, so a habitual late worker is not flagged
+  but a sudden change is. Scored on the CERT r4.2 dataset's answer key (`python scripts/evaluate_cert.py`).
 - Measured result on case01: timeline order Kendall τ 1.0 vs 0.576 for the naive baseline
   (`python scripts/evaluate_case.py`).

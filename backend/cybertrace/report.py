@@ -113,11 +113,17 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
       "Prototype output.</div>")
 
     # ---- summary
+    shown = [pb for pb in playbooks if pb["matched"]] or playbooks  # matched scenarios, or all if none matched
     w("<h2>1. Summary</h2>")
-    for pb in playbooks:
+    for pb in shown:
         s = pb["summary"]
         verdict = f"Pattern matched ({pb['confidence']} confidence)" if pb["matched"] else "Pattern not matched"
         w(f"<p><b>{_e(pb['title'])}:</b> {_e(verdict)}; {_e(s['stages_matched'])} stages found.</p>")
+        if s.get("cards"):
+            cards = s["cards"] + [{"label": "Evidence files / events", "value": f"{len(evidence)} / {len(events)}"}]
+            w("<div class=\"summary\">" + "".join(
+                f"<div class=\"card\">{_e(c['label'])}<b>{_e(c['value'])}</b></div>" for c in cards) + "</div>")
+            continue
         w("<div class=\"summary\">"
           f"<div class=\"card\">Amount lost<b>{_e(_rs(s['total_loss']))}</b></div>"
           f"<div class=\"card\">Debits / payee UPI IDs<b>{s['debits']} / {len(s['payees'])}</b></div>"
@@ -126,7 +132,7 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
           "</div>")
 
     # ---- actions
-    alerts = [a for pb in playbooks for a in pb["alerts"]]
+    alerts = [a for pb in shown for a in pb["alerts"]]
     w("<h2>2. Recommended actions</h2>")
     if not alerts:
         w("<p class=\"muted\">None.</p>")
@@ -144,16 +150,19 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
     if others:
         w("<table><tr><th>Priority</th><th>Item</th><th>Action</th><th>Seen in</th><th>Evidence</th></tr>")
         for a in others:
-            item = a.get("url") or a.get("phone")
-            extra = f" (imitates {a['imitates']})" if a.get("imitates") else ""
+            if a.get("title"):
+                item = f"<b>{_e(a['title'])}</b><br>" + "<br>".join(_e(x) for x in a.get("lines", []))
+            else:
+                extra = f" (imitates {a['imitates']})" if a.get("imitates") else ""
+                item = f"<code>{_e(a.get('url') or a.get('phone'))}</code>{_e(extra)}"
             w(f"<tr><td><span class=\"pill {_e(a['priority'])}\">{_e(a['priority'])}</span></td>"
-              f"<td><code>{_e(item)}</code>{_e(extra)}</td><td>{_e(a['action'])}</td>"
-              f"<td>{'<br>'.join(_e(f) for f in a['files'])}</td><td>{notes.cite(a['event_ids'])}</td></tr>")
+              f"<td>{item}</td><td>{_e(a['action'])}</td>"
+              f"<td>{'<br>'.join(_e(f) for f in a.get('files', []))}</td><td>{notes.cite(a['event_ids'])}</td></tr>")
         w("</table>")
 
     # ---- attack chain
-    for pb in playbooks:
-        w(f"<h2>3. How the fraud happened ({_e(pb['title'])})</h2><table>"
+    for pb in shown:
+        w(f"<h2>3. How it happened ({_e(pb['title'])})</h2><table>"
           "<tr><th>#</th><th>Step</th><th>Found</th><th>Details</th><th>Evidence</th></tr>")
         for i, st in enumerate(pb["stages"], start=1):
             found = "<span class=\"yes\">✔ yes</span>" if st["matched"] else "<span class=\"no\">— no</span>"
@@ -162,10 +171,14 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
         w(f"</table><p class=\"muted\">{_e(pb['note'])}</p>")
 
     # ---- timeline
-    key_ids = {eid for pb in playbooks for eid in pb["event_ids"]}
-    for c in analysis.get("clusters", [])[:1]:
+    key_ids = {eid for pb in shown for eid in pb["event_ids"]}
+    multi_file = [c for c in analysis.get("clusters", []) if len(c["sources"]) >= 2]
+    for c in multi_file[:1]:
         key_ids |= set(c["event_ids"])
     rows = [r for r in tl["timeline"] if r["event_id"] in key_ids]
+    MAX_ROWS = 80
+    more = len(rows) - MAX_ROWS
+    rows = rows[:MAX_ROWS]
     w("<h2>4. Reconstructed timeline (key events)</h2><table><tr><th>When</th><th>File</th><th>Who</th>"
       "<th>What</th><th>Evidence</th></tr>")
     for r in rows:
@@ -184,12 +197,14 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
         flags = " †" if r["tz_assumed"] else ""
         w(f"<tr><td>{_e(r['timestamp_display'])}{flags}</td><td>{_e(r['source'])}</td><td>{_e(r['actor'])}</td>"
           f"<td>{_e(what)}</td><td>{notes.cite(r['event_id'])}</td></tr>")
+    if more > 0:
+        w(f"<tr><td colspan=\"5\" class=\"muted\">… {more} more key event(s) not listed</td></tr>")
     w("</table><p class=\"muted\">† time zone not stated in the source; interpreted as IST. "
       "Rows marked “inferred” have a date only; the window is narrowed from the cited evidence.</p>")
 
     # ---- links
     w("<h2>5. Connections between evidence files</h2>")
-    clusters = analysis.get("clusters", [])
+    clusters = multi_file
     if clusters:
         w("<table><tr><th>Cluster</th><th>Events</th><th>Files</th><th>Connected by</th></tr>")
         for c in clusters:
@@ -197,7 +212,7 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
               f"<td>{'<br>'.join(_e(b['reason']) for b in c['bridging_entities'])}</td></tr>")
         w("</table>")
     else:
-        w("<p class=\"muted\">No connected evidence found.</p>")
+        w("<p class=\"muted\">No identifier (phone, UPI ID, link, e-mail, IP) appears in more than one evidence file.</p>")
     hubs = analysis.get("graph", {}).get("hub_entities", [])
     if hubs:
         w("<p class=\"muted\">Common values not used for linking: " + "; ".join(_e(h["reason"]) for h in hubs) + "</p>")
@@ -206,13 +221,17 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
     w("<h2>6. Inconsistencies and gaps</h2>")
     if not tl["conflicts"] and not tl["gaps"] and not tl["unparsed"]:
         w("<p>No conflicting timestamps, unusual gaps or unreadable times were found.</p>")
-    for c in tl["conflicts"]:
+    LIMIT = 20
+    for c in tl["conflicts"][:LIMIT]:
         w(f"<p><span class=\"pill high\">{_e(c['type'])}</span> {_e(c['reason'])} {notes.cite(c['event_ids'])}</p>")
-    for g in tl["gaps"]:
+    for g in tl["gaps"][:LIMIT]:
         w(f"<p><span class=\"pill medium\">gap</span> {_e(g['reason'])} "
           f"{notes.cite([g['after_event_id'], g['before_event_id']])}</p>")
-    for u in tl["unparsed"]:
+    for u in tl["unparsed"][:LIMIT]:
         w(f"<p><span class=\"pill medium\">no time</span> {_e(u['reason'])} {notes.cite(u['event_id'])}</p>")
+    extra = sum(max(0, len(tl[k]) - LIMIT) for k in ("conflicts", "gaps", "unparsed"))
+    if extra:
+        w(f"<p class=\"muted\">… and {extra} more (see the analysis data).</p>")
 
     # ---- evidence register
     w("<h2>7. Evidence register and integrity</h2><table><tr><th>File</th><th>Size</th><th>SHA-256</th>"

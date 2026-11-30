@@ -89,9 +89,11 @@ def test_phase4_routes(tmp_path, monkeypatch):
             assert client.post(f"/evidence/{ev['evidence_id']}/ingest", headers=h).status_code == 200
 
         assert client.get("/cases").json()[0]["evidence_count"] == 5
-        (pb,) = client.post(f"/cases/{case_id}/playbooks/run", headers=h).json()
+        pb = next(p for p in client.post(f"/cases/{case_id}/playbooks/run", headers=h).json()
+                  if p["playbook"] == "upi_fraud")
         assert pb["matched"] and pb["summary"]["total_loss"] == "74999.00"
-        assert client.get(f"/cases/{case_id}/analysis").json()["playbooks"][0]["confidence"] == "high"
+        pbs = {p["playbook"]: p for p in client.get(f"/cases/{case_id}/analysis").json()["playbooks"]}
+        assert pbs["upi_fraud"]["confidence"] == "high" and not pbs["insider_threat"]["matched"]
 
         r = client.get(f"/cases/{case_id}/report?officer=officer-q")
         assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")

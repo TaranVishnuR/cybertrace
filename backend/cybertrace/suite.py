@@ -192,7 +192,8 @@ def to_markdown(results: list[dict], agg: dict, ocr: dict) -> str:
     if skipped:
         L += [f"> **Warning: {len(skipped)} evidence file(s) could not be read on this machine** "
               f"({', '.join(skipped)}); scores below are incomplete. Usually this means Tesseract is not installed.", ""]
-    L += ["## Overall (micro-averaged over all cases)", "",
+    L += [
+         "## Overall (micro-averaged over all cases)", "",
          "| Measure | Result |", "|---|---|",
          f"| Cross-file links: precision / recall / F1 | {a['links']['precision']} / {a['links']['recall']} / {a['links']['f1']} "
          f"({a['links']['true_positives']} of {a['links']['expected']}) |",

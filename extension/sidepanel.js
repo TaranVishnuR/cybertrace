@@ -106,7 +106,8 @@ async function analyse() {
     const [analysis, graph] = await Promise.all([api(`/cases/${state.caseId}/analysis`), api(`/cases/${state.caseId}/graph`)]);
     await loadCase();
     state.masked = new Set(analysis.playbooks.flatMap((pb) => pb.stages.filter((s) => s.stage === "otp_shared").flatMap((s) => s.event_ids)));
-    state.keyIds = new Set(analysis.playbooks.flatMap((pb) => pb.event_ids));
+    const matched = analysis.playbooks.filter((pb) => pb.matched);
+    state.keyIds = new Set((matched.length ? matched : analysis.playbooks).flatMap((pb) => pb.event_ids));
     renderSummary(analysis);
     renderTimeline(analysis);
     renderGraph(graph, analysis);
@@ -124,19 +125,24 @@ function openReport() {
 // ---------------------------------------------------------------- renderers
 function renderSummary(a) {
   const out = [];
-  for (const pb of a.playbooks) {
+  const matched = a.playbooks.filter((pb) => pb.matched);
+  const shown = matched.length ? matched : a.playbooks;
+  if (!matched.length) out.push(el("p", { class: "muted" }, `No scenario pattern matched (checked: ${a.playbooks.map((pb) => pb.title).join("; ")}).`));
+  for (const pb of shown) {
     const s = pb.summary;
+    const kpis = s.cards
+      ? s.cards.map((c) => el("div", { class: "kpi" }, c.label, el("b", {}, c.value)))
+      : [el("div", { class: "kpi" }, "Amount lost", el("b", {}, rupees(s.total_loss))),
+         el("div", { class: "kpi" }, "Payee UPI IDs", el("b", {}, String(s.payees.length))),
+         el("div", { class: "kpi" }, "Clusters", el("b", {}, String(a.clusters.length))),
+         el("div", { class: "kpi" }, "Conflicts / gaps", el("b", {}, `${a.timeline.conflicts.length} / ${a.timeline.gaps.length}`))];
     out.push(el("div", { class: "verdict" + (pb.matched ? "" : " low") },
       el("div", { class: "muted" }, pb.title),
       el("div", { class: "big" }, pb.matched ? `Pattern matched · ${pb.confidence} confidence` : "Pattern not matched"),
       el("div", { class: "muted" }, `${s.stages_matched} steps found`),
-      el("div", { class: "kpis" },
-        el("div", { class: "kpi" }, "Amount lost", el("b", {}, rupees(s.total_loss))),
-        el("div", { class: "kpi" }, "Payee UPI IDs", el("b", {}, String(s.payees.length))),
-        el("div", { class: "kpi" }, "Clusters", el("b", {}, String(a.clusters.length))),
-        el("div", { class: "kpi" }, "Conflicts / gaps", el("b", {}, `${a.timeline.conflicts.length} / ${a.timeline.gaps.length}`)))));
+      el("div", { class: "kpis" }, kpis)));
 
-    out.push(el("h3", {}, "Recommended actions"));
+    if (pb.alerts.length) out.push(el("h3", {}, "Recommended actions"));
     for (const al of pb.alerts) {
       let title, lines = [];
       if (al.type === "freeze_request") {
@@ -144,8 +150,10 @@ function renderSummary(a) {
         lines = [`${rupees(al.total_amount)} · ${al.payee_app_bank}`, `UPI ref: ${al.upi_refs.join(", ") || "—"}`, ...al.when];
       } else if (al.type === "phishing_url") {
         title = "Phishing link takedown"; lines = [al.url, al.imitates ? `Imitates ${al.imitates}` : "", `Seen in ${al.files.length} file(s)`];
-      } else {
+      } else if (al.type === "fraud_number") {
         title = "Fraud phone number"; lines = [al.phone, `Seen in ${al.files.length} file(s)`];
+      } else {
+        title = al.title || al.type; lines = al.lines || [];
       }
       out.push(el("div", { class: "card" },
         el("div", { class: "row" }, el("b", {}, title), el("span", { class: `pill ${al.priority}` }, al.priority)),
@@ -197,11 +205,35 @@ function renderTimeline(a) {
 
 const PALETTE = ["#2f6fb5", "#c2571a", "#2e8b57", "#8e44ad", "#5d6d7e", "#b7950b", "#17a2b8"];
 
-function renderGraph(g, a) {
+function renderGraph(graph, a) {
+  let g = graph;
+  const MAX_EVENTS = 40;
+  // The graph shows links BETWEEN files: keep identifiers seen in two or more files.
+  const crossIds = new Set(g.nodes.filter((n) => n.data.kind === "entity" && n.data.source_count >= 2 && !n.data.hub).map((n) => n.data.id));
+  const multi = a.clusters.filter((c) => c.sources.length >= 2);
+  if (!crossIds.size) {
+    fill($("#tab-graph"), el("h3", {}, "Evidence graph"),
+      el("p", { class: "muted" }, "No phone number, UPI ID, link, e-mail address or IP appears in more than one evidence file, so there are no cross-file links to draw. For single-source logs, see the Summary and Timeline tabs."));
+    return;
+  }
+  g = { nodes: g.nodes.filter((n) => n.data.kind === "event" || crossIds.has(n.data.id)),
+        edges: g.edges.filter((e) => crossIds.has(e.data.target)) };
   const linked = new Set(g.edges.map((e) => e.data.source));
-  const events = g.nodes.filter((n) => n.data.kind === "event" && linked.has(n.data.id))
-    .sort((x, y) => (x.data.source + x.data.timestamp_utc).localeCompare(y.data.source + y.data.timestamp_utc));
-  const ents = g.nodes.filter((n) => n.data.kind === "entity");
+  let events = g.nodes.filter((n) => n.data.kind === "event" && linked.has(n.data.id));
+  let trimmed = 0;
+  if (events.length > MAX_EVENTS) {
+    // Log cases have hundreds of linked events: draw the pattern's own events first,
+    // then events whose identifiers also appear in another file.
+    const rank = (n) => (state.keyIds.has(n.data.event_id) ? 0 : 1);
+    const keep = events.slice().sort((x, y) => rank(x) - rank(y)).slice(0, MAX_EVENTS);
+    trimmed = events.length - keep.length;
+    events = keep;
+  }
+  events.sort((x, y) => (x.data.source + x.data.timestamp_utc).localeCompare(y.data.source + y.data.timestamp_utc));
+  const drawn = new Set(events.map((n) => n.data.id));
+  const edges = g.edges.filter((e) => drawn.has(e.data.source));
+  const usedEnts = new Set(edges.map((e) => e.data.target));
+  const ents = g.nodes.filter((n) => n.data.kind === "entity" && usedEnts.has(n.data.id));
   const sources = [...new Set(events.map((n) => n.data.source))];
   const color = Object.fromEntries(sources.map((s, i) => [s, PALETTE[i % PALETTE.length]]));
   const W = Math.max(300, Math.min(document.body.clientWidth - 24, 460)), H = W, cx = W / 2, cy = H / 2;
@@ -211,7 +243,7 @@ function renderGraph(g, a) {
                            pos[n.data.id] = [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
   const svg = svgEl("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Evidence graph" });
   const detail = el("div");
-  for (const e of g.edges) {
+  for (const e of edges) {
     const [a1, b1] = [pos[e.data.source], pos[e.data.target]];
     if (a1 && b1) svg.append(svgEl("line", { x1: a1[0], y1: a1[1], x2: b1[0], y2: b1[1], stroke: "#c3c9d4", "stroke-width": 1 }));
   }
@@ -231,17 +263,19 @@ function renderGraph(g, a) {
     c.addEventListener("click", () => detail.replaceChildren(sourceBox(n.data.event_id)));
     svg.append(c);
   }
-  const hidden = g.nodes.filter((n) => n.data.kind === "event").length - events.length;
+  const hidden = g.nodes.filter((n) => n.data.kind === "event").length - events.length - trimmed;
   fill($("#tab-graph"), 
     el("h3", {}, "Evidence graph"),
-    el("div", { class: "muted" }, "Diamonds: shared phone numbers, UPI IDs, links. Dots: events, coloured by file; black ring = part of the fraud pattern. Click a dot for its source."),
+    el("div", { class: "muted" }, "Diamonds: shared phone numbers, UPI IDs, links. Dots: events, coloured by file; black ring = part of the matched pattern. Click a dot for its source. Only identifiers found in two or more files are drawn."),
     svg,
     el("div", { class: "legend" }, sources.map((s) => el("span", {}, el("i", { style: `background:${color[s]}` }), s))),
     hidden ? el("div", { class: "muted" }, `${hidden} event(s) share nothing with other evidence and are not drawn.`) : null,
+    trimmed ? el("div", { class: "muted" }, `${trimmed} more linked event(s) not drawn, to keep the graph readable (pattern events shown first).`) : null,
     detail,
-    el("h3", {}, "Clusters"),
-    a.clusters.map((c) => el("div", { class: "card" }, el("b", {}, `${c.cluster_id}: ${c.event_count} events in ${c.sources.length} files`),
-      c.bridging_entities.map((b) => el("div", { class: "muted" }, b.reason)))));
+    el("h3", {}, "Clusters across files"),
+    multi.length ? multi.map((c) => el("div", { class: "card" }, el("b", {}, `${c.cluster_id}: ${c.event_count} events in ${c.sources.length} files`),
+      c.bridging_entities.filter((b) => b.sources.length >= 2).map((b) => el("div", { class: "muted" }, b.reason))))
+      : el("div", { class: "muted" }, "None."));
 }
 
 function renderEvidence(c, events) {

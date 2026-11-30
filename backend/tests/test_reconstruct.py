@@ -88,6 +88,24 @@ def test_gap_flagged_against_source_rhythm():
     assert gaps[0]["after_event_id"] == "m5" and gaps[0]["duration_minutes"] == 204.0
 
 
+def test_nights_and_weekends_are_routine_not_gaps():
+    from datetime import datetime, timedelta
+    events, n = [], 0
+    day = datetime(2026, 3, 2)  # Monday
+    for d in range(42):  # six weeks: weekends recur, so they are routine
+        cur = day + timedelta(days=d)
+        if cur.weekday() >= 5:
+            continue
+        for h in (9, 10, 11, 14, 16, 17):
+            n += 1
+            events.append(ev(f"e{n}", "logon.csv", (cur + timedelta(hours=h)).isoformat() + "+00:00", line=n))
+    assert reconstruct_timeline(events)["gaps"] == []
+    # ...but a one-off week of silence in the same log is flagged
+    late = [ev(f"x{i}", "logon.csv", f"2026-05-{4 + i:02d}T10:00:00+00:00", line=n + i + 1) for i in range(3)]
+    gaps = reconstruct_timeline(events + late)["gaps"]
+    assert len(gaps) == 1 and gaps[0]["duration_minutes"] > 7 * 24 * 60
+
+
 def test_few_events_use_absolute_threshold():
     events = [ev("a", "chat", "2026-10-30T01:00:00+00:00"), ev("b", "chat", "2026-10-30T03:00:00+00:00"),
               ev("c", "chat", "2026-10-30T12:00:00+00:00")]

@@ -13,8 +13,12 @@ On top of the plain chronological order from timeline.py this adds:
    Every bound cites the event it came from. These are inferences, labelled
    as such; with no anchors the window is the whole day.
 
-2. GAPS: unusually long silences inside one source (longer than gap_factor
-   times that source's median spacing, and at least min_gap_minutes).
+2. GAPS: unusually long silences inside one source: longer than gap_factor
+   times that source's median spacing (and at least min_gap_minutes), and
+   RARE in that source. A gap is routine, not flagged, when at least
+   ROUTINE_SIMILAR_GAPS other gaps in the same file are nearly as long
+   (>= 80%): nights and weekends in work logs or multi-day chats. In very
+   short logs (fewer than about four weekends) weekends can still be flagged.
 
 3. CONFLICTS, i.e. evidence that disagrees with itself or with other evidence:
      * out_of_order: a file's own entries go backwards in time
@@ -46,6 +50,7 @@ from .correlation import _get, _position, _source_of
 from .timeline import parse_timestamp
 
 PAYEE_TYPES = ("upi", "account", "upi_ref", "phone")
+ROUTINE_SIMILAR_GAPS = 3
 NUMBER_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d{1,2})?(?![\w]|\.\d)")
 
 
@@ -155,7 +160,7 @@ def find_gaps(timed_by_source: dict[str, list[tuple[datetime, Any]]], *, gap_fac
         else:
             threshold = min_gap_few_events_hours * 60
         for (t1, e1), (t2, e2), d in zip(items, items[1:], deltas):
-            if d > threshold:
+            if d > threshold and sum(1 for o in deltas if o >= 0.8 * d) - 1 < ROUTINE_SIMILAR_GAPS:
                 gaps.append({
                     "source": src, "after_event_id": str(_get(e1, "event_id")),
                     "before_event_id": str(_get(e2, "event_id")),
