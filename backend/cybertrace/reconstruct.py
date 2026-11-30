@@ -19,6 +19,11 @@ On top of the plain chronological order from timeline.py this adds:
    ROUTINE_SIMILAR_GAPS other gaps in the same file are nearly as long
    (>= 80%): nights and weekends in work logs or multi-day chats. In very
    short logs (fewer than about four weekends) weekends can still be flagged.
+   A silence that runs across local midnight is also routine when the same
+   file has at least one other such overnight silence (each under 48 h): a
+   chat that pauses every night (harassment over several days) is normal,
+   while a single overnight hole in a short conversation, or a missing week,
+   is still shown.
 
 3. CONFLICTS, i.e. evidence that disagrees with itself or with other evidence:
      * out_of_order: a file's own entries go backwards in time
@@ -51,6 +56,7 @@ from .timeline import parse_timestamp
 
 PAYEE_TYPES = ("upi", "account", "upi_ref", "phone")
 ROUTINE_SIMILAR_GAPS = 3
+OVERNIGHT_MAX_HOURS = 48  # longer silences (a missing week) are always judged
 # Silence in an activity log only means a device was not used; gaps are judged in conversations.
 NO_GAP_PLATFORMS = {"cert_logs", "windows_events"}
 NUMBER_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d{1,2})?(?![\w]|\.\d)")
@@ -150,7 +156,9 @@ def _window_for(ev: Any, timed: list[tuple[datetime, Any]], tz: ZoneInfo) -> dic
 
 # -------------------------------------------------------------------- gaps
 def find_gaps(timed_by_source: dict[str, list[tuple[datetime, Any]]], *, gap_factor: float = 10.0,
-              min_gap_minutes: float = 30.0, min_gap_few_events_hours: float = 6.0) -> list[dict]:
+              min_gap_minutes: float = 30.0, min_gap_few_events_hours: float = 6.0,
+              tz: ZoneInfo | None = None) -> list[dict]:
+    tz = tz or ZoneInfo("Asia/Kolkata")
     gaps = []
     for src, items in timed_by_source.items():
         if len(items) < 2:
@@ -161,7 +169,12 @@ def find_gaps(timed_by_source: dict[str, list[tuple[datetime, Any]]], *, gap_fac
             threshold = max(gap_factor * statistics.median(positive), min_gap_minutes)
         else:
             threshold = min_gap_few_events_hours * 60
+        overnight = lambda a, b: (a.astimezone(tz).date() != b.astimezone(tz).date()
+                                  and (b - a) < timedelta(hours=OVERNIGHT_MAX_HOURS))
+        nights = sum(1 for (a, _), (b, _), d in zip(items, items[1:], deltas) if d > threshold and overnight(a, b))
         for (t1, e1), (t2, e2), d in zip(items, items[1:], deltas):
+            if overnight(t1, t2) and nights >= 2:
+                continue
             if d > threshold and sum(1 for o in deltas if o >= 0.8 * d) - 1 < ROUTINE_SIMILAR_GAPS:
                 gaps.append({
                     "source": src, "after_event_id": str(_get(e1, "event_id")),
@@ -379,6 +392,6 @@ def reconstruct_timeline(
     for t, e in timed:
         if _attrs(e).get("platform") not in NO_GAP_PLATFORMS:
             timed_by_source[_source_of(e)].append((t, e))
-    gaps = find_gaps(timed_by_source, gap_factor=gap_factor, min_gap_minutes=min_gap_minutes)
+    gaps = find_gaps(timed_by_source, gap_factor=gap_factor, min_gap_minutes=min_gap_minutes, tz=tz)
     conflicts += find_conflicts(dated, timed, tz, received_at=received_at, tolerance_minutes=tolerance_minutes)
     return {"timeline": rows, "gaps": gaps, "conflicts": conflicts, "unparsed": unparsed}

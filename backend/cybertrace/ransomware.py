@@ -139,7 +139,7 @@ def analyse(records: list[dict]) -> dict:
         if r["action"] == "account_created":
             created[f.get("TargetUserName", "").lower()] = r
             hit("new_admin", [r["ref"]], f"{_fmt(r['time'])}: {_who(f.get('TargetUserName'), f.get('TargetSid'))} "
-                                         f"created by {_who(f.get('SubjectUserName'))}")
+                                         f"created by {_who(f.get('SubjectUserName')).removeprefix('account ')}")
         elif r["action"] == "group_member_added" and ADMIN_GROUP_RE.search(f.get("TargetUserName", "")):
             member = f.get("MemberName", "")
             m = re.search(r"CN=([^,]+)", member)

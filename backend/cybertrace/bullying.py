@@ -86,10 +86,11 @@ def analyse(messages: list[dict], *, victim_name: str | None = None, victim_phon
         abusive = [m for m in mine if m["verdict"].abusive]
         if not abusive:
             continue
-        cats = defaultdict(int)
+        cats, cat_ids = defaultdict(int), defaultdict(list)
         for m in abusive:
             for c in m["verdict"].categories:
                 cats[c] += 1
+                cat_ids[c].append(m["id"])
         days = sorted({m["time"].astimezone(IST).date() for m in abusive})
         after_stop = [m for m in abusive if first_stop and m["time"] > first_stop["time"]]
         sev = [m["verdict"].severity for m in abusive]
@@ -112,7 +113,7 @@ def analyse(messages: list[dict], *, victim_name: str | None = None, victim_phon
             "victim_replied_abusively": victim_back, "exposure": len(exposure),
             "phones": sorted({p for m in mine for p in m.get("sender_phones", [])}),
             "sources": sorted(their_sources),
-            "message_ids": [m["id"] for m in abusive], "after_stop_ids": [m["id"] for m in after_stop],
+            "message_ids": [m["id"] for m in abusive], "category_ids": dict(cat_ids), "after_stop_ids": [m["id"] for m in after_stop],
             "exposure_ids": [m["id"] for m in exposure],
             "examples": [{"id": m["id"], "time": m["time"].isoformat(), "text": m["text"][:160],
                           "categories": sorted(m["verdict"].categories)} for m in

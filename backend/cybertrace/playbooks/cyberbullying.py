@@ -59,7 +59,7 @@ def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc
                 "event_ids": [i for o in hits for i in o[ids_key]][:20],
                 "notes": [note_fn(o) for o in hits][:6]}
 
-    cat_ids = lambda o, c: [e["id"] for e in o["examples"] if c in e["categories"]] or o["message_ids"][:3]
+    cat_ids = lambda o, c: o["category_ids"].get(c, [])
     stages = [
         stage("abusive_messages", "Abusive messages aimed at the victim", flagged, "message_ids",
               lambda o: f"{o['sender']}: {o['abusive_messages']} abusive of {o['messages']} messages "

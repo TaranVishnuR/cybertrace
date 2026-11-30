@@ -136,3 +136,16 @@ def test_generator_is_deterministic(tmp_path):
     for case in ("cb01", "cb06"):
         assert json.loads((tmp_path / case / "ground_truth.json").read_text(encoding="utf-8")) == \
             json.loads((SUITE / case / "ground_truth.json").read_text(encoding="utf-8"))
+
+
+def test_every_threat_message_is_cited():
+    run = run_case_folder(SUITE / "cb01")
+    pb = cyberbullying.run(run["events"], complaint=run["truth"]["complaint"])
+    threats = next(s for s in pb["stages"] if s["stage"] == "threats")
+    assert len(threats["event_ids"]) == 2 and threats["notes"] == ["+91 80000 41236: 2 message(s)"]
+
+
+def test_nightly_pauses_in_a_chat_are_not_gaps():
+    from cybertrace.reconstruct import reconstruct_timeline
+    run = run_case_folder(SUITE / "cb01")
+    assert reconstruct_timeline(run["events"])["gaps"] == []
