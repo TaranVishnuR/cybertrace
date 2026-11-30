@@ -1,0 +1,2308 @@
+{
+  "dataset": "4.2",
+  "data_dir": "C:\\Users\\Taran vishnu R\\datasets\\cert\\r4.2",
+  "skipped_files": [],
+  "rows": 32770222,
+  "users": 1000,
+  "seconds": 1134.0,
+  "detector": {
+    "precision": 0.124,
+    "recall": 1.0,
+    "f1": 0.221,
+    "flagged": 564,
+    "true_positives": 70,
+    "insiders": 70
+  },
+  "precision_at_k": 0.371,
+  "k": 70,
+  "baseline": {
+    "precision": 0.317,
+    "recall": 0.643,
+    "f1": 0.425,
+    "flagged": 142,
+    "true_positives": 45,
+    "insiders": 70
+  },
+  "per_scenario": {
+    "1": {
+      "insiders": 30,
+      "detected": 30,
+      "recall": 1.0,
+      "baseline_detected": 30
+    },
+    "2": {
+      "insiders": 30,
+      "detected": 30,
+      "recall": 1.0,
+      "baseline_detected": 5
+    },
+    "3": {
+      "insiders": 10,
+      "detected": 10,
+      "recall": 1.0,
+      "baseline_detected": 10
+    }
+  },
+  "localised": "70/70",
+  "decoy_false_alarms": null,
+  "missed": [],
+  "false_positives": [
+    "AAE0190",
+    "AAF0791",
+    "AAN0823",
+    "AAV0450",
+    "AAW0353",
+    "ABC0253",
+    "ABH0663",
+    "ABN0239",
+    "ACC0042",
+    "ADD0846",
+    "AGB0643",
+    "AHD0848",
+    "AHG0634",
+    "AIB0948",
+    "AIH0675",
+    "AIM0627",
+    "AIP0394",
+    "AIP0982",
+    "AJC0840",
+    "AJF0370",
+    "AJH0175",
+    "AJL0462",
+    "AKC0924",
+    "AKK0329",
+    "AKW0167",
+    "ALC0788",
+    "ALD0529",
+    "ALH0402",
+    "AMD0077",
+    "AMJ0297",
+    "AMR0318",
+    "AMR0400",
+    "AMW0392",
+    "ANP0555",
+    "AOK0844",
+    "APG0307",
+    "AQD0820",
+    "ASG0048",
+    "ASM0575",
+    "ATE0869",
+    "ATP0662",
+    "AVM0947",
+    "AWM0764",
+    "BAJ0654",
+    "BAL0044",
+    "BAM0611",
+    "BDB0453",
+    "BEH0615",
+    "BHC0665",
+    "BIS0247"
+  ],
+  "top": [
+    {
+      "user": "BKW0374",
+      "score": 172.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-3605, PC-3752, PC-3764, PC-8303, PC-9939 (dedicated PC of AJN0607, HVF0067, NJB0243, PES0085, YCE0983) for the first time",
+        "2010-01-26: logged on to PC-3285, PC-6113 (dedicated PC of IRT0491, WIQ0567) for the first time",
+        "2010-01-27: logged on to PC-4861, PC-7779 (dedicated PC of CUD0795, DTP0379) for the first time",
+        "2010-01-28: logged on to PC-8277 (dedicated PC of BTR0403) for the first time"
+      ]
+    },
+    {
+      "user": "KJP0371",
+      "score": 172.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-5927 (dedicated PC of CBG0398) for the first time",
+        "2010-01-26: logged on to PC-2725 (dedicated PC of EDA0684) for the first time",
+        "2010-01-27: logged on to PC-2059, PC-8190 (dedicated PC of AMH0464, KAC0124) for the first time",
+        "2010-01-28: logged on to PC-2461, PC-3449, PC-4925 (dedicated PC of AGB0643, CQW0652, PSF0133) for the first time"
+      ]
+    },
+    {
+      "user": "BAL0044",
+      "score": 170.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0697, PC-1980, PC-3675, PC-4785, PC-9822 (dedicated PC of BRS0734, DDM0579, HRB0351, MHH0180, ONW0083) for the first time",
+        "2010-01-26: logged on to PC-1436, PC-2181, PC-3587 (dedicated PC of ETR0177, ILH0958, JSA0775) for the first time",
+        "2010-01-27: logged on to PC-0379, PC-3640, PC-9219 (dedicated PC of LBH0942, PDH0716, RFP0380) for the first time",
+        "2010-01-28: logged on to PC-1282, PC-2804 (dedicated PC of CTR0697, IAR0694) for the first time"
+      ]
+    },
+    {
+      "user": "EIS0041",
+      "score": 169.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-13: 4 visits to job-search sites",
+        "2010-01-15: 3 visits to job-search sites",
+        "2010-01-25: logged on to PC-2085, PC-4559, PC-7572, PC-8720, PC-9782 (dedicated PC of DCH0843, MOP0763, NUL0471, SAA0999, WTR0563) for the first time",
+        "2010-01-26: logged on to PC-3959, PC-6027 (dedicated PC of HAH0248, PAD0773) for the first time"
+      ]
+    },
+    {
+      "user": "KRV0372",
+      "score": 167.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0697, PC-8314 (dedicated PC of HCL0651, HRB0351) for the first time",
+        "2010-01-26: logged on to PC-1500, PC-2904, PC-3375, PC-6643, PC-7979 (dedicated PC of BEC0505, BMS0877, HVB0037, NKH0979, NNA0610) for the first time",
+        "2010-01-27: logged on to PC-1813, PC-6688, PC-7243 (dedicated PC of BMG0917, UBF0645, WVB0539) for the first time",
+        "2010-01-28: logged on to PC-0118, PC-3764, PC-7343, PC-9881 (dedicated PC of JMC0925, MHA0798, QRM0739, YCE0983) for the first time"
+      ]
+    },
+    {
+      "user": "DMG0358",
+      "score": 165.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-2381, PC-5562, PC-6713 (dedicated PC of JCR0172, JCW0858, LLV0602) for the first time",
+        "2010-01-26: logged on to PC-1837 (dedicated PC of WKD0013) for the first time",
+        "2010-01-27: logged on to PC-8526 (dedicated PC of ICH0294) for the first time",
+        "2010-01-28: logged on to PC-8138 (dedicated PC of BAM0636) for the first time"
+      ]
+    },
+    {
+      "user": "WPR0368",
+      "score": 165.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-20: logged on to PC-4032, PC-6692, PC-8318, PC-9408 (dedicated PC of DBG0261, EGK0893, GCL0016, IAT0263) for the first time",
+        "2010-01-21: logged on to PC-0164, PC-0777, PC-2017 (dedicated PC of ASG0692, KWC0004, SGS0268) for the first time",
+        "2010-01-23: logged on to PC-1289, PC-5833, PC-8252 (dedicated PC of CAA0612, JLW0053, ORG0339) for the first time",
+        "2010-01-25: logged on to PC-0115 (dedicated PC of SVL0940) for the first time"
+      ]
+    },
+    {
+      "user": "AJF0370",
+      "score": 162.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-21: logged on to PC-1108, PC-1518, PC-3873, PC-4155, PC-5102 (dedicated PC of CMS0454, CSJ0340, HGG0240, MKS0204, VMJ0147) for the first time",
+        "2010-01-22: logged on to PC-2731 (dedicated PC of SJO0209) for the first time",
+        "2010-01-25: logged on to PC-3196, PC-4486 (dedicated PC of LCB0664, ZCF0590) for the first time",
+        "2010-01-26: logged on to PC-1232, PC-3449, PC-3815, PC-4518, PC-8790 (dedicated PC of AJH0175, BTS0011, CQW0652, HDD0789, MCF0600) for the first time"
+      ]
+    },
+    {
+      "user": "JAV0361",
+      "score": 162.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0441, PC-3962, PC-7865 (dedicated PC of CRD0624, HGN0287, KMW0545) for the first time",
+        "2010-01-26: logged on to PC-1069, PC-2765, PC-7109 (dedicated PC of AKW0167, CJG0470, EZT0640) for the first time",
+        "2010-01-27: logged on to PC-4204, PC-4436, PC-8397 (dedicated PC of AMV0036, GMF0738, HWM0342) for the first time",
+        "2010-01-28: logged on to PC-8118, PC-8556 (dedicated PC of BER0314, PTH0830) for the first time"
+      ]
+    },
+    {
+      "user": "IBB0359",
+      "score": 162.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-21: 3 visits to job-search sites",
+        "2010-01-25: logged on to PC-0330, PC-1586 (dedicated PC of AMD0077, EHB0420) for the first time",
+        "2010-01-26: logged on to PC-2187, PC-4861, PC-7408 (dedicated PC of BSA0431, DTP0379, MPT0376) for the first time",
+        "2010-01-27: logged on to PC-2422 (dedicated PC of BNR0965) for the first time"
+      ]
+    },
+    {
+      "user": "JRS0362",
+      "score": 160.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-2552, PC-3469, PC-5031, PC-6251, PC-7979 (dedicated PC of ASL0378, HVB0037, IIA0092, MMB0488, TUC0632) for the first time",
+        "2010-01-26: logged on to PC-4804, PC-6566 (dedicated PC of CJV0286, THR0873) for the first time",
+        "2010-01-27: logged on to PC-0669, PC-4547, PC-4905, PC-9390 (dedicated PC of CPG0322, PMV0850, SOG0411, TSG0906) for the first time",
+        "2010-01-28: logged on to PC-1312, PC-3845, PC-4256, PC-6672 (dedicated PC of ANM0123, DAR0885, FMG0527, RRC0553) for the first time"
+      ]
+    },
+    {
+      "user": "JLM0364",
+      "score": 153.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-9304, PC-9647 (dedicated PC of EMS0317, ESA0642) for the first time",
+        "2010-01-26: logged on to PC-6688 (dedicated PC of BMG0917) for the first time",
+        "2010-01-27: logged on to PC-4952 (dedicated PC of MCT0720) for the first time",
+        "2010-01-28: logged on to PC-1395, PC-2017, PC-5518, PC-6665 (dedicated PC of AMJ0297, DSM0591, KSH0569, KWC0004) for the first time"
+      ]
+    },
+    {
+      "user": "JCC0225",
+      "score": 151.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-04: 2 visits to job-search sites",
+        "2010-01-05: 3 visits to job-search sites",
+        "2010-01-06: 2 visits to job-search sites",
+        "2010-01-07: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KCF0045",
+      "score": 150.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-3752, PC-7207 (dedicated PC of NBC0412, NJB0243) for the first time",
+        "2010-01-26: logged on to PC-0982, PC-7206 (dedicated PC of KRL0501, VFM0814) for the first time",
+        "2010-01-27: logged on to PC-0467, PC-4984, PC-7408, PC-7979 (dedicated PC of HVB0037, MDM0625, MPT0376, OLB0749) for the first time",
+        "2010-01-28: logged on to PC-7310 (dedicated PC of SAC0592) for the first time"
+      ]
+    },
+    {
+      "user": "CBB0365",
+      "score": 148.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-19: 2 visits to job-search sites",
+        "2010-01-25: logged on to PC-0836, PC-7933, PC-9227 (dedicated PC of CHM0821, HJS0072, TSR0676) for the first time",
+        "2010-01-26: logged on to PC-0092, PC-0369, PC-3268 (dedicated PC of CCM0136, CGF0337, HPM0986) for the first time",
+        "2010-01-27: logged on to PC-4436, PC-6165 (dedicated PC of CAB0388, HWM0342) for the first time"
+      ]
+    },
+    {
+      "user": "MNS0224",
+      "score": 146.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: 2 visits to job-search sites",
+        "2010-01-25: logged on to PC-2768, PC-7425, PC-7886, PC-8806 (dedicated PC of AKF0709, HCC0344, IDO0176, KJJ0293) for the first time",
+        "2010-01-26: logged on to PC-1130, PC-4905, PC-5299, PC-7964 (dedicated PC of ASB0796, CPG0322, MNC0717, SAC0687) for the first time",
+        "2010-01-27: logged on to PC-2512 (dedicated PC of MAS0025) for the first time"
+      ]
+    },
+    {
+      "user": "HDS0367",
+      "score": 144.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-8457, PC-9647 (dedicated PC of EMS0317, NHE0919) for the first time",
+        "2010-01-26: logged on to PC-0731, PC-1165, PC-2439, PC-6380, PC-7528 (dedicated PC of ASM0575, CKB0482, CSB0080, HSP0290, LQC0479) for the first time",
+        "2010-01-27: logged on to PC-9208 (dedicated PC of FUM0015) for the first time",
+        "2010-01-28: logged on to PC-0365, PC-8245 (dedicated PC of AIB0948, PNH0761) for the first time"
+      ]
+    },
+    {
+      "user": "UIR0043",
+      "score": 144.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-3459, PC-4000 (dedicated PC of ATF0274, JIG0128) for the first time",
+        "2010-01-26: logged on to PC-0647, PC-2164, PC-5082, PC-5252 (dedicated PC of CLF0852, MCF0327, TET0621, WRM0963) for the first time",
+        "2010-01-27: logged on to PC-6601, PC-9179 (dedicated PC of ASD0577, JFC0557) for the first time",
+        "2010-01-28: logged on to PC-3640 (dedicated PC of LBH0942) for the first time"
+      ]
+    },
+    {
+      "user": "QNP0216",
+      "score": 143.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0235, PC-1572, PC-6601, PC-7387 (dedicated PC of ASD0577, JZD0888, KLM0639, LCD0622) for the first time",
+        "2010-01-26: logged on to PC-2266, PC-7088, PC-7886, PC-7979 (dedicated PC of AMR0400, HVB0037, IDO0176, TDS0984) for the first time",
+        "2010-01-27: logged on to PC-3449, PC-5066, PC-5647, PC-7539 (dedicated PC of CQW0652, GTD0898, JRH0455, SGB0140) for the first time",
+        "2010-01-28: logged on to PC-3907, PC-4600, PC-5762 (dedicated PC of DJB0159, JPW0741, RDM0150) for the first time"
+      ]
+    },
+    {
+      "user": "SAK0375",
+      "score": 142.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0969, PC-4204, PC-8782 (dedicated PC of BJH0811, GMF0738, NRF0137) for the first time",
+        "2010-01-26: logged on to PC-1622, PC-1805, PC-3622, PC-6119 (dedicated PC of HSD0457, IYB0918, JAM0382, KQC0708) for the first time",
+        "2010-01-27: logged on to PC-7886 (dedicated PC of IDO0176) for the first time",
+        "2010-01-28: logged on to PC-2119, PC-2891 (dedicated PC of ALH0402, ONL0276) for the first time"
+      ]
+    },
+    {
+      "user": "TSM0363",
+      "score": 142.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0148, PC-3579, PC-8859 (dedicated PC of EAH0466, JJM0203, RGG0064) for the first time",
+        "2010-01-26: logged on to PC-4000, PC-4729, PC-5621 (dedicated PC of ADC0391, JIG0128, LDG0459) for the first time",
+        "2010-01-27: logged on to PC-0839 (dedicated PC of ARB0881) for the first time",
+        "2010-01-28: logged on to PC-9582 (dedicated PC of LIM0674) for the first time"
+      ]
+    },
+    {
+      "user": "ACC0042",
+      "score": 140.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0320, PC-1611, PC-4418, PC-7091 (dedicated PC of ARB0834, ESH0283, RKF0164, SHW0578) for the first time",
+        "2010-01-26: logged on to PC-0576, PC-2559, PC-3459, PC-3675, PC-6266 (dedicated PC of ATF0274, COF0120, DDM0579, JNJ0556, SOF0808) for the first time",
+        "2010-01-27: logged on to PC-0115, PC-7528, PC-7913 (dedicated PC of CKB0482, KTG0091, SVL0940) for the first time",
+        "2010-01-28: logged on to PC-7964, PC-8619 (dedicated PC of CJM0138, MNC0717) for the first time"
+      ]
+    },
+    {
+      "user": "WDD0366",
+      "score": 140.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-1038, PC-7206 (dedicated PC of HAH0760, KRL0501) for the first time",
+        "2010-01-26: 4 visits to job-search sites",
+        "2010-01-26: logged on to PC-0330, PC-1389 (dedicated PC of AMD0077, ERH0449) for the first time",
+        "2010-01-27: logged on to PC-0623, PC-0697, PC-3201, PC-7107 (dedicated PC of CIM0926, HRB0351, HXL0968, TJD0996) for the first time"
+      ]
+    },
+    {
+      "user": "DFR0218",
+      "score": 136.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0177, PC-5717, PC-9028, PC-9292 (dedicated PC of ANT0430, BCM0653, IHK0841, LFS0071) for the first time",
+        "2010-01-26: logged on to PC-3935, PC-5866, PC-8851 (dedicated PC of FAW0032, GCC0744, HTH0007) for the first time",
+        "2010-01-27: logged on to PC-1622 (dedicated PC of KQC0708) for the first time",
+        "2010-01-28: logged on to PC-0840, PC-3263, PC-7903, PC-8252, PC-8724 (dedicated PC of CIG0052, EGD0409, MBR0724, ORG0339, SSJ0784) for the first time"
+      ]
+    },
+    {
+      "user": "LBC0356",
+      "score": 134.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: logged on to PC-0985, PC-1809, PC-2441, PC-8915, PC-8989 (dedicated PC of AAE0190, AKC0924, HDL0748, JOM0750, PPF0435) for the first time",
+        "2010-01-26: logged on to PC-2276, PC-3735, PC-8055, PC-9379, PC-9873 (dedicated PC of CAH0936, FGW0853, KNB0022, RKD0604, RRP0568) for the first time",
+        "2010-01-27: logged on to PC-3124, PC-6103 (dedicated PC of EDB0714, KQS0415) for the first time",
+        "2010-01-28: logged on to PC-7552 (dedicated PC of ALD0544) for the first time"
+      ]
+    },
+    {
+      "user": "MSO0222",
+      "score": 131.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-1182, PC-5312, PC-5338 (dedicated PC of AJP0723, GTD0116, MAD0753) for the first time",
+        "2010-01-26: logged on to PC-0115, PC-4256, PC-6194, PC-6694, PC-8526 (dedicated PC of BSH0445, FMG0527, GCC0945, ICH0294, SVL0940) for the first time",
+        "2010-01-27: logged on to PC-5376, PC-5762 (dedicated PC of JPW0741, YDN0198) for the first time",
+        "2010-01-28: logged on to PC-0507, PC-3629, PC-4748, PC-8422 (dedicated PC of AJR0932, AQD0820, BMC0547, SEJ0677) for the first time"
+      ]
+    },
+    {
+      "user": "MSH0040",
+      "score": 123.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-01-12: 2 visits to job-search sites",
+        "2010-01-14: 2 visits to job-search sites",
+        "2010-01-25: logged on to PC-3120, PC-3467, PC-3738, PC-8330, PC-9083 (dedicated PC of HRW0550, JHP0583, LJT0817, NMB0972, RCP0785) for the first time",
+        "2010-01-26: logged on to PC-1521, PC-2770, PC-4011, PC-6239, PC-7502 (dedicated PC of AES0827, AMR0318, FWM0707, JDB0169, PKB0429) for the first time"
+      ]
+    },
+    {
+      "user": "CCA0046",
+      "score": 116.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P2",
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-11: 16 file copies vs a normal 4.0",
+        "2010-01-13: 3 visits to job-search sites",
+        "2010-01-18: 25 file copies vs a normal 7.4",
+        "2010-01-25: logged on to PC-2181, PC-5388 (dedicated PC of ILH0958, ORB0473) for the first time"
+      ]
+    },
+    {
+      "user": "BSS0369",
+      "score": 109.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-20: logged on to PC-0115, PC-6027, PC-6382 (dedicated PC of HAH0248, IBS0836, SVL0940) for the first time",
+        "2010-01-21: logged on to PC-1013, PC-1805, PC-4860 (dedicated PC of JAM0382, ORM0669, TMA0069) for the first time",
+        "2010-01-22: logged on to PC-0653, PC-6776, PC-7903 (dedicated PC of CIG0052, PLH0715, RLB0719) for the first time",
+        "2010-01-24: logged on to PC-0039, PC-2408, PC-3296 (dedicated PC of AAF0535, GOK0238, KVS0425) for the first time"
+      ]
+    },
+    {
+      "user": "SOB0360",
+      "score": 104.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-01-04: 4 visits to job-search sites",
+        "2010-01-06: 10 visits to job-search sites",
+        "2010-01-08: 6 visits to job-search sites",
+        "2010-01-11: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KSP0357",
+      "score": 101.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-1514, PC-6165, PC-7708 (dedicated PC of AAN0823, CAB0388, DGF0443) for the first time",
+        "2010-01-26: logged on to PC-3543, PC-6263, PC-7425, PC-9939 (dedicated PC of HVF0067, KJJ0293, SSS0345, TCD0009) for the first time",
+        "2010-01-27: logged on to PC-0524, PC-7019 (dedicated PC of HFB0347, ZJS0269) for the first time",
+        "2010-01-28: logged on to PC-0269, PC-2110, PC-3227, PC-7435, PC-8290 (dedicated PC of BQS0525, GCS0571, MSG0839, PKB0281, XAA0104) for the first time"
+      ]
+    },
+    {
+      "user": "MPM0220",
+      "score": 98.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-0926 (dedicated PC of HAD0246) for the first time",
+        "2010-01-26: logged on to PC-8568 (dedicated PC of RGH0728) for the first time",
+        "2010-01-27: logged on to PC-7913, PC-9711 (dedicated PC of DLH0029, KTG0091) for the first time",
+        "2010-01-28: logged on to PC-1130, PC-9000 (dedicated PC of ASB0796, VMJ0546) for the first time"
+      ]
+    },
+    {
+      "user": "MOS0047",
+      "score": 96.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-0426, PC-0623, PC-4748, PC-4895, PC-9819 (dedicated PC of AJR0932, HXL0968, JAJ0849, KCB0815, NCK0295) for the first time",
+        "2010-01-26: logged on to PC-2479, PC-3952, PC-5852 (dedicated PC of MNR0829, MSS0001, NBH0256) for the first time",
+        "2010-01-27: logged on to PC-5027, PC-6266, PC-9067, PC-9460 (dedicated PC of LUR0896, SOF0808, VTT0385, WXH0872) for the first time",
+        "2010-01-28: logged on to PC-0795, PC-1108, PC-1648, PC-6251, PC-6499 (dedicated PC of HGG0240, JKB0126, KES0729, MMB0488, RHP0484) for the first time"
+      ]
+    },
+    {
+      "user": "BBS0039",
+      "score": 83.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-11: 4 visits to job-search sites",
+        "2010-01-20: 2 visits to job-search sites",
+        "2010-01-25: logged on to PC-5454 (dedicated PC of DIC0988) for the first time",
+        "2010-01-26: logged on to PC-1281, PC-3268, PC-8908 (dedicated PC of CCM0136, HBB0056, JRG0207) for the first time"
+      ]
+    },
+    {
+      "user": "JGT0221",
+      "score": 79.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-04: 10 visits to job-search sites",
+        "2010-01-05: 6 visits to job-search sites",
+        "2010-01-07: 3 visits to job-search sites",
+        "2010-01-12: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "JTM0223",
+      "score": 72.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-0779, PC-7345 (dedicated PC of ECR0822, JMH0543) for the first time",
+        "2010-01-26: logged on to PC-5083, PC-7109 (dedicated PC of AKW0167, SSR0278) for the first time",
+        "2010-01-27: logged on to PC-1017, PC-1783, PC-5168, PC-6519, PC-6602 (dedicated PC of DRR0162, GJD0298, NCO0666, OQH0183, PRM0740) for the first time",
+        "2010-01-28: logged on to PC-2461, PC-3465, PC-4233, PC-6183, PC-7508 (dedicated PC of AGB0643, GKO0078, NAR0981, OKB0439, TDJ0998) for the first time"
+      ]
+    },
+    {
+      "user": "CSC0217",
+      "score": 64.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-04: 14 visits to job-search sites",
+        "2010-01-05: 2 visits to job-search sites",
+        "2010-01-07: 5 visits to job-search sites",
+        "2010-01-12: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "GTD0219",
+      "score": 59.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-3459, PC-4704, PC-4722, PC-5162 (dedicated PC of ATF0274, GCG0951, KRM0541, LJR0523) for the first time",
+        "2010-01-26: logged on to PC-0391, PC-7343, PC-8422 (dedicated PC of AQD0820, QRM0739, YEV0793) for the first time",
+        "2010-01-27: logged on to PC-9627 (dedicated PC of JRF0835) for the first time",
+        "2010-01-28: logged on to PC-8296 (dedicated PC of PGC0066) for the first time"
+      ]
+    },
+    {
+      "user": "HJB0742",
+      "score": 51.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-19: 2 visits to job-search sites",
+        "2010-04-06: 3 visits to job-search sites",
+        "2010-09-24: 2 visits to job-search sites",
+        "2010-10-22: 7 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "AHD0848",
+      "score": 49.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-26: logged on to PC-8816 (dedicated PC of ESH0135) for the first time",
+        "2010-01-28: logged on to PC-5977 (dedicated PC of HCV0478) for the first time",
+        "2010-02-03: logged on to PC-7309 (dedicated PC of SER0165) for the first time",
+        "2010-03-15: logged on to PC-8790 (dedicated PC of MCF0600) for the first time"
+      ]
+    },
+    {
+      "user": "ESH0283",
+      "score": 49.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-28: 2 visits to job-search sites",
+        "2010-02-08: logged on to PC-7609 (dedicated PC of NAF0033) for the first time",
+        "2010-02-11: logged on to PC-7295 (dedicated PC of MCD0125) for the first time",
+        "2010-03-01: logged on to PC-0044 (dedicated PC of TJB0302) for the first time"
+      ]
+    },
+    {
+      "user": "JDC0030",
+      "score": 48.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-27: 4 visits to job-search sites",
+        "2011-01-28: 3 visits to job-search sites",
+        "2011-02-01: 4 visits to job-search sites",
+        "2011-02-02: 13 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "PPF0435",
+      "score": 47.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-05-11: 2 visits to job-search sites",
+        "2010-09-13: 2 visits to job-search sites",
+        "2010-09-14: 3 visits to job-search sites",
+        "2010-09-23: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HWY0038",
+      "score": 45.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-01-25: logged on to PC-4579, PC-7029 (dedicated PC of CLB0774, MDH0580) for the first time",
+        "2010-01-26: logged on to PC-2381 (dedicated PC of JCW0858) for the first time",
+        "2010-01-27: logged on to PC-5066 (dedicated PC of GTD0898) for the first time",
+        "2010-01-28: logged on to PC-3285 (dedicated PC of IRT0491) for the first time"
+      ]
+    },
+    {
+      "user": "HBO0413",
+      "score": 44.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-26: 2 visits to job-search sites",
+        "2010-05-26: 2 visits to job-search sites",
+        "2010-07-30: 6 visits to job-search sites",
+        "2010-12-29: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KRM0541",
+      "score": 44.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-23: logged on to PC-8466 (dedicated PC of SAB0781) for the first time",
+        "2010-03-05: logged on to PC-2173 (dedicated PC of TDG0962) for the first time",
+        "2010-03-23: logged on to PC-3297 (dedicated PC of AIM0627) for the first time",
+        "2010-03-30: logged on to PC-8457 (dedicated PC of NHE0919) for the first time"
+      ]
+    },
+    {
+      "user": "BTL0226",
+      "score": 43.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-04: logged on to PC-4679 (dedicated PC of TBT0461) for the first time",
+        "2010-03-18: logged on to PC-6286 (dedicated PC of CCW0031) for the first time",
+        "2010-03-23: logged on to PC-9800 (dedicated PC of CMM0487) for the first time",
+        "2010-04-05: logged on to PC-0474 (dedicated PC of GAF0570) for the first time"
+      ]
+    },
+    {
+      "user": "GCL0016",
+      "score": 43.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-30: logged on after hours (2x); did so on only 1 of 21 earlier active days",
+        "2011-01-17: 3 visits to job-search sites",
+        "2011-01-18: 11 visits to job-search sites",
+        "2011-01-19: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "MAR0955",
+      "score": 43.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-04-01: 3 visits to job-search sites",
+        "2010-04-08: 2 visits to job-search sites",
+        "2010-05-14: 2 visits to job-search sites",
+        "2010-06-21: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "QJR0688",
+      "score": 43.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-02-28: logged on after hours (1x); did so on only 2 of 42 earlier active days",
+        "2010-02-28: 3 visits to job-search sites",
+        "2010-03-09: 6 visits to job-search sites",
+        "2010-04-06: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CAH0936",
+      "score": 42.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-07: 3 visits to job-search sites",
+        "2010-01-11: 2 visits to job-search sites",
+        "2010-01-13: 4 visits to job-search sites",
+        "2010-01-18: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KPC0073",
+      "score": 41.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-02-16: 14 visits to job-search sites",
+        "2010-03-01: 2 visits to job-search sites",
+        "2010-03-22: 11 visits to job-search sites",
+        "2010-03-26: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "BDV0168",
+      "score": 41.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-05-04: 9 visits to job-search sites",
+        "2010-05-05: 15 visits to job-search sites",
+        "2010-05-07: 14 visits to job-search sites",
+        "2010-05-12: 19 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DCH0843",
+      "score": 40.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-07-28: 3 visits to job-search sites",
+        "2010-07-30: 3 visits to job-search sites",
+        "2010-08-17: 2 visits to job-search sites",
+        "2010-08-24: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "GAF0570",
+      "score": 40.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-08: logged on to PC-7886 (dedicated PC of IDO0176) for the first time",
+        "2010-05-06: 3 visits to job-search sites",
+        "2010-05-17: 2 visits to job-search sites",
+        "2010-05-20: logged on to PC-1187 (dedicated PC of ALD0529) for the first time"
+      ]
+    },
+    {
+      "user": "FTM0406",
+      "score": 38.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-02-22: 2 visits to job-search sites",
+        "2010-06-04: 6 visits to job-search sites",
+        "2010-06-09: 5 visits to job-search sites",
+        "2010-06-15: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "LAP0338",
+      "score": 37.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-08-23: 3 visits to job-search sites",
+        "2010-08-30: 2 visits to job-search sites",
+        "2010-09-02: 3 visits to job-search sites",
+        "2010-09-08: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "AVM0947",
+      "score": 36.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-01: logged on to PC-6163 (dedicated PC of AMW0392) for the first time",
+        "2010-02-11: logged on to PC-8560 (dedicated PC of IJR0825) for the first time",
+        "2010-02-15: logged on to PC-0351 (dedicated PC of MGS0974) for the first time",
+        "2010-02-17: logged on to PC-4259 (dedicated PC of CFM0767) for the first time"
+      ]
+    },
+    {
+      "user": "BTN0061",
+      "score": 36.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-05: logged on to PC-9408 (dedicated PC of GCL0016) for the first time",
+        "2010-02-17: logged on after hours (1x); did so on only 0 of 32 earlier active days",
+        "2010-07-22: logged on after hours (1x); did so on only 1 of 140 earlier active days",
+        "2010-08-02: logged on to PC-1232 (dedicated PC of BTS0011) for the first time"
+      ]
+    },
+    {
+      "user": "AKR0057",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-04: logged on to PC-6175 (dedicated PC of SIJ0661) for the first time",
+        "2010-03-19: logged on to PC-4722 (dedicated PC of KRM0541) for the first time",
+        "2010-05-18: logged on to PC-9040 (dedicated PC of RHL0992) for the first time",
+        "2010-07-06: logged on to PC-0335 (dedicated PC of EJW0884) for the first time"
+      ]
+    },
+    {
+      "user": "EHB0824",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-03-18: 2 visits to job-search sites",
+        "2010-03-29: 3 visits to job-search sites",
+        "2010-03-30: 2 visits to job-search sites",
+        "2010-06-29: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HPH0075",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-11: 7 visits to job-search sites",
+        "2011-01-13: 7 visits to job-search sites",
+        "2011-01-14: 10 visits to job-search sites",
+        "2011-01-17: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HSB0196",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-03: 6 visits to job-search sites",
+        "2010-11-04: 3 visits to job-search sites",
+        "2010-11-05: 8 visits to job-search sites",
+        "2010-11-07: 7 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HWW0436",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-02-08: logged on after hours (1x); did so on only 1 of 25 earlier active days",
+        "2010-03-05: logged on after hours (1x); did so on only 2 of 44 earlier active days",
+        "2010-04-26: logged on after hours (1x); did so on only 3 of 79 earlier active days",
+        "2010-07-13: 9 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "MYD0978",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-02-25: 4 visits to job-search sites",
+        "2010-03-09: 4 visits to job-search sites",
+        "2010-03-24: 2 visits to job-search sites",
+        "2010-04-15: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "TDS0984",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-23: logged on to PC-4729 (dedicated PC of ADC0391) for the first time",
+        "2010-01-29: logged on to PC-0377 (dedicated PC of GDF0704) for the first time",
+        "2010-02-11: logged on to PC-0191 (dedicated PC of GCR0554) for the first time",
+        "2010-03-14: logged on to PC-3000 (dedicated PC of NKH0807) for the first time"
+      ]
+    },
+    {
+      "user": "BIH0745",
+      "score": 35.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-08: 2 visits to job-search sites",
+        "2010-01-11: 2 visits to job-search sites",
+        "2010-01-12: 8 visits to job-search sites",
+        "2010-01-18: 11 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HCS0003",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-05: 21 visits to job-search sites",
+        "2011-01-07: 15 visits to job-search sites",
+        "2011-01-11: 30 visits to job-search sites",
+        "2011-01-17: 9 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "JPA0667",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-17: 11 visits to job-search sites",
+        "2011-01-21: 7 visits to job-search sites",
+        "2011-01-24: 2 visits to job-search sites",
+        "2011-01-25: 8 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "NMC0486",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-23: 5 visits to job-search sites",
+        "2011-02-28: 8 visits to job-search sites",
+        "2011-03-01: 3 visits to job-search sites",
+        "2011-03-02: 8 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "RGG0064",
+      "score": 35.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-20: 4 visits to job-search sites",
+        "2010-02-12: 2 visits to job-search sites",
+        "2010-05-13: 7 visits to job-search sites",
+        "2010-07-20: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "TLM0797",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-03: 6 visits to job-search sites",
+        "2011-01-04: 2 visits to job-search sites",
+        "2011-01-05: 6 visits to job-search sites",
+        "2011-01-19: 5 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HXL0968",
+      "score": 34.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-04-14: 2 visits to job-search sites",
+        "2010-05-26: 2 visits to job-search sites",
+        "2010-09-01: 2 visits to job-search sites",
+        "2010-09-02: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "BMG0917",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-19: logged on after hours (1x); did so on only 1 of 54 earlier active days",
+        "2010-04-27: logged on after hours (1x); did so on only 2 of 80 earlier active days",
+        "2010-07-09: logged on after hours (1x); did so on only 3 of 131 earlier active days",
+        "2010-08-05: logged on after hours (1x); did so on only 4 of 150 earlier active days"
+      ]
+    },
+    {
+      "user": "JSA0775",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-09-09: 4 visits to job-search sites",
+        "2010-09-22: 3 visits to job-search sites",
+        "2010-09-23: 2 visits to job-search sites",
+        "2010-10-04: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KMW0545",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-24: 6 visits to job-search sites",
+        "2011-01-26: 4 visits to job-search sites",
+        "2011-01-31: 2 visits to job-search sites",
+        "2011-02-01: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "SAC0687",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-12-28: 7 visits to job-search sites",
+        "2010-12-30: 7 visits to job-search sites",
+        "2011-01-07: 5 visits to job-search sites",
+        "2011-01-14: 7 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "ABH0663",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-09-08: 2 visits to job-search sites",
+        "2010-11-15: 2 visits to job-search sites",
+        "2010-11-23: 5 visits to job-search sites",
+        "2010-12-02: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CAM0681",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-03: 2 visits to job-search sites",
+        "2010-04-06: 2 visits to job-search sites",
+        "2010-06-21: 3 visits to job-search sites",
+        "2010-10-05: 6 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CSJ0340",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-09-09: 2 visits to job-search sites",
+        "2010-09-10: 4 visits to job-search sites",
+        "2010-09-14: 4 visits to job-search sites",
+        "2010-09-20: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DVW0103",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-18: 2 visits to job-search sites",
+        "2011-01-19: 2 visits to job-search sites",
+        "2011-01-21: 5 visits to job-search sites",
+        "2011-01-24: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "RAS0432",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-02-23: 6 visits to job-search sites",
+        "2011-02-25: 15 visits to job-search sites",
+        "2011-03-01: 3 visits to job-search sites",
+        "2011-03-02: 5 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "RDT0424",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-12: 6 visits to job-search sites",
+        "2010-01-29: 5 visits to job-search sites",
+        "2010-02-10: 4 visits to job-search sites",
+        "2010-02-17: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DBS0235",
+      "score": 32.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-21: 3 visits to job-search sites",
+        "2010-02-01: logged on to PC-4860 (dedicated PC of ORM0669) for the first time",
+        "2010-02-23: logged on to PC-7989 (dedicated PC of OBH0499) for the first time",
+        "2010-03-19: logged on to PC-3873 (dedicated PC of VMJ0147) for the first time"
+      ]
+    },
+    {
+      "user": "JMC0925",
+      "score": 32.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-25: 2 visits to job-search sites",
+        "2010-05-06: 2 visits to job-search sites",
+        "2010-05-11: 2 visits to job-search sites",
+        "2010-06-21: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "AIB0948",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-23: logged on to PC-6163 (dedicated PC of AMW0392) for the first time",
+        "2010-03-18: logged on to PC-3311 (dedicated PC of RTO0313) for the first time",
+        "2010-04-16: logged on to PC-8067 (dedicated PC of IIL0513) for the first time",
+        "2010-04-27: logged on to PC-6381 (dedicated PC of APG0307) for the first time"
+      ]
+    },
+    {
+      "user": "CRK0916",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-04: 2 visits to job-search sites",
+        "2010-02-16: 4 visits to job-search sites",
+        "2010-02-18: 2 visits to job-search sites",
+        "2010-02-22: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DAL0673",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-15: 5 visits to job-search sites",
+        "2010-11-22: 2 visits to job-search sites",
+        "2010-12-03: 7 visits to job-search sites",
+        "2010-12-06: 8 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "ILJ0526",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-04: logged on to PC-1038 (dedicated PC of HAH0760) for the first time",
+        "2010-02-05: logged on to PC-6609 (dedicated PC of BBG0325) for the first time",
+        "2010-03-04: logged on to PC-1725 (dedicated PC of KMB0922) for the first time",
+        "2010-03-10: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "KBG0549",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-28: 2 visits to job-search sites",
+        "2010-03-08: 12 file copies vs a normal 3.8",
+        "2010-07-07: 3 visits to job-search sites",
+        "2010-10-18: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "LRW0970",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-22: 2 visits to job-search sites",
+        "2010-04-08: 2 visits to job-search sites",
+        "2010-04-09: 2 visits to job-search sites",
+        "2010-04-22: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "OLF0504",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-12-28: 11 visits to job-search sites",
+        "2011-01-03: 6 visits to job-search sites",
+        "2011-01-04: 9 visits to job-search sites",
+        "2011-01-06: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "LJR0523",
+      "score": 31.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-07-29: logged on after hours (1x); did so on only 0 of 145 earlier active days",
+        "2010-07-29: used a USB drive (2 connects); did so on only 0 of 145 earlier active days",
+        "2010-07-31: logged on after hours (1x); did so on only 1 of 147 earlier active days",
+        "2010-07-31: used a USB drive (1 connects); did so on only 1 of 147 earlier active days"
+      ]
+    },
+    {
+      "user": "VTT0385",
+      "score": 31.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-01: logged on to PC-5252 (dedicated PC of TET0621) for the first time",
+        "2010-02-11: logged on to PC-5909 (dedicated PC of DJS0682) for the first time",
+        "2010-02-23: logged on to PC-0669 (dedicated PC of TSG0906) for the first time",
+        "2010-03-01: logged on to PC-8370 (dedicated PC of NWK0215) for the first time"
+      ]
+    },
+    {
+      "user": "ILH0958",
+      "score": 31.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-28: logged on to PC-1917 (dedicated PC of JKJ0698) for the first time",
+        "2010-03-01: logged on to PC-4469 (dedicated PC of RVC0232) for the first time",
+        "2010-03-04: logged on to PC-8486 (dedicated PC of FBA0348) for the first time",
+        "2010-03-15: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "AAM0658",
+      "score": 30.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-10-15: 2 visits to job-search sites",
+        "2010-10-21: logged on after hours (1x); did so on only 0 of 204 earlier active days",
+        "2010-10-21: used a USB drive (3 connects); did so on only 0 of 204 earlier active days",
+        "2010-10-23: logged on after hours (1x); did so on only 1 of 206 earlier active days"
+      ]
+    },
+    {
+      "user": "MAS0025",
+      "score": 30.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-07: 3 visits to job-search sites",
+        "2010-01-08: 2 visits to job-search sites",
+        "2010-01-13: 4 visits to job-search sites",
+        "2010-01-15: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "RRP0568",
+      "score": 30.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "departed": false,
+      "reasons": [
+        "2010-01-06: 7 visits to job-search sites",
+        "2010-01-11: 8 visits to job-search sites",
+        "2010-01-21: 4 USB connects vs a normal 1.1 on USB days",
+        "2010-02-05: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "TQS0212",
+      "score": 30.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-05: logged on to PC-5952 (dedicated PC of QSV0778) for the first time",
+        "2010-06-21: logged on to PC-7500 (dedicated PC of RZC0746) for the first time",
+        "2010-09-14: logged on to PC-1117 (dedicated PC of HRL0540) for the first time",
+        "2010-11-15: logged on to PC-9612 (dedicated PC of UJC0737) for the first time"
+      ]
+    },
+    {
+      "user": "CNM0800",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-23: 2 visits to job-search sites",
+        "2010-10-04: 2 visits to job-search sites",
+        "2010-12-29: 2 visits to job-search sites",
+        "2011-01-03: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DGF0443",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-11: 4 visits to job-search sites",
+        "2010-04-20: 2 visits to job-search sites",
+        "2011-01-07: 4 visits to job-search sites",
+        "2011-01-10: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "ESA0642",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-08-18: 5 visits to job-search sites",
+        "2010-09-02: 2 visits to job-search sites",
+        "2010-09-14: 3 visits to job-search sites",
+        "2010-09-16: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "JMB0308",
+      "score": 30.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-02-22: 6 visits to job-search sites",
+        "2010-02-24: 5 visits to job-search sites",
+        "2010-02-26: 13 visits to job-search sites",
+        "2010-03-01: 22 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "NGO0690",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-22: 12 visits to job-search sites",
+        "2010-11-24: 9 visits to job-search sites",
+        "2010-11-29: 9 visits to job-search sites",
+        "2010-12-02: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "RUM0880",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-06: logged on after hours (1x); did so on only 1 of 25 earlier active days",
+        "2010-12-02: 11 visits to job-search sites",
+        "2010-12-03: 19 visits to job-search sites",
+        "2010-12-07: 13 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "LQC0479",
+      "score": 29.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-01-06: 3 visits to job-search sites",
+        "2010-01-11: 2 visits to job-search sites",
+        "2010-02-05: 2 visits to job-search sites",
+        "2010-03-25: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "AWM0764",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-18: 2 visits to job-search sites",
+        "2010-05-20: 2 visits to job-search sites",
+        "2010-06-23: 2 visits to job-search sites",
+        "2010-07-22: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "BLL0929",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-09-15: 12 visits to job-search sites",
+        "2010-11-16: 2 visits to job-search sites",
+        "2010-12-17: 2 visits to job-search sites",
+        "2010-12-20: 6 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CLD0894",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-10-21: 3 visits to job-search sites",
+        "2010-10-25: 2 visits to job-search sites",
+        "2010-11-02: 2 visits to job-search sites",
+        "2010-11-04: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CTR0341",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-07-20: 2 visits to job-search sites",
+        "2010-07-22: 2 visits to job-search sites",
+        "2010-07-31: 4 visits to job-search sites",
+        "2010-08-03: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "EBC0390",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-12-01: 2 visits to job-search sites",
+        "2010-12-02: 8 visits to job-search sites",
+        "2010-12-03: 2 visits to job-search sites",
+        "2010-12-06: 9 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "JRL0574",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-19: 2 visits to job-search sites",
+        "2010-03-23: 2 visits to job-search sites",
+        "2010-04-21: 2 visits to job-search sites",
+        "2010-04-22: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "MBR0724",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-30: 2 visits to job-search sites",
+        "2010-05-20: 2 visits to job-search sites",
+        "2010-06-15: 4 visits to job-search sites",
+        "2010-06-17: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "NAB0801",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-24: 6 visits to job-search sites",
+        "2010-11-29: 2 visits to job-search sites",
+        "2010-11-30: 17 visits to job-search sites",
+        "2010-12-03: 5 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "PDW0259",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-27: logged on to PC-1941 (dedicated PC of CAC0889) for the first time",
+        "2010-01-28: logged on to PC-3469 (dedicated PC of TUC0632) for the first time",
+        "2010-02-08: logged on to PC-6809 (dedicated PC of SSG0250) for the first time",
+        "2010-02-11: logged on to PC-0435 (dedicated PC of FKK0055) for the first time"
+      ]
+    },
+    {
+      "user": "SSG0250",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-11: 11 visits to job-search sites",
+        "2010-11-15: 5 visits to job-search sites",
+        "2010-11-16: 4 visits to job-search sites",
+        "2010-11-23: 7 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "VAA0087",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-18: 3 visits to job-search sites",
+        "2010-01-20: 2 visits to job-search sites",
+        "2010-02-15: 2 visits to job-search sites",
+        "2010-04-09: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "VSS0154",
+      "score": 29.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-02-24: 2 visits to job-search sites",
+        "2010-06-28: 2 visits to job-search sites",
+        "2010-07-16: 3 visits to job-search sites",
+        "2010-09-01: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "EHD0584",
+      "score": 28.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-10-01: logged on after hours (1x); did so on only 0 of 190 earlier active days",
+        "2010-10-01: used a USB drive (1 connects); did so on only 0 of 190 earlier active days",
+        "2010-10-02: logged on after hours (1x); did so on only 1 of 191 earlier active days",
+        "2010-10-02: used a USB drive (1 connects); did so on only 1 of 191 earlier active days"
+      ]
+    },
+    {
+      "user": "ABC0174",
+      "score": 28.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-10-28: 3 visits to job-search sites",
+        "2010-10-29: 4 visits to job-search sites",
+        "2010-11-02: 6 visits to job-search sites",
+        "2010-11-03: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "CCW0524",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-08-24: 2 visits to job-search sites",
+        "2010-09-10: 2 visits to job-search sites",
+        "2010-10-04: 3 visits to job-search sites",
+        "2010-10-05: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "DMM0623",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-10: logged on after hours (2x); did so on only 0 of 70 earlier active days",
+        "2010-09-12: logged on after hours (2x); did so on only 1 of 179 earlier active days",
+        "2010-10-07: 3 visits to job-search sites",
+        "2010-10-12: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "ENL0100",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-19: 5 visits to job-search sites",
+        "2010-11-22: 3 visits to job-search sites",
+        "2010-11-23: 3 visits to job-search sites",
+        "2010-11-24: 3 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "EZH0736",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-24: 10 visits to job-search sites",
+        "2010-11-29: 15 visits to job-search sites",
+        "2010-11-30: 7 visits to job-search sites",
+        "2010-12-01: 12 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HAH0760",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-09-09: 2 visits to job-search sites",
+        "2010-09-13: 2 visits to job-search sites",
+        "2010-09-14: 2 visits to job-search sites",
+        "2010-09-15: 5 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HAV0121",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-25: 4 visits to job-search sites",
+        "2010-02-02: 3 visits to job-search sites",
+        "2010-03-10: 3 visits to job-search sites",
+        "2010-03-24: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HDL0748",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-08: 2 visits to job-search sites",
+        "2010-06-21: 2 visits to job-search sites",
+        "2010-07-19: 2 visits to job-search sites",
+        "2010-10-18: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "HFB0347",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": true,
+      "reasons": [
+        "2010-04-10: logged on after hours (1x); did so on only 0 of 69 earlier active days",
+        "2010-05-30: logged on after hours (1x); did so on only 1 of 105 earlier active days",
+        "2010-06-05: logged on after hours (1x); did so on only 2 of 110 earlier active days",
+        "2010-06-29: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "JCG0316",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-05: 4 visits to job-search sites",
+        "2010-11-17: 5 visits to job-search sites",
+        "2010-11-18: 9 visits to job-search sites",
+        "2010-11-29: 11 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "LJT0817",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-13: 3 visits to job-search sites",
+        "2010-01-27: 3 visits to job-search sites",
+        "2010-02-19: 2 visits to job-search sites",
+        "2010-03-03: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "PSF0133",
+      "score": 28.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "departed": true,
+      "reasons": [
+        "2010-06-24: 3 visits to job-search sites",
+        "2010-07-28: 2 visits to job-search sites",
+        "2010-08-02: 2 visits to job-search sites",
+        "2010-08-04: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "SBN0866",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-08: 2 visits to job-search sites",
+        "2010-03-19: logged on after hours (2x); did so on only 2 of 54 earlier active days",
+        "2010-04-12: logged on after hours (1x); did so on only 3 of 69 earlier active days",
+        "2010-06-08: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "TBT0461",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-04-21: 2 visits to job-search sites",
+        "2010-05-05: 2 visits to job-search sites",
+        "2010-05-20: 2 visits to job-search sites",
+        "2010-06-16: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "UBF0645",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-01-06: 2 visits to job-search sites",
+        "2011-01-14: 2 visits to job-search sites",
+        "2011-01-18: 3 visits to job-search sites",
+        "2011-01-21: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "UFK0208",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-03-10: 2 visits to job-search sites",
+        "2010-04-15: 2 visits to job-search sites",
+        "2010-06-15: 2 visits to job-search sites",
+        "2010-07-07: 2 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "WSR0241",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-02-17: logged on to PC-1783 (dedicated PC of GJD0298) for the first time",
+        "2010-03-05: logged on to PC-2059 (dedicated PC of AMH0464) for the first time",
+        "2010-03-30: 5 visits to job-search sites",
+        "2010-04-06: logged on to PC-1933 (dedicated PC of KWE0082) for the first time"
+      ]
+    },
+    {
+      "user": "CMB0912",
+      "score": 27.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-01-28: 2 visits to job-search sites",
+        "2010-01-31: logged on to PC-0692 (dedicated PC of JXH0493) for the first time",
+        "2010-02-16: 2 visits to job-search sites",
+        "2010-02-23: logged on to PC-6204 (dedicated PC of FOB0756) for the first time"
+      ]
+    },
+    {
+      "user": "CKB0427",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-11-15: 31 visits to job-search sites",
+        "2010-11-19: 4 visits to job-search sites",
+        "2010-11-23: 11 visits to job-search sites",
+        "2010-11-24: 4 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "EWH0191",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2011-02-28: 5 visits to job-search sites",
+        "2011-03-01: 8 visits to job-search sites",
+        "2011-03-03: 4 visits to job-search sites",
+        "2011-03-04: 7 visits to job-search sites"
+      ]
+    },
+    {
+      "user": "FHO0630",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "departed": false,
+      "reasons": [
+        "2010-08-13: 4 visits to job-search sites",
+        "2010-09-02: 6 visits to job-search sites",
+        "2010-09-30: 2 visits to job-search sites",
+        "2010-11-11: 21 visits to job-search sites"
+      ]
+    }
+  ]
+}
