@@ -51,6 +51,8 @@ from .timeline import parse_timestamp
 
 PAYEE_TYPES = ("upi", "account", "upi_ref", "phone")
 ROUTINE_SIMILAR_GAPS = 3
+# Silence in an activity log only means a device was not used; gaps are judged in conversations.
+NO_GAP_PLATFORMS = {"cert_logs"}
 NUMBER_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d{1,2})?(?![\w]|\.\d)")
 
 
@@ -355,6 +357,13 @@ def reconstruct_timeline(
                         "window_basis": []})
             row["timestamp_display"] = t.astimezone(tz).strftime(
                 "%d %b %Y, %H:%M:%S %Z" if precision == "second" else "%d %b %Y, %H:%M %Z")
+            if _attrs(ev).get("local_time_only") and _get(ev, "timestamp_original"):
+                # e.g. an organisation's logs in its own (unstated) zone: show as written, not as IST
+                try:
+                    local = datetime.strptime(str(_get(ev, "timestamp_original")), "%m/%d/%Y %H:%M:%S")
+                    row["timestamp_display"] = local.strftime("%d %b %Y, %H:%M:%S") + " (local time, zone not stated)"
+                except ValueError:
+                    pass
             corr = _attrs(ev).get("clock_correction_minutes")
             if corr:
                 row["clock_correction_minutes"] = corr
@@ -368,7 +377,8 @@ def reconstruct_timeline(
 
     timed_by_source = defaultdict(list)
     for t, e in timed:
-        timed_by_source[_source_of(e)].append((t, e))
+        if _attrs(e).get("platform") not in NO_GAP_PLATFORMS:
+            timed_by_source[_source_of(e)].append((t, e))
     gaps = find_gaps(timed_by_source, gap_factor=gap_factor, min_gap_minutes=min_gap_minutes)
     conflicts += find_conflicts(dated, timed, tz, received_at=received_at, tolerance_minutes=tolerance_minutes)
     return {"timeline": rows, "gaps": gaps, "conflicts": conflicts, "unparsed": unparsed}

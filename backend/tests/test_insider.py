@@ -133,6 +133,29 @@ def test_extracted_case_through_pipeline(tmp_path, conn, settings, user, pattern
     assert f"Review user {user}" in html and "Insider threat" in html and "How it happened" in html
 
 
+def test_single_person_case_with_logs_end_date(tmp_path, conn, settings):
+    info = _script("cert_extract_user").extract(CERT, "QMC5071", tmp_path / "case")
+    assert info["logs_end_date"] == "2010-05-09"
+    case = db.create_case(conn, {"complaint_no": "INS-END", "category": "Data Theft / Insider",
+                                 "logs_end_date": info["logs_end_date"]}, "o")
+    for f in sorted((tmp_path / "case").iterdir()):
+        with open(f, "rb") as fh:
+            ev = custody.store_upload(conn, settings, case_id=case["case_id"], stream=fh, original_name=f.name, actor="o")
+        ingest.ingest_evidence(conn, settings, ev["evidence_id"], "o")
+    a = case_service.analyse_case(conn, settings, case["case_id"])
+    ins = next(p for p in a["playbooks"] if p["playbook"] == "insider_threat")
+    assert next(s for s in ins["stages"] if s["stage"] == "departure")["matched"]
+    assert ins["alerts"][0]["files"] and set(ins["alerts"][0]["files"]) <= {"logon.csv", "device.csv", "file.csv",
+                                                                              "email.csv", "http.csv"}
+    tl = a["timeline"]
+    assert tl["gaps"] == []  # silence in activity logs is not a gap
+    leak = next(r for r in tl["timeline"] if r["action"] == "web_visit"
+                and "wikileaks" in a["events"][[e["event_id"] for e in a["events"]].index(r["event_id"])]["source_ref"]["excerpt"])
+    assert "local time, zone not stated" in leak["timestamp_display"] and "IST" not in leak["timestamp_display"]
+    html = case_service.generate_report(conn, settings, case["case_id"], "o")
+    assert "Visited http://wikileaks.org/upload" in html and "Left the organisation" in html
+
+
 def test_decoy_case_not_flagged(tmp_path, conn, settings):
     _script("cert_extract_user").extract(CERT, "AQM1824", tmp_path / "case")
     case = db.create_case(conn, {"complaint_no": "INS-DECOY", "category": "Data Theft / Insider"}, "o")

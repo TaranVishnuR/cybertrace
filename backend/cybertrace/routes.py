@@ -68,6 +68,8 @@ class NCRPComplaint(BaseModel):
     complainant_phone: str | None = None
     description: str | None = None
     incident_date: str | None = None
+    logs_end_date: str | None = Field(default=None, description="For organisation log exports: the last date the "
+                                      "export covers (YYYY-MM-DD). Lets insider analysis see that a person left.")
 
 
 @app.get("/health")

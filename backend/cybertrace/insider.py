@@ -19,8 +19,10 @@ Method (transparent, per user, against the user's OWN history):
        P1 after-hours + new USB use + leak-site upload
        P2 job hunting, then a USB / file-copy burst
        P3 keylogger download, then use of another person's machine or a mass e-mail
-  4. Departure: the user's activity stops well before the data ends. Risky
-     behaviour shortly before leaving scores higher.
+  4. Departure: the user's activity stops well before the data ends (or before
+     the organisation's export ends, when a case holds one person's logs and the
+     complaint gives logs_end_date). Risky behaviour shortly before leaving
+     scores higher.
 Users are ranked by score; every point of score cites the day and reason.
 
 Thresholds are fixed constants below, chosen from the scenario descriptions,
@@ -75,8 +77,9 @@ def is_after_hours(ts: datetime) -> bool:
 
 
 class InsiderAnalyzer:
-    def __init__(self, internal_domain: str = "dtaa.com", keep_refs: bool = False):
+    def __init__(self, internal_domain: str = "dtaa.com", keep_refs: bool = False, logs_end: date | None = None):
         self.internal = internal_domain.lower()
+        self.logs_end = logs_end  # when the organisation's log export ends (for single-person cases)
         self.keep_refs = keep_refs
         self.days: dict[str, dict[date, list[int]]] = defaultdict(dict)
         self.refs: dict[tuple[str, date, str], list[str]] = defaultdict(list)
@@ -145,7 +148,7 @@ class InsiderAnalyzer:
         owner_of = defaultdict(set)
         for u, pc in primary.items():
             owner_of[pc].add(u)
-        end = self.last_day
+        end = max(d for d in (self.last_day, self.logs_end) if d is not None) if (self.last_day or self.logs_end) else None
         results = []
         for user, days in self.days.items():
             ordered = sorted(days)
@@ -257,8 +260,9 @@ def _patterns(ind: list[dict]) -> list[dict]:
     return out
 
 
-def analyse(activities: Iterable[Activity], internal_domain: str = "dtaa.com", keep_refs: bool = False) -> list[dict]:
-    a = InsiderAnalyzer(internal_domain, keep_refs)
+def analyse(activities: Iterable[Activity], internal_domain: str = "dtaa.com", keep_refs: bool = False,
+            logs_end: date | None = None) -> list[dict]:
+    a = InsiderAnalyzer(internal_domain, keep_refs, logs_end)
     for act in activities:
         a.add(act)
     return a.analyse()

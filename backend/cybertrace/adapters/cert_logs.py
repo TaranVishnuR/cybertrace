@@ -5,8 +5,9 @@ person concerned (see scripts/cert_extract_user.py). Each row becomes one
 event: logon, logoff, usb_connect, usb_disconnect, file_copy, email_sent or
 web_visit, with the user as actor and the PC in the attributes.
 
-CERT timestamps carry no time zone (the organisation's local time); like other
-zone-less sources they are flagged tz_assumed.
+CERT timestamps carry no time zone (the organisation's local time). They are
+flagged tz_assumed, ordered as if IST internally (all rows share one clock),
+and DISPLAYED as written, marked "local time, zone not stated", never as IST.
 
 Traceability: `text` is a readable summary of the row; locator gives the
 row's line in the file, and attributes.fields keeps every original column.
@@ -82,6 +83,7 @@ def parse(path: Path, source_name: str = "") -> list[DraftEvent]:
             timestamp=ts, timestamp_original=row[1], actor=user, action=ACTIONS[k], text=summary,
             locator={"line_start": line, "line_end": line, "char_start": start, "char_end": end, "row_id": row[0]},
             time_precision="second",
-            attributes={"platform": "cert_logs", "cert_kind": k, "pc": pc, "fields": fields, "encoding": encoding},
+            attributes={"platform": "cert_logs", "cert_kind": k, "pc": pc, "fields": fields, "encoding": encoding,
+                        "local_time_only": True},
         ))
     return events

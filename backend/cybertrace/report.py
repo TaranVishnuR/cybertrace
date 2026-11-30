@@ -189,6 +189,8 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
             what += f" {_rs(a['amount'])}"
         if a.get("subject"):
             what += f": {a['subject']}"
+        if a.get("platform") == "cert_logs":
+            what = " ".join((ev["source_ref"].get("excerpt") or r["action"]).split())[:110]
         if r["action"] == "message":
             snippet = " ".join((ev["source_ref"].get("excerpt") or "").split())
             if r["event_id"] in masked:
@@ -199,7 +201,8 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
           f"<td>{_e(what)}</td><td>{notes.cite(r['event_id'])}</td></tr>")
     if more > 0:
         w(f"<tr><td colspan=\"5\" class=\"muted\">… {more} more key event(s) not listed</td></tr>")
-    w("</table><p class=\"muted\">† time zone not stated in the source; interpreted as IST. "
+    w("</table><p class=\"muted\">† time zone not stated in the source; shown in IST, except organisation logs, "
+      "which are shown in their own local time. "
       "Rows marked “inferred” have a date only; the window is narrowed from the cited evidence.</p>")
 
     # ---- links

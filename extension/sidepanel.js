@@ -187,6 +187,7 @@ function renderTimeline(a) {
       if (r.action === "message") text = short(state.masked.has(r.event_id) ? maskCode(ev.source_ref.excerpt) : ev.source_ref.excerpt);
       if (attrs.amount) text = `${r.action} ${rupees(attrs.amount)}` + (attrs.counterparty_vpa ? ` → ${attrs.counterparty_vpa}` : "");
       if (attrs.subject) text = `e-mail: ${attrs.subject}`;
+      if (attrs.platform === "cert_logs") text = short(ev.source_ref.excerpt, 110);
       return el("div", { class: "item" + (state.keyIds.has(r.event_id) ? " key" : "") + (r.time_precision === "date" ? " inferred" : "") },
         el("div", { class: "when" }, r.timestamp_display + (r.tz_assumed ? " †" : "")),
         el("div", { class: "src" }, `${r.source}${r.actor ? " · " + r.actor : ""}`),
@@ -200,7 +201,7 @@ function renderTimeline(a) {
   fill($("#tab-timeline"), 
     el("h3", {}, `Inconsistencies (${issues.length})`), issues.length ? issues : el("div", { class: "muted" }, "None found."),
     el("h3", {}, "Timeline"), el("label", { class: "muted" }, keyOnly, " Key events only"), list,
-    el("p", { class: "muted" }, "† no time zone in the source; read as IST. Dashed dots: date-only rows placed in an inferred window."));
+    el("p", { class: "muted" }, "† no time zone in the source: read as IST, except organisation logs (shown in their own local time). Dashed dots: date-only rows placed in an inferred window."));
 }
 
 const PALETTE = ["#2f6fb5", "#c2571a", "#2e8b57", "#8e44ad", "#5d6d7e", "#b7950b", "#17a2b8"];

@@ -57,7 +57,8 @@ def main(argv: list[str] | None = None) -> int:
     db.init_db(conn)
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
-        extract(BACKEND / "tests/fixtures/synthetic/cert_small", INSIDER_USER, Path(tmp))
+        info = extract(BACKEND / "tests/fixtures/synthetic/cert_small", INSIDER_USER, Path(tmp))
+        INSIDER_COMPLAINT["logs_end_date"] = info["logs_end_date"]
         insider_files = sorted(Path(tmp).iterdir())
         for complaint, files in ((COMPLAINT, [CASE_DIR / n for n in json.loads(
                 (CASE_DIR / "ground_truth.json").read_text(encoding="utf-8"))["files"].values()]),

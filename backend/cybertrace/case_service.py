@@ -33,7 +33,7 @@ def analyse_case(conn: sqlite3.Connection, settings: Settings, case_id: str) -> 
     g = build_evidence_graph(events, ignore=ignore)
     clusters = find_clusters(g)
     timeline = reconstruct_timeline(events, display_tz=settings.display_tz, received_at=received)
-    playbooks = run_all(events, timeline=timeline["timeline"], reference_utc=case["created_at"])
+    playbooks = run_all(events, timeline=timeline["timeline"], reference_utc=case["created_at"], complaint=complaint)
     return {
         "case": case, "events": events, "evidence": evidence,
         "graph": graph_summary(g), "graph_cytoscape": to_cytoscape(g, clusters), "clusters": clusters,

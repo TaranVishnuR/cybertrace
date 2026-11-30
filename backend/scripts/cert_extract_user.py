@@ -19,12 +19,13 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
-from cybertrace.cert_format import FILES  # noqa: E402
+from cybertrace.cert_format import FILES, parse_date  # noqa: E402
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
-def extract(data: Path, user: str, out: Path) -> dict[str, int]:
+def extract(data: Path, user: str, out: Path) -> dict:
+    """Write the case files; returns row counts and "logs_end_date" (last date in the organisation's logon log)."""
     out.mkdir(parents=True, exist_ok=True)
     counts: dict[str, int] = {}
     pcs: set[str] = set()
@@ -54,11 +55,19 @@ def extract(data: Path, user: str, out: Path) -> dict[str, int]:
             r, w = csv.reader(f), csv.writer(g, lineterminator="\n")
             next(r, None)
             n = 0
+            last = None
             for row in r:
+                if len(row) > 4:
+                    try:
+                        d = parse_date(row[1]).date()
+                        last = d if last is None or d > last else last
+                    except ValueError:
+                        pass
                 if len(row) > 4 and row[2] != user and row[3] in pcs and row[4].strip().lower() == "logon":
                     w.writerow(row)
                     n += 1
             counts["logon.csv (other users on the same PCs)"] = n
+            counts["logs_end_date"] = last.isoformat() if last else None
     return counts
 
 
@@ -72,9 +81,14 @@ def main(argv: list[str] | None = None) -> int:
     data = BACKEND / "tests/fixtures/synthetic/cert_small" if args.synthetic else Path(args.data or "")
     if not (data / "logon.csv").exists():
         ap.error(f"{data} has no logon.csv")
-    for k, v in extract(data, args.user, Path(args.out)).items():
+    info = extract(data, args.user, Path(args.out))
+    end = info.pop("logs_end_date", None)
+    for k, v in info.items():
         print(f"  {k}: {v:,} rows")
     print(f"Wrote case files to {args.out}")
+    if end:
+        print(f"The organisation's logs run until {end}: enter this as the complaint's "
+              f"'logs cover until' date so a departure can be recognised.")
     return 0
 
 

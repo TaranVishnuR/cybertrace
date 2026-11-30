@@ -130,7 +130,7 @@ def _stage(key: str, label: str) -> dict:
 
 # --------------------------------------------------------------------- run
 def run(events: list[dict], *, timeline: list[dict] | None = None,
-        reference_utc: str | None = None) -> dict:
+        reference_utc: str | None = None, complaint: dict | None = None) -> dict:
     by_id = {_eid(e): e for e in events}
     rows = {r["event_id"]: r for r in (timeline or [])}
     stages = {k: _stage(k, l) for k, l in (

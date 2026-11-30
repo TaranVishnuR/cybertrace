@@ -6,7 +6,9 @@ rows. Leads for the investigating officer, not findings of guilt.
 """
 from __future__ import annotations
 
-from ..correlation import _get
+from datetime import date
+
+from ..correlation import _get, _source_of
 from ..insider import FLAG_SCORE, Activity, analyse
 from ..cert_format import parse_date
 from ..reconstruct import _attrs
@@ -46,9 +48,18 @@ def _activities(events: list) -> list[Activity]:
     return out
 
 
-def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc: str | None = None) -> dict:
+def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc: str | None = None,
+        complaint: dict | None = None) -> dict:
     acts = _activities(events)
-    results = analyse(acts, keep_refs=True) if acts else []
+    logs_end = None
+    raw_end = (complaint or {}).get("logs_end_date")
+    if raw_end:
+        try:
+            logs_end = date.fromisoformat(str(raw_end)[:10])
+        except ValueError:
+            logs_end = None
+    results = analyse(acts, keep_refs=True, logs_end=logs_end) if acts else []
+    source_of = {str(_get(e, "event_id")): _source_of(e) for e in events}
     flagged = [r for r in results if r["flagged"]]
     top = flagged[0] if flagged else (results[0] if results else None)
 
@@ -78,6 +89,7 @@ def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc
             + ([f"Left the organisation after {r['last_active']}"] if r["departed"] else []),
             "action": "Preserve this user's mailbox, devices and logs; review the cited activity; "
                       "consider suspending access pending review",
+            "files": sorted({source_of[x] for x in refs if x in source_of}),
             "event_ids": refs[:20],
         })
     confidence = ("high" if flagged and flagged[0]["patterns"] else
@@ -95,6 +107,7 @@ def run(events: list[dict], *, timeline: list[dict] | None = None, reference_utc
             "flagged_users": [r["user"] for r in flagged],
             "stages_matched": f"{sum(s['matched'] for s in stages)}/{len(stages)}",
             "threshold": FLAG_SCORE,
+            "logs_end_date": logs_end.isoformat() if logs_end else None,
         },
         "users": [{k: r[k] for k in ("user", "score", "flagged", "patterns", "departed", "last_active", "flagged_days")}
                   for r in results[:10]],
