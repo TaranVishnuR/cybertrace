@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     files = sorted(p for p in Path(args.folder).rglob("*") if p.suffix.lower() in (".evtx", ".xml"))[: args.limit]
-    totals, failed = Counter(), 0
+    totals, failed, alarms = Counter(), 0, []
     for p in files:
         try:
             drafts = windows_events.parse(p)
@@ -45,13 +45,17 @@ def main(argv: list[str] | None = None) -> int:
         r = analyse(recs) if recs else {"stages": []}
         stages = [s["stage"] for s in r["stages"] if s["matched"]]
         totals.update(stages)
-        print(f"{p.relative_to(args.folder)}: {len(recs)} events; stages: {', '.join(stages) or '-'}")
+        verdict = f"  >>> RANSOMWARE ALARM ({r['confidence']})" if r.get("matched") else ""
+        if r.get("matched"):
+            alarms.append(str(p.relative_to(args.folder)))
+        print(f"{p.relative_to(args.folder)}: {len(recs)} events; stages: {', '.join(stages) or '-'}{verdict}")
         if args.details:
             for s in r["stages"]:
                 if s["matched"]:
                     for note in s["notes"][:3]:
                         print(f"    {s['stage']}: {note[:200]}")
     print(f"\n{len(files)} files, {failed} unreadable. Files per stage: {dict(totals)}")
+    print(f"Ransomware alarms (full attack chain): {len(alarms)} file(s)" + (": " + "; ".join(alarms) if alarms else ""))
     return 0
 
 
