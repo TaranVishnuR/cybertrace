@@ -76,7 +76,7 @@ IST = ZoneInfo("Asia/Kolkata")
 def _who(name: str | None, sid: str | None = None) -> str:
     """Account name for display; Windows writes '-' or '$' when the name is empty."""
     if name and name.strip("-$ "):
-        return name
+        return f"account {name}"
     return f"an unnamed account (SID {sid})" if sid and sid.strip("- ") else f"an unnamed account ({name or 'blank'})"
 
 
@@ -138,7 +138,7 @@ def analyse(records: list[dict]) -> dict:
         f = r["fields"]
         if r["action"] == "account_created":
             created[f.get("TargetUserName", "").lower()] = r
-            hit("new_admin", [r["ref"]], f"{_fmt(r['time'])}: account {_who(f.get('TargetUserName'), f.get('TargetSid'))} "
+            hit("new_admin", [r["ref"]], f"{_fmt(r['time'])}: {_who(f.get('TargetUserName'), f.get('TargetSid'))} "
                                          f"created by {_who(f.get('SubjectUserName'))}")
         elif r["action"] == "group_member_added" and ADMIN_GROUP_RE.search(f.get("TargetUserName", "")):
             member = f.get("MemberName", "")

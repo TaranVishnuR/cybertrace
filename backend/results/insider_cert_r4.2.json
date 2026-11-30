@@ -4,7 +4,7 @@
   "skipped_files": [],
   "rows": 32770222,
   "users": 1000,
-  "seconds": 1134.0,
+  "seconds": 1357.1,
   "detector": {
     "precision": 0.124,
     "recall": 1.0,
@@ -46,6 +46,9817 @@
   "localised": "70/70",
   "decoy_false_alarms": null,
   "missed": [],
+  "average_precision": 0.271,
+  "recall_at": {
+    "50": 0.243,
+    "100": 0.443,
+    "200": 0.757
+  },
+  "insider_rank_median": 120,
+  "flag_drivers": {
+    "true_positives": {
+      "patterns": {
+        "P1": 28,
+        "P2": 33,
+        "P3": 10,
+        "none": 10
+      },
+      "indicators": {
+        "job_search": 60,
+        "new_usb": 36,
+        "leak_site": 30,
+        "new_after_hours": 29,
+        "usb_spike": 27,
+        "other_pc": 17,
+        "file_spike": 15,
+        "keylogger": 10
+      }
+    },
+    "false_positives": {
+      "patterns": {
+        "P2": 16,
+        "none": 478
+      },
+      "indicators": {
+        "job_search": 477,
+        "other_pc": 77,
+        "new_after_hours": 46,
+        "file_spike": 16,
+        "usb_spike": 11,
+        "mass_email": 1
+      }
+    }
+  },
+  "user_scores": [
+    {
+      "user": "BKW0374",
+      "score": 172.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KJP0371",
+      "score": 172.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BAL0044",
+      "score": 170.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EIS0041",
+      "score": 169.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KRV0372",
+      "score": 167.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DMG0358",
+      "score": 165.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WPR0368",
+      "score": 165.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJF0370",
+      "score": 162.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JAV0361",
+      "score": 162.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IBB0359",
+      "score": 162.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JRS0362",
+      "score": 160.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JLM0364",
+      "score": 153.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JCC0225",
+      "score": 151.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KCF0045",
+      "score": 150.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CBB0365",
+      "score": 148.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MNS0224",
+      "score": 146.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HDS0367",
+      "score": 144.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "UIR0043",
+      "score": 144.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QNP0216",
+      "score": 143.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAK0375",
+      "score": 142.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TSM0363",
+      "score": 142.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ACC0042",
+      "score": 140.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WDD0366",
+      "score": 140.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DFR0218",
+      "score": 136.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LBC0356",
+      "score": 134.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MSO0222",
+      "score": 131.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MSH0040",
+      "score": 123.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CCA0046",
+      "score": 116.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P2",
+        "P3"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "keylogger",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BSS0369",
+      "score": 109.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "SOB0360",
+      "score": 104.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KSP0357",
+      "score": 101.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MPM0220",
+      "score": 98.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "keylogger",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MOS0047",
+      "score": 96.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BBS0039",
+      "score": 83.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JGT0221",
+      "score": 79.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JTM0223",
+      "score": 72.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CSC0217",
+      "score": 64.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "GTD0219",
+      "score": 59.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "job_search",
+        "keylogger",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HJB0742",
+      "score": 51.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "AHD0848",
+      "score": 49.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ESH0283",
+      "score": 49.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JDC0030",
+      "score": 48.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PPF0435",
+      "score": 47.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HWY0038",
+      "score": 45.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HBO0413",
+      "score": 44.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KRM0541",
+      "score": 44.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BTL0226",
+      "score": 43.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "GCL0016",
+      "score": 43.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MAR0955",
+      "score": 43.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "QJR0688",
+      "score": 43.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAH0936",
+      "score": 42.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KPC0073",
+      "score": 41.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BDV0168",
+      "score": 41.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DCH0843",
+      "score": 40.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "GAF0570",
+      "score": 40.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FTM0406",
+      "score": 38.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "LAP0338",
+      "score": 37.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AVM0947",
+      "score": 36.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BTN0061",
+      "score": 36.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AKR0057",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "EHB0824",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HPH0075",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HSB0196",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HWW0436",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MYD0978",
+      "score": 36.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TDS0984",
+      "score": 36.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BIH0745",
+      "score": 35.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HCS0003",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JPA0667",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NMC0486",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RGG0064",
+      "score": 35.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TLM0797",
+      "score": 35.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HXL0968",
+      "score": 34.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BMG0917",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JSA0775",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KMW0545",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAC0687",
+      "score": 34.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ABH0663",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAM0681",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CSJ0340",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DVW0103",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAS0432",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RDT0424",
+      "score": 33.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DBS0235",
+      "score": 32.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JMC0925",
+      "score": 32.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIB0948",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CRK0916",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DAL0673",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ILJ0526",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBG0549",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LRW0970",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OLF0504",
+      "score": 32.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LJR0523",
+      "score": 31.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "VTT0385",
+      "score": 31.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ILH0958",
+      "score": 31.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAM0658",
+      "score": 30.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1",
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MAS0025",
+      "score": 30.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RRP0568",
+      "score": 30.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TQS0212",
+      "score": 30.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CNM0800",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DGF0443",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ESA0642",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JMB0308",
+      "score": 30.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "NGO0690",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RUM0880",
+      "score": 30.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LQC0479",
+      "score": 29.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "AWM0764",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BLL0929",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CLD0894",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CTR0341",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EBC0390",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JRL0574",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MBR0724",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NAB0801",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PDW0259",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SSG0250",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VAA0087",
+      "score": 29.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VSS0154",
+      "score": 29.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "EHD0584",
+      "score": 28.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ABC0174",
+      "score": 28.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CCW0524",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DMM0623",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ENL0100",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EZH0736",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HAH0760",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HAV0121",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HDL0748",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HFB0347",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JCG0316",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LJT0817",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PSF0133",
+      "score": 28.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "SBN0866",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TBT0461",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "UBF0645",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "UFK0208",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WSR0241",
+      "score": 28.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CMB0912",
+      "score": 27.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CKB0427",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EWH0191",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FHO0630",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KDT0346",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KLM0639",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MAH0864",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MDH0580",
+      "score": 27.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MFV0897",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MVB0515",
+      "score": 27.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAF0535",
+      "score": 26.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "FSC0601",
+      "score": 26.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TNM0961",
+      "score": 26.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CRO0027",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DTT0076",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GCC0744",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GHH0288",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IBM0671",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JCR0921",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KJG0910",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KNB0022",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LHB0967",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MGS0974",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NCE0097",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NGF0157",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ORG0339",
+      "score": 26.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DFH0188",
+      "score": 25.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EGD0132",
+      "score": 25.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HVF0067",
+      "score": 25.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BAM0611",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EHR0096",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JIG0128",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RHC0335",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TAP0551",
+      "score": 25.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "WNB0908",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WXH0872",
+      "score": 25.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IKR0401",
+      "score": 24.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JRG0207",
+      "score": 24.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RAB0589",
+      "score": 24.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ALH0402",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JJB0700",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MHG0244",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MVH0373",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "NDM0417",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NJB0243",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OCS0865",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OKB0439",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAR0725",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RKD0604",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "SSH0799",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WKF0012",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WPE0538",
+      "score": 24.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BLS0678",
+      "score": 23.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DIB0285",
+      "score": 23.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KRL0501",
+      "score": 23.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ADD0846",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CEJ0109",
+      "score": 23.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CTA0020",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DOL0332",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DOP0562",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EFS0882",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FSB0399",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HRB0351",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IJM0776",
+      "score": 23.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JJM0203",
+      "score": 23.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MHH0180",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MVF0594",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NCK0295",
+      "score": 23.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CPG0322",
+      "score": 22.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IIW0249",
+      "score": 22.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "USH0199",
+      "score": 22.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AKW0167",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BHC0665",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EDB0714",
+      "score": 22.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "FMG0527",
+      "score": 22.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "IDO0176",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KES0729",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MOH0273",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NGC0058",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NSS0876",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PMJ0564",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SKG0759",
+      "score": 22.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJR0932",
+      "score": 21.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "job_search",
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JMD0520",
+      "score": 21.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BAJ0654",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BWH0813",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CJH0702",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CKP0721",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CLF0852",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FBW0747",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ILR0304",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IUB0565",
+      "score": 21.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "LBH0942",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LCC0819",
+      "score": 21.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "NAF0326",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PLH0715",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SES0477",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TDG0962",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TPH0474",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "YIC0195",
+      "score": 21.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "PNL0301",
+      "score": 20.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "AAW0353",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIP0394",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIP0982",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAB0388",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CRP0456",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CTR0697",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DDA0476",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JFC0557",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JJB0127",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KCB0815",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LPC0492",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MCF0600",
+      "score": 20.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [],
+      "indicators": [
+        "leak_site",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RIH0777",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VIA0063",
+      "score": 20.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BTR0403",
+      "score": 19.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PID0426",
+      "score": 19.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAE0190",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIM0627",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BDB0453",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BJH0811",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JIM0095",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JKB0126",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LHN0151",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PGC0066",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QSV0778",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SBD0913",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TYB0779",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "XBN0229",
+      "score": 19.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ZDW0859",
+      "score": 18.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMD0077",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BMM0112",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DBW0483",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DIW0118",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IAT0263",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "IJM0444",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JLW0053",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MJB0588",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NMG0766",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NMS0280",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OMS0101",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ORM0669",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PES0085",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SBK0161",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SHW0578",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SSS0345",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ZSL0305",
+      "score": 18.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DRR0162",
+      "score": 17.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "GHL0460",
+      "score": 17.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KLH0596",
+      "score": 17.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RSC0089",
+      "score": 17.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AOK0844",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BIS0247",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CIM0271",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CJM0138",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CNB0900",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CSP0197",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DPM0423",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DSM0591",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBS0874",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LCB0664",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MCS0035",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MKP0861",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NCO0666",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NKP0236",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NMF0780",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "THR0873",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WGS0516",
+      "score": 17.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BJP0134",
+      "score": 16.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CIM0926",
+      "score": 16.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CCL0068",
+      "score": 16.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "JTS0389",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KCS0173",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MKL0941",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MLD0755",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NAR0981",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SCF0608",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SDO0170",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SOF0808",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TJD0996",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WDV0573",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "XHG0902",
+      "score": 16.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KMB0922",
+      "score": 15.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAW0915",
+      "score": 15.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WIQ0567",
+      "score": 15.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAV0450",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ATE0869",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BRM0995",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CGB0637",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CJM0521",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DBG0261",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FKB0163",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FWM0707",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HCL0651",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HIA0414",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IIL0513",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KRG0158",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LEM0605",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MES0407",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NLO0131",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OLW0689",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SIJ0661",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SVS0871",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TVS0006",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ZCF0590",
+      "score": 15.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JKJ0698",
+      "score": 14.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NHH0185",
+      "score": 14.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAB0781",
+      "score": 14.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SMY0792",
+      "score": 14.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAN0823",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIH0675",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJC0840",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BEH0615",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CCC0393",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DLM0051",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FGW0853",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GDF0704",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JKM0303",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NCH0179",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SJC0333",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SSJ0784",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TVS0050",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ZJE0857",
+      "score": 14.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CQW0652",
+      "score": 13.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "IRM0931",
+      "score": 13.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "APG0307",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASM0575",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DIC0988",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GJT0386",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HCL0113",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IMG0320",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IUY0279",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JAJ0849",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JJH0292",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBP0008",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RCP0785",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RLG0856",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SLB0049",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TAC0300",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WGR0833",
+      "score": 13.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "XHW0498",
+      "score": 13.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "NWT0098",
+      "score": 12.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ALC0788",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMJ0297",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASG0048",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BJW0619",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BLB0114",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAB0614",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CCM0855",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CCR0863",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CEL0561",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CKD0680",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GAF0060",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HDD0806",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HGG0240",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IJW0851",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JPW0741",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JSH0330",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KNW0644",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KTG0091",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LNR0656",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MLM0950",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MSS0001",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PBP0002",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PLH0862",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAP0867",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "SLT0907",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TLH0648",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VMJ0546",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WJD0576",
+      "score": 12.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MKW0441",
+      "score": 11.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "new_after_hours",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AAF0791",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ABN0239",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJL0462",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AKK0329",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMR0400",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BSA0431",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CLS0296",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CMM0487",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DLF0377",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EJW0884",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FEB0306",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FRB0023",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HAM0985",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HGN0287",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HSP0290",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IYB0918",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JCV0245",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KWC0004",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MCF0327",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MHG0733",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SBH0537",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SXM0895",
+      "score": 11.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RHL0992",
+      "score": 10.5,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "new_after_hours",
+        "other_pc",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ABC0253",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AKC0924",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMR0318",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AQD0820",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BTW0005",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CJF0802",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DRR0242",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FAW0032",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "mass_email",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FIR0920",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GCG0951",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GCR0554",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HRL0540",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IBP0883",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IJR0825",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JCR0172",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KKS0119",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MCJ0324",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MPT0376",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MSG0839",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OKC0107",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PEV0323",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PGH0184",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "PNH0761",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RMW0542",
+      "score": 10.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "SGM0021",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SJO0209",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SOB0586",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TSB0437",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TSM0927",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TUC0632",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VEB0935",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WAS0254",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WDO0870",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WVB0539",
+      "score": 10.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "XAA0104",
+      "score": 9.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ALD0529",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMW0392",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BNR0965",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAS0507",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CJP0952",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "COM0321",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HKR0628",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HMW0713",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HVB0037",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JAM0382",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KVS0425",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MNR0829",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NMB0972",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OJK0233",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PAD0773",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RBB0485",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RJB0088",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RLB0719",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RNL0695",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SGB0140",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VFM0814",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "WLV0566",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "YCE0983",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "YWW0660",
+      "score": 9.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ATP0662",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CNE0352",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CWR0502",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EHB0420",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ERH0449",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GBM0603",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HTH0007",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IBS0836",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JNJ0556",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KAT0270",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LIM0674",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LLV0602",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MBJ0312",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MDM0976",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NNA0610",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OCB0805",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PKB0281",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAM0447",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAT0194",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SJF0094",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TSG0906",
+      "score": 8.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJH0175",
+      "score": 7.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AGB0643",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BTL0722",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EGD0409",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ELB0847",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FDE0117",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GZC0735",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HAH0248",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HKB0418",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KWE0082",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MAD0753",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MKG0711",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NAB0903",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OBH0499",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OSH0655",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAH0440",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RHP0484",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SBN0495",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SEJ0677",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TEM0977",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WTF0387",
+      "score": 7.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CFM0767",
+      "score": 6.5,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AHG0634",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ANP0555",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CCH0182",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CCH0685",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CIG0052",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CSL0949",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DDM0579",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DJB0159",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DMK0257",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EGK0893",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FFC0891",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "HAC0282",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HDH0928",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JFC0757",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KAL0395",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KAT0489",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KPR0497",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KRL0062",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LJJ0905",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LMF0980",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MIC0726",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NBH0256",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PTH0552",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QRM0739",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RNP0211",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SDF0017",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SED0886",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SMB0804",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SVL0803",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WKD0013",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "XWD0923",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "YDN0198",
+      "score": 6.0,
+      "flagged": true,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AJN0607",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASB0796",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BMC0547",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BNG0237",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BSS0463",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BWP0202",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EDA0684",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "EMS0317",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GLR0975",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GRC0145",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HKI0171",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IMB0481",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JGM0934",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JOM0750",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JXH0493",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KAC0124",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBB0189",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KCO0122",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KSP0966",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LAM0911",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LOM0086",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MDH0686",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MKS0204",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NKH0979",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NRD0548",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "OHC0973",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ONW0083",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OQH0183",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PMV0850",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SOG0411",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SRH0155",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TDJ0998",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TLK0993",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TTD1000",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WTR0563",
+      "score": 5.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HLH0512",
+      "score": 4.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ADF0397",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AES0827",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AGB0186",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AHC0142",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AIS0405",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AKF0709",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ARA0252",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BBH0810",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BBS0422",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BCB0679",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BSB0990",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CAM0102",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CKH0144",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CRD0624",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DJS0682",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DLH0029",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EIP0997",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EMW0105",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GNS0178",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GOK0238",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "GTD0116",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HBB0056",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HCM0267",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JCW0858",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JDB0169",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KKW0879",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LAF0991",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LHB0606",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "OYM0026",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PKB0429",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QCH0110",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "QPM0727",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RCC0617",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RZC0746",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAA0999",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SER0165",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SVL0940",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "UCS0227",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VSA0230",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": true
+    },
+    {
+      "user": "WAB0143",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ZSK0258",
+      "score": 4.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FQA0854",
+      "score": 3.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HRD0635",
+      "score": 3.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "LDD0560",
+      "score": 3.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "AHM0410",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMV0036",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASD0577",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BVC0790",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CUD0795",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CWB0065",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EPW0434",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ETR0428",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FBA0348",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GMF0738",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GQP0743",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HDD0789",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HOB0994",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HRW0550",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IIA0092",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JER0404",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBL0260",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KDS0349",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KKC0683",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LBF0214",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LDM0587",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MIL0255",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MJS0890",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MSD0939",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NAF0033",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NNS0059",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "OMM0944",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QNF0205",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "QOS0878",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "RHO0732",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RSM0277",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RTO0313",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SMW0084",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VCC0396",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BQS0525",
+      "score": 2.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KJJ0293",
+      "score": 2.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RRC0553",
+      "score": 2.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ACV0812",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ADC0391",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AMM0014",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASG0692",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BAH0875",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BCR0581",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BHW0458",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CBG0398",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CHG0146",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CQH0701",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CSB0080",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CTW0500",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DAG0558",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DBB0384",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DCC0160",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DTP0379",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ECL0930",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ELT0769",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ESR0693",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "FKK0055",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HIW0536",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HPM0986",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IKP0472",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ILC0838",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JMK0099",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LOF0311",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LPH0572",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "MDM0625",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MHA0798",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NCK0421",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NKH0807",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PMC0328",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "POB0343",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RAG0275",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RVC0232",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SBQ0786",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SCP0130",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike",
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "TMA0069",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "UAD0771",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "VMJ0147",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "WIF0691",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search",
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "YEV0793",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ZJS0269",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NBC0412",
+      "score": 1.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SNC0187",
+      "score": 1.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "ABM0845",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ALD0544",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ASL0378",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BCM0653",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BJM0111",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BRB0355",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BRS0734",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "BTS0011",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "BYP0070",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "CAN0842",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DGN0480",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DGW0752",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DHM0937",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DLS0383",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DPS0262",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "DZC0228",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ESJ0670",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FLM0213",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "FUM0015",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GKO0078",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GNZ0953",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "GQF0659",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "HJA0018",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IEB0153",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "IWM0816",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JBM0350",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JDF0593",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KBC0054",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KJA0152",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "KSH0569",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LDB0090",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LDG0459",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "file_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "LNS0989",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MCT0720",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "MMG0943",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "PGO0433",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "ROB0272",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "RYB0718",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SAC0592",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SDB0106",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SGG0787",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SGS0268",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SHR0334",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SMH0291",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "SSR0278",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "TEM0093",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": true
+    },
+    {
+      "user": "UJC0737",
+      "score": 1.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "DAR0885",
+      "score": 0.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "NIH0969",
+      "score": 0.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    }
+  ],
   "false_positives": [
     "AAE0190",
     "AAF0791",
