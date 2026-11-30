@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import ModuleType
 
-from . import bank_statement, cert_logs, email_eml, screenshot, whatsapp
+from . import bank_statement, cert_logs, email_eml, screenshot, whatsapp, windows_events
 from .common import DraftEvent, UnsupportedEvidence, read_text
 
 __all__ = ["DraftEvent", "UnsupportedEvidence", "select_adapter"]
@@ -23,6 +23,15 @@ def select_adapter(path: Path, original_name: str) -> ModuleType:
         if whatsapp.sniff(text):
             return whatsapp
         raise UnsupportedEvidence("text file is not a recognised WhatsApp chat export")
+    if ext == ".evtx":
+        problem = windows_events.unavailable_evtx()
+        if problem:
+            raise UnsupportedEvidence(problem)
+        return windows_events
+    if ext == ".xml":
+        if windows_events.sniff(path):
+            return windows_events
+        raise UnsupportedEvidence("XML file is not a Windows event log export")
     if ext == ".csv" and cert_logs.sniff(path):
         return cert_logs
     if ext in (".csv", ".xlsx", ".pdf"):

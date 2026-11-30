@@ -52,7 +52,7 @@ from .timeline import parse_timestamp
 PAYEE_TYPES = ("upi", "account", "upi_ref", "phone")
 ROUTINE_SIMILAR_GAPS = 3
 # Silence in an activity log only means a device was not used; gaps are judged in conversations.
-NO_GAP_PLATFORMS = {"cert_logs"}
+NO_GAP_PLATFORMS = {"cert_logs", "windows_events"}
 NUMBER_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d{1,2})?(?![\w]|\.\d)")
 
 

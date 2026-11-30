@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "case": "rw01",
+      "summary": "RDP brute force on the file server, new admin, logs cleared, shadows deleted, encryption",
+      "attack": true,
+      "events": 574,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "stages_expected": [
+        "brute_force",
+        "defense_evasion",
+        "initial_access",
+        "mass_encryption",
+        "new_admin",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stages_found": [
+        "brute_force",
+        "defense_evasion",
+        "initial_access",
+        "mass_encryption",
+        "new_admin",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stage_tp": 7,
+      "stage_found": 7,
+      "stage_expected": 7,
+      "entry_ok": true,
+      "encryption": [
+        {
+          "host": "FS01.corp.local",
+          "found": true,
+          "extension_ok": true,
+          "files_ok": true,
+          "start_error_s": 0.0,
+          "end_error_s": 0.0
+        }
+      ],
+      "note_ok": true
+    },
+    {
+      "case": "rw02",
+      "summary": "User PowerShell, PsExec to file server, Defender off, wmic + bcdedit, encryption with HTA note",
+      "attack": true,
+      "events": 321,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "stages_expected": [
+        "defense_evasion",
+        "mass_encryption",
+        "persistence",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stages_found": [
+        "defense_evasion",
+        "mass_encryption",
+        "persistence",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stage_tp": 5,
+      "stage_found": 5,
+      "stage_expected": 5,
+      "entry_ok": true,
+      "encryption": [
+        {
+          "host": "FS01.corp.local",
+          "found": true,
+          "extension_ok": true,
+          "files_ok": true,
+          "start_error_s": 0.0,
+          "end_error_s": 0.0
+        }
+      ],
+      "note_ok": true
+    },
+    {
+      "case": "rw03",
+      "summary": "RDP brute force on a workstation, then encryption of the workstation and the file server",
+      "attack": true,
+      "events": 491,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "stages_expected": [
+        "brute_force",
+        "initial_access",
+        "mass_encryption",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stages_found": [
+        "brute_force",
+        "initial_access",
+        "mass_encryption",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stage_tp": 5,
+      "stage_found": 5,
+      "stage_expected": 5,
+      "entry_ok": true,
+      "encryption": [
+        {
+          "host": "WS-ACCT07.corp.local",
+          "found": true,
+          "extension_ok": true,
+          "files_ok": true,
+          "start_error_s": 0.0,
+          "end_error_s": 0.0
+        },
+        {
+          "host": "FS01.corp.local",
+          "found": true,
+          "extension_ok": true,
+          "files_ok": true,
+          "start_error_s": 0.0,
+          "end_error_s": 0.0
+        }
+      ],
+      "note_ok": true
+    },
+    {
+      "case": "rw04",
+      "summary": "No Sysmon: commands in Security 4688, encryption in 4663 object-access audit, UTF-16 export",
+      "attack": true,
+      "events": 254,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "stages_expected": [
+        "brute_force",
+        "initial_access",
+        "mass_encryption",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stages_found": [
+        "brute_force",
+        "initial_access",
+        "mass_encryption",
+        "ransom_note",
+        "recovery_inhibited"
+      ],
+      "stage_tp": 5,
+      "stage_found": 5,
+      "stage_expected": 5,
+      "entry_ok": true,
+      "encryption": [
+        {
+          "host": "FS01.corp.local",
+          "found": true,
+          "extension_ok": true,
+          "files_ok": true,
+          "start_error_s": 0.0,
+          "end_error_s": 0.0
+        }
+      ],
+      "note_ok": true
+    },
+    {
+      "case": "rw05",
+      "summary": "BENIGN: IT onboarding, backup agent, vssadmin list, wbadmin backup, 400 .bak files",
+      "attack": false,
+      "events": 475,
+      "skipped_files": {},
+      "matched": false,
+      "confidence": "low",
+      "baseline_alarm": true,
+      "stages_expected": [
+        "new_admin"
+      ],
+      "stages_found": [
+        "new_admin"
+      ],
+      "stage_tp": 1,
+      "stage_found": 1,
+      "stage_expected": 1,
+      "entry_ok": null,
+      "encryption": [],
+      "note_ok": null
+    },
+    {
+      "case": "rw06",
+      "summary": "BENIGN: password typos, internal RDP, Windows task, Recent .lnk shortcuts, build output",
+      "attack": false,
+      "events": 396,
+      "skipped_files": {},
+      "matched": false,
+      "confidence": "low",
+      "baseline_alarm": false,
+      "stages_expected": [],
+      "stages_found": [],
+      "stage_tp": 0,
+      "stage_found": 0,
+      "stage_expected": 0,
+      "entry_ok": null,
+      "encryption": [],
+      "note_ok": null
+    }
+  ],
+  "cyber_trace": {
+    "TP": 4,
+    "FP": 0,
+    "TN": 2,
+    "FN": 0
+  },
+  "baseline": {
+    "TP": 4,
+    "FP": 1,
+    "TN": 1,
+    "FN": 0
+  },
+  "stages": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_positives": 23,
+    "found": 23,
+    "expected": 23
+  },
+  "entry_correct": "4/4",
+  "encryptions_found": "5/5",
+  "encryption_exact": "5/5",
+  "max_time_error_s": 0.0,
+  "notes_correct": "4/4"
+}

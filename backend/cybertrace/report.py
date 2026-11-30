@@ -34,6 +34,24 @@ def _rs(x: str | None) -> str:
     return f"Rs {Decimal(x):,.2f}" if x else "—"
 
 
+def location_label(ref: dict) -> str:
+    """Human description of where an event sits in its file."""
+    if ref.get("line_start"):
+        end = ref.get("line_end")
+        return f"line {ref['line_start']}" + (f"–{end}" if end and end != ref["line_start"] else "")
+    if ref.get("row"):
+        return (f"page {ref['page']}, table row {ref['row']}" if ref.get("page")
+                else f"sheet {ref.get('sheet')}, row {ref['row']}")
+    if ref.get("bubble"):
+        return f"chat bubble {ref['bubble']} (pixels {', '.join(str(v) for v in ref.get('bbox', []))})"
+    if ref.get("record"):
+        rid = f", EventRecordID {ref['event_record_id']}" if ref.get("event_record_id") else ""
+        return f"record {ref['record']}{rid}"
+    if ref.get("mime_part"):
+        return f"MIME part {ref['mime_part']}"
+    return "whole file"
+
+
 class _Notes:
     def __init__(self, events: dict[str, dict], masked: set[str]):
         self.events, self.masked = events, masked
@@ -57,12 +75,7 @@ class _Notes:
         for n, eid in enumerate(self.order, start=1):
             ev = self.events[eid]
             ref = ev["source_ref"]
-            if "line_start" in ref:
-                where = f"line {ref['line_start']}" + (f"–{ref['line_end']}" if ref.get("line_end") != ref["line_start"] else "")
-            elif "row" in ref:
-                where = f"sheet {ref.get('sheet')}, row {ref['row']}"
-            else:
-                where = f"MIME part {ref.get('mime_part')}"
+            where = location_label(ref)
             excerpt = ref.get("excerpt") or ""
             if eid in self.masked:
                 excerpt = mask_code(excerpt)
@@ -171,10 +184,11 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
         w(f"</table><p class=\"muted\">{_e(pb['note'])}</p>")
 
     # ---- timeline
-    key_ids = {eid for pb in shown for eid in pb["event_ids"]}
     multi_file = [c for c in analysis.get("clusters", []) if len(c["sources"]) >= 2]
-    for c in multi_file[:1]:
-        key_ids |= set(c["event_ids"])
+    if any(pb["matched"] for pb in shown):
+        key_ids = {eid for pb in shown for eid in pb["event_ids"]}  # the matched scenario's own steps
+    else:
+        key_ids = set(multi_file[0]["event_ids"]) if multi_file else set()
     rows = [r for r in tl["timeline"] if r["event_id"] in key_ids]
     MAX_ROWS = 80
     more = len(rows) - MAX_ROWS
@@ -189,7 +203,7 @@ def build_report_html(*, case: dict, evidence: list[dict], integrity: dict[str, 
             what += f" {_rs(a['amount'])}"
         if a.get("subject"):
             what += f": {a['subject']}"
-        if a.get("platform") == "cert_logs":
+        if a.get("platform") in ("cert_logs", "windows_events"):
             what = " ".join((ev["source_ref"].get("excerpt") or r["action"]).split())[:110]
         if r["action"] == "message":
             snippet = " ".join((ev["source_ref"].get("excerpt") or "").split())

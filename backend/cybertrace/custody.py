@@ -63,6 +63,7 @@ ALLOWED: dict[str, tuple[str, Callable[[bytes], bool]]] = {
     ".log": ("text/plain", _is_text),
     ".eml": ("message/rfc822", _is_text),
     ".json": ("application/json", _is_text),
+    ".xml": ("application/xml", _is_text),  # Windows event log XML exports
 }
 
 

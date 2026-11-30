@@ -84,7 +84,7 @@ def test_demo_loader_is_idempotent(tmp_path, monkeypatch, capsys):
     assert mod.main(["--ingest"]) == 0
     assert mod.main([]) == 0
     out = capsys.readouterr().out
-    assert out.count("already loaded") == 2 and "MOCK-2026-0002" in out
+    assert out.count("already loaded") == 3 and "MOCK-2026-0003" in out
 
 
 def test_portal_is_labelled_as_mock():

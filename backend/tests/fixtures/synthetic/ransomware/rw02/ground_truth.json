@@ -1,0 +1,34 @@
+{
+  "case": "rw02",
+  "summary": "User PowerShell, PsExec to file server, Defender off, wmic + bcdedit, encryption with HTA note",
+  "synthetic": true,
+  "attack": true,
+  "files": {
+    "defender": "Defender.xml",
+    "security": "Security.xml",
+    "sysmon": "Sysmon.xml",
+    "system": "System.xml"
+  },
+  "expected_stages": [
+    "defense_evasion",
+    "mass_encryption",
+    "persistence",
+    "ransom_note",
+    "recovery_inhibited"
+  ],
+  "entry": {
+    "ip": null,
+    "account": "nt authority\\system",
+    "host": "FS01.corp.local"
+  },
+  "encryption": [
+    {
+      "host": "FS01.corp.local",
+      "extension": ".locked",
+      "files": 260,
+      "start_utc": "2026-10-17T07:08:00+00:00",
+      "end_utc": "2026-10-17T07:11:38.855000+00:00"
+    }
+  ],
+  "ransom_note": "!!!READ_ME_TO_DECRYPT!!!.hta"
+}

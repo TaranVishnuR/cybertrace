@@ -1,0 +1,14 @@
+{
+  "case": "rw06",
+  "summary": "BENIGN: password typos, internal RDP, Windows task, Recent .lnk shortcuts, build output",
+  "synthetic": true,
+  "attack": false,
+  "files": {
+    "security": "Security.xml",
+    "sysmon": "Sysmon.xml"
+  },
+  "expected_stages": [],
+  "entry": null,
+  "encryption": [],
+  "ransom_note": null
+}

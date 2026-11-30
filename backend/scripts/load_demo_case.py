@@ -2,6 +2,7 @@
 
   MOCK-2026-0001  UPI fraud (synthetic case 01: chats, e-mail, two bank statements)
   MOCK-2026-0002  insider threat (one employee's logs from the synthetic CERT-format data)
+  MOCK-2026-0003  ransomware (Windows Security, System and Sysmon logs of a file server)
 
 The files are uploaded (hashed, stored read-only, audited) but NOT processed,
 so the demo can show the extension doing the processing and analysis.
@@ -36,6 +37,14 @@ COMPLAINT = {
                    "SYNTHETIC DEMO DATA.",
     "incident_date": "2026-10-30",
 }
+RANSOMWARE_DIR = BACKEND / "tests/fixtures/synthetic/ransomware/rw01"
+RANSOMWARE_COMPLAINT = {
+    "complaint_no": "MOCK-2026-0003",
+    "category": "Ransomware",
+    "complainant_name": "Corp Ltd IT team (synthetic)",
+    "description": "Files on the file server FS01 became unreadable overnight and a HOW_TO_RESTORE_FILES note "
+                   "appeared. IT exported the server's Security, System and Sysmon event logs. SYNTHETIC DEMO DATA.",
+}
 INSIDER_USER = "QMC5071"
 INSIDER_COMPLAINT = {
     "complaint_no": "MOCK-2026-0002",
@@ -62,7 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         insider_files = sorted(Path(tmp).iterdir())
         for complaint, files in ((COMPLAINT, [CASE_DIR / n for n in json.loads(
                 (CASE_DIR / "ground_truth.json").read_text(encoding="utf-8"))["files"].values()]),
-                                 (INSIDER_COMPLAINT, insider_files)):
+                                 (INSIDER_COMPLAINT, insider_files),
+                                 (RANSOMWARE_COMPLAINT, sorted(RANSOMWARE_DIR.glob("*.xml")))):
             existing = conn.execute("SELECT case_id FROM cases WHERE ncrp_complaint_no = ?",
                                     (complaint["complaint_no"],)).fetchone()
             if existing:

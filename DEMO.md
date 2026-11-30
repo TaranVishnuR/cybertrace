@@ -8,7 +8,7 @@ project; it is not, and must not be presented as, a government website.
 ```bash
 cd backend
 pip install -r requirements.txt
-python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud) and MOCK-2026-0002 (insider threat)
+python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud), -0002 (insider threat), -0003 (ransomware)
 uvicorn app.main:app --reload             # or: uvicorn cybertrace.routes:app --reload
 ```
 
@@ -41,6 +41,11 @@ flagged employee, the matched scenario pattern (after-hours work + new USB use +
 dated reason, each with "Show source" to the exact log row. The Graph tab explains that one person's logs
 have no cross-file identifiers; that analysis lives in Summary and Timeline.
 
+Then open **MOCK-2026-0003** (ransomware, a file server's Windows event logs). The Summary rebuilds the attack:
+140 guessed passwords from 198.51.100.23 → logon as `backup` → new admin `svc_helpdesk` → shadow copies deleted →
+320 files renamed to `*.krypt9` in 5 minutes → ransom note in 9 folders → logs cleared. Actions: isolate FS01, block
+the address, disable the accounts, restore from backups taken before 22:31 IST.
+
 To reset: stop the server and delete `backend/storage/`.
 
 ## Talking points
@@ -51,5 +56,7 @@ To reset: stop the server and delete `backend/storage/`.
 - OTPs are masked in the panel and the report.
 - Insider threat: each employee is compared with their own history, so a habitual late worker is not flagged
   but a sudden change is. Scored on the CERT r4.2 dataset's answer key (`python scripts/evaluate_cert.py`).
+- Ransomware: encryption is recognised by its signature (original file name + one new extension, hundreds of
+  files in minutes), so a backup job writing 400 .bak files is not an alarm (`python scripts/evaluate_ransomware.py`).
 - Measured result on case01: timeline order Kendall τ 1.0 vs 0.576 for the naive baseline
   (`python scripts/evaluate_case.py`).

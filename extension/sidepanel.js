@@ -46,7 +46,10 @@ function sourceBox(eventId) {
   if (!ev) return el("div", { class: "source-box" }, "Source not loaded.");
   const ref = ev.source_ref;
   const where = ref.line_start ? `line ${ref.line_start}${ref.line_end && ref.line_end !== ref.line_start ? "–" + ref.line_end : ""}`
-    : ref.row ? `sheet ${ref.sheet}, row ${ref.row}` : `MIME part ${ref.mime_part}`;
+    : ref.row ? (ref.page ? `page ${ref.page}, table row ${ref.row}` : `sheet ${ref.sheet}, row ${ref.row}`)
+    : ref.bubble ? `chat bubble ${ref.bubble}`
+    : ref.record ? `record ${ref.record}${ref.event_record_id ? ", EventRecordID " + ref.event_record_id : ""}`
+    : ref.mime_part ? `MIME part ${ref.mime_part}` : "whole file";
   let excerpt = ref.excerpt || "";
   if (state.masked.has(eventId)) excerpt = maskCode(excerpt);
   return el("div", { class: "source-box" },
@@ -187,7 +190,7 @@ function renderTimeline(a) {
       if (r.action === "message") text = short(state.masked.has(r.event_id) ? maskCode(ev.source_ref.excerpt) : ev.source_ref.excerpt);
       if (attrs.amount) text = `${r.action} ${rupees(attrs.amount)}` + (attrs.counterparty_vpa ? ` → ${attrs.counterparty_vpa}` : "");
       if (attrs.subject) text = `e-mail: ${attrs.subject}`;
-      if (attrs.platform === "cert_logs") text = short(ev.source_ref.excerpt, 110);
+      if (attrs.platform === "cert_logs" || attrs.platform === "windows_events") text = short(ev.source_ref.excerpt, 110);
       return el("div", { class: "item" + (state.keyIds.has(r.event_id) ? " key" : "") + (r.time_precision === "date" ? " inferred" : "") },
         el("div", { class: "when" }, r.timestamp_display + (r.tz_assumed ? " †" : "")),
         el("div", { class: "src" }, `${r.source}${r.actor ? " · " + r.actor : ""}`),

@@ -26,7 +26,7 @@ TYPE_LABELS = {
     "phone": "phone number", "upi": "UPI ID", "email": "e-mail address", "url": "URL",
     "ipv4": "IP address", "account": "account number", "ifsc": "IFSC code",
     "sha256": "SHA-256 hash", "sha1": "SHA-1 hash", "md5": "MD5 hash",
-    "upi_ref": "UPI reference (RRN)",
+    "upi_ref": "UPI reference (RRN)", "user_account": "user account", "host": "computer",
 }
 
 

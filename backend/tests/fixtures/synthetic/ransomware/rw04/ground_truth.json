@@ -1,0 +1,31 @@
+{
+  "case": "rw04",
+  "summary": "No Sysmon: commands in Security 4688, encryption in 4663 object-access audit, UTF-16 export",
+  "synthetic": true,
+  "attack": true,
+  "files": {
+    "security": "Security.xml"
+  },
+  "expected_stages": [
+    "brute_force",
+    "initial_access",
+    "mass_encryption",
+    "ransom_note",
+    "recovery_inhibited"
+  ],
+  "entry": {
+    "ip": "198.51.100.140",
+    "account": "corp\\administrator",
+    "host": "FS01.corp.local"
+  },
+  "encryption": [
+    {
+      "host": "FS01.corp.local",
+      "extension": ".enc4",
+      "files": 150,
+      "start_utc": "2026-10-17T11:18:30+00:00",
+      "end_utc": "2026-10-17T11:20:31.346000+00:00"
+    }
+  ],
+  "ransom_note": "README_DECRYPT.txt"
+}

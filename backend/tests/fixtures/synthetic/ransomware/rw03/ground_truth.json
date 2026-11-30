@@ -1,0 +1,39 @@
+{
+  "case": "rw03",
+  "summary": "RDP brute force on a workstation, then encryption of the workstation and the file server",
+  "synthetic": true,
+  "attack": true,
+  "files": {
+    "security": "Security.xml",
+    "sysmon": "Sysmon.xml"
+  },
+  "expected_stages": [
+    "brute_force",
+    "initial_access",
+    "mass_encryption",
+    "ransom_note",
+    "recovery_inhibited"
+  ],
+  "entry": {
+    "ip": "203.0.113.77",
+    "account": "corp\\anita",
+    "host": "WS-ACCT07.corp.local"
+  },
+  "encryption": [
+    {
+      "host": "WS-ACCT07.corp.local",
+      "extension": ".zxq",
+      "files": 120,
+      "start_utc": "2026-10-17T09:06:30+00:00",
+      "end_utc": "2026-10-17T09:08:12.512000+00:00"
+    },
+    {
+      "host": "FS01.corp.local",
+      "extension": ".zxq",
+      "files": 210,
+      "start_utc": "2026-10-17T09:11:15.569000+00:00",
+      "end_utc": "2026-10-17T09:14:11.822000+00:00"
+    }
+  ],
+  "ransom_note": "RESTORE_MY_FILES.txt"
+}

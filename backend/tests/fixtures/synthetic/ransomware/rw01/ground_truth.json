@@ -1,0 +1,35 @@
+{
+  "case": "rw01",
+  "summary": "RDP brute force on the file server, new admin, logs cleared, shadows deleted, encryption",
+  "synthetic": true,
+  "attack": true,
+  "files": {
+    "security": "Security.xml",
+    "sysmon": "Sysmon.xml",
+    "system": "System.xml"
+  },
+  "expected_stages": [
+    "brute_force",
+    "defense_evasion",
+    "initial_access",
+    "mass_encryption",
+    "new_admin",
+    "ransom_note",
+    "recovery_inhibited"
+  ],
+  "entry": {
+    "ip": "198.51.100.23",
+    "account": "corp\\backup",
+    "host": "FS01.corp.local"
+  },
+  "encryption": [
+    {
+      "host": "FS01.corp.local",
+      "extension": ".krypt9",
+      "files": 320,
+      "start_utc": "2026-10-17T17:01:50+00:00",
+      "end_utc": "2026-10-17T17:06:22.154000+00:00"
+    }
+  ],
+  "ransom_note": "HOW_TO_RESTORE_FILES.txt"
+}

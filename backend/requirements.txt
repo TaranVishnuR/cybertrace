@@ -16,6 +16,9 @@ pymupdf>=1.24        # import pymupdf (not the deprecated "fitz")
 pytesseract>=0.3.10   # screenshots; also needs the Tesseract program (set CYBERTRACE_TESSERACT_CMD if not on PATH)
 pillow>=10.0
 
+# Windows event logs (.evtx) for the ransomware playbook
+python-evtx>=0.7,<1
+
 # Test-data generation (scripts/generate_case_suite.py)
 reportlab>=4.0,<5
 

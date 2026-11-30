@@ -1,0 +1,17 @@
+{
+  "case": "rw05",
+  "summary": "BENIGN: IT onboarding, backup agent, vssadmin list, wbadmin backup, 400 .bak files",
+  "synthetic": true,
+  "attack": false,
+  "files": {
+    "security": "Security.xml",
+    "sysmon": "Sysmon.xml",
+    "system": "System.xml"
+  },
+  "expected_stages": [
+    "new_admin"
+  ],
+  "entry": null,
+  "encryption": [],
+  "ransom_note": null
+}
