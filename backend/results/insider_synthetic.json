@@ -1,10 +1,19 @@
 {
   "dataset": "4.2",
-  "data_dir": "/home/claude/phase6/backend/tests/fixtures/synthetic/cert_small",
+  "data_dir": "C:\\Users\\Taran vishnu R\\Downloads\\cybercrime-analyzer\\cybercrime-analyzer-starter\\backend\\tests\\fixtures\\synthetic\\cert_small",
   "skipped_files": [],
+  "internal_domain": "dtaa.com",
   "rows": 21119,
   "users": 40,
-  "seconds": 0.2,
+  "seconds": 0.5,
+  "baseline": {
+    "precision": 0.667,
+    "recall": 0.8,
+    "f1": 0.727,
+    "flagged": 6,
+    "true_positives": 4,
+    "insiders": 5
+  },
   "detector": {
     "precision": 1.0,
     "recall": 1.0,
@@ -15,14 +24,6 @@
   },
   "precision_at_k": 1.0,
   "k": 5,
-  "baseline": {
-    "precision": 0.667,
-    "recall": 0.8,
-    "f1": 0.727,
-    "flagged": 6,
-    "true_positives": 4,
-    "insiders": 5
-  },
   "per_scenario": {
     "1": {
       "insiders": 2,
@@ -46,6 +47,179 @@
   "localised": "5/5",
   "decoy_false_alarms": [],
   "missed": [],
+  "average_precision": 1.0,
+  "recall_at": {
+    "50": 1.0,
+    "100": 1.0,
+    "200": 1.0
+  },
+  "insider_rank_median": 3,
+  "flag_drivers": {
+    "true_positives": {
+      "patterns": {
+        "P1": 2,
+        "P2": 2,
+        "P3": 1
+      },
+      "indicators": {
+        "new_after_hours": 3,
+        "new_usb": 3,
+        "job_search": 2,
+        "usb_spike": 2,
+        "leak_site": 2,
+        "file_spike": 1,
+        "other_pc": 1,
+        "keylogger": 1
+      }
+    },
+    "false_positives": {
+      "patterns": {},
+      "indicators": {}
+    }
+  },
+  "user_scores": [
+    {
+      "user": "QMC5071",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "VOP3749",
+      "score": 24.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 1,
+      "patterns": [
+        "P1"
+      ],
+      "indicators": [
+        "leak_site",
+        "new_after_hours",
+        "new_usb"
+      ],
+      "departed": true
+    },
+    {
+      "user": "FWH9333",
+      "score": 13.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 3,
+      "patterns": [
+        "P3"
+      ],
+      "indicators": [
+        "keylogger",
+        "new_after_hours",
+        "new_usb",
+        "other_pc"
+      ],
+      "departed": true
+    },
+    {
+      "user": "VUH7300",
+      "score": 13.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "file_spike",
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": true
+    },
+    {
+      "user": "KDG7541",
+      "score": 10.0,
+      "flagged": true,
+      "insider": true,
+      "scenario": 2,
+      "patterns": [
+        "P2"
+      ],
+      "indicators": [
+        "job_search",
+        "usb_spike"
+      ],
+      "departed": false
+    },
+    {
+      "user": "AQM1824",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "job_search"
+      ],
+      "departed": false
+    },
+    {
+      "user": "CZX7835",
+      "score": 3.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_usb"
+      ],
+      "departed": false
+    },
+    {
+      "user": "NLH2660",
+      "score": 2.0,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "new_after_hours"
+      ],
+      "departed": false
+    },
+    {
+      "user": "JPI1383",
+      "score": 1.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "mass_email",
+        "other_pc"
+      ],
+      "departed": false
+    },
+    {
+      "user": "EFK1985",
+      "score": 0.5,
+      "flagged": false,
+      "insider": false,
+      "scenario": null,
+      "patterns": [],
+      "indicators": [
+        "other_pc"
+      ],
+      "departed": false
+    }
+  ],
   "false_positives": [],
   "top": [
     {
@@ -198,5 +372,379 @@
         "2010-04-29: logged on to PC-6439 (dedicated PC of MKI3029) for the first time"
       ]
     }
-  ]
+  ],
+  "detector_version": "v1",
+  "v2": {
+    "detector": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "flagged": 5,
+      "true_positives": 5,
+      "insiders": 5
+    },
+    "precision_at_k": 1.0,
+    "k": 5,
+    "per_scenario": {
+      "1": {
+        "insiders": 2,
+        "detected": 2,
+        "recall": 1.0,
+        "baseline_detected": 2
+      },
+      "2": {
+        "insiders": 2,
+        "detected": 2,
+        "recall": 1.0,
+        "baseline_detected": 1
+      },
+      "3": {
+        "insiders": 1,
+        "detected": 1,
+        "recall": 1.0,
+        "baseline_detected": 1
+      }
+    },
+    "localised": "5/5",
+    "decoy_false_alarms": [],
+    "missed": [],
+    "average_precision": 1.0,
+    "recall_at": {
+      "50": 1.0,
+      "100": 1.0,
+      "200": 1.0
+    },
+    "insider_rank_median": 3,
+    "flag_drivers": {
+      "true_positives": {
+        "patterns": {
+          "P1": 2,
+          "P2": 2,
+          "P3": 1
+        },
+        "indicators": {
+          "new_after_hours": 3,
+          "new_usb": 3,
+          "job_search": 2,
+          "usb_spike": 2,
+          "leak_site": 2,
+          "file_spike": 1,
+          "other_pc": 1,
+          "keylogger": 1
+        }
+      },
+      "false_positives": {
+        "patterns": {},
+        "indicators": {}
+      }
+    },
+    "user_scores": [
+      {
+        "user": "FWH9333",
+        "score": 13.0,
+        "flagged": true,
+        "insider": true,
+        "scenario": 3,
+        "patterns": [
+          "P3"
+        ],
+        "indicators": [
+          "keylogger",
+          "new_after_hours",
+          "new_usb",
+          "other_pc"
+        ],
+        "departed": true
+      },
+      {
+        "user": "QMC5071",
+        "score": 12.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 1,
+        "patterns": [
+          "P1"
+        ],
+        "indicators": [
+          "leak_site",
+          "new_after_hours",
+          "new_usb"
+        ],
+        "departed": true
+      },
+      {
+        "user": "VOP3749",
+        "score": 12.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 1,
+        "patterns": [
+          "P1"
+        ],
+        "indicators": [
+          "leak_site",
+          "new_after_hours",
+          "new_usb"
+        ],
+        "departed": true
+      },
+      {
+        "user": "VUH7300",
+        "score": 9.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 2,
+        "patterns": [
+          "P2"
+        ],
+        "indicators": [
+          "file_spike",
+          "job_search",
+          "usb_spike"
+        ],
+        "departed": true
+      },
+      {
+        "user": "KDG7541",
+        "score": 6.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 2,
+        "patterns": [
+          "P2"
+        ],
+        "indicators": [
+          "job_search",
+          "usb_spike"
+        ],
+        "departed": false
+      },
+      {
+        "user": "CZX7835",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "new_usb"
+        ],
+        "departed": false
+      },
+      {
+        "user": "JPI1383",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "mass_email",
+          "other_pc"
+        ],
+        "departed": false
+      },
+      {
+        "user": "KFQ5508",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "ext_email_attach"
+        ],
+        "departed": false
+      },
+      {
+        "user": "AQM1824",
+        "score": 1.0,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "job_search"
+        ],
+        "departed": false
+      },
+      {
+        "user": "NLH2660",
+        "score": 1.0,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "new_after_hours"
+        ],
+        "departed": false
+      },
+      {
+        "user": "EFK1985",
+        "score": 0.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "indicators": [
+          "other_pc"
+        ],
+        "departed": false
+      }
+    ],
+    "false_positives": [],
+    "top": [
+      {
+        "user": "FWH9333",
+        "score": 13.0,
+        "flagged": true,
+        "insider": true,
+        "scenario": 3,
+        "patterns": [
+          "P3"
+        ],
+        "departed": true,
+        "reasons": [
+          "2010-04-14: keylogger-related download or page (1x)",
+          "2010-04-15: logged on after hours (1x); did so on only 0 of 33 earlier active days",
+          "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+          "2010-04-15: logged on to PC-1293 (dedicated PC of JPI1383) for the first time"
+        ]
+      },
+      {
+        "user": "QMC5071",
+        "score": 12.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 1,
+        "patterns": [
+          "P1"
+        ],
+        "departed": true,
+        "reasons": [
+          "2010-04-08: logged on after hours (1x); did so on only 0 of 28 earlier active days",
+          "2010-04-08: used a USB drive (1 connects); did so on only 0 of 28 earlier active days",
+          "2010-04-08: visited a leak / paste site (1x)",
+          "2010-04-09: logged on after hours (1x); did so on only 1 of 29 earlier active days"
+        ]
+      },
+      {
+        "user": "VOP3749",
+        "score": 12.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 1,
+        "patterns": [
+          "P1"
+        ],
+        "departed": true,
+        "reasons": [
+          "2010-04-15: logged on after hours (1x); did so on only 0 of 33 earlier active days",
+          "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+          "2010-04-15: visited a leak / paste site (1x)",
+          "2010-04-16: logged on after hours (1x); did so on only 1 of 34 earlier active days"
+        ]
+      },
+      {
+        "user": "VUH7300",
+        "score": 9.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 2,
+        "patterns": [
+          "P2"
+        ],
+        "departed": true,
+        "reasons": [
+          "2010-03-31: 3 visits to job-search sites",
+          "2010-04-01: 2 visits to job-search sites",
+          "2010-04-02: 3 visits to job-search sites",
+          "2010-04-20: 12 USB connects vs a normal 1.6 on USB days"
+        ]
+      },
+      {
+        "user": "KDG7541",
+        "score": 6.5,
+        "flagged": true,
+        "insider": true,
+        "scenario": 2,
+        "patterns": [
+          "P2"
+        ],
+        "departed": false,
+        "reasons": [
+          "2010-04-03: 4 visits to job-search sites",
+          "2010-04-04: 3 visits to job-search sites",
+          "2010-04-05: 3 visits to job-search sites",
+          "2010-04-24: 10 USB connects vs a normal 1.7 on USB days"
+        ]
+      },
+      {
+        "user": "CZX7835",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "departed": false,
+        "reasons": [
+          "2010-04-15: used a USB drive (1 connects); did so on only 0 of 33 earlier active days",
+          "2010-04-18: used a USB drive (1 connects); did so on only 1 of 35 earlier active days"
+        ]
+      },
+      {
+        "user": "JPI1383",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "departed": false,
+        "reasons": [
+          "2010-04-16: logged on to PC-7381 (dedicated PC of FWH9333) for the first time",
+          "2010-04-16: sent an e-mail to 15+ recipients for the first time"
+        ]
+      },
+      {
+        "user": "KFQ5508",
+        "score": 1.5,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "departed": false,
+        "reasons": [
+          "2010-04-29: 4 external e-mails with attachments vs a normal 1.3"
+        ]
+      },
+      {
+        "user": "AQM1824",
+        "score": 1.0,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "departed": false,
+        "reasons": [
+          "2010-04-05: 3 visits to job-search sites",
+          "2010-04-06: 3 visits to job-search sites",
+          "2010-04-07: 3 visits to job-search sites"
+        ]
+      },
+      {
+        "user": "NLH2660",
+        "score": 1.0,
+        "flagged": false,
+        "insider": false,
+        "scenario": null,
+        "patterns": [],
+        "departed": false,
+        "reasons": [
+          "2010-04-10: logged on after hours (1x); did so on only 0 of 30 earlier active days",
+          "2010-04-11: logged on after hours (1x); did so on only 1 of 31 earlier active days"
+        ]
+      }
+    ]
+  }
 }

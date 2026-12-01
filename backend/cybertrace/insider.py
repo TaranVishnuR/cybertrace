@@ -25,6 +25,22 @@ Method (transparent, per user, against the user's OWN history):
      scores higher.
 Users are ranked by score; every point of score cites the day and reason.
 
+Two detector versions (analyse(version=...)):
+  v1  the original rules above, evaluated untuned on CERT r4.2 (the official result).
+  v2  written AFTER the r4.2 evaluation showed that 477 of 494 false alarms
+      rested on job-site visits alone, piled up day after day:
+        * each indicator kind adds its weight at most once per 30 days, so a
+          habit (browsing job sites all year) no longer outscores an incident;
+        * a user is flagged only with an ACTION indicator (data leaving or
+          sabotage: new / unusual USB use, a file-copy burst, a leak site, a
+          keylogger, a first mass e-mail, unusual external e-mail with
+          attachments); job hunting, after-hours work and other people's PCs
+          are context that raises the score but cannot flag on their own;
+        * pattern P4 (from the r5.2 readme's scenario 4): logging on to another
+          person's PC, then unusual external e-mail with attachments.
+      Because v2 was shaped by r4.2's results, its r4.2 numbers are in-sample;
+      the honest test is a release it was not designed on (r5.2).
+
 Thresholds are fixed constants below, chosen from the scenario descriptions,
 not fitted to the answer key.
 """
@@ -45,6 +61,9 @@ PATTERN_WINDOW_DAYS = 14
 JOB_TO_THEFT_DAYS = 60
 DEPARTURE_GAP_DAYS = 14
 FLAG_SCORE = 6.0
+V2_REPEAT_WINDOW_DAYS = 30            # v2: an indicator kind counts once per 30 days
+ACTION_INDICATORS = {"new_usb", "usb_spike", "file_spike", "leak_site", "keylogger", "mass_email", "ext_email_attach"}
+V2_ONLY_INDICATORS = {"ext_email_attach"}
 
 LEAK_RE = re.compile(r"wikileaks|pastebin|anonfiles|dropleak", re.IGNORECASE)
 JOB_RE = re.compile(r"careerbuilder|monster\.com|indeed|simplyhired|jobhuntersbible|linkedin\.com/jobs|"
@@ -57,8 +76,8 @@ F = ["logons", "after_hours_logons", "usb", "after_hours_usb", "files", "emails"
      "emails_ext_attach", "mass_emails", "leak", "job", "keylog", "other_pc_logons"]
 IDX = {k: i for i, k in enumerate(F)}
 WEIGHTS = {"new_after_hours": 1.0, "new_usb": 1.5, "usb_spike": 1.5, "file_spike": 1.0, "leak_site": 3.0,
-           "job_search": 1.0, "keylogger": 3.0, "other_pc": 0.5, "mass_email": 1.0}
-PATTERN_WEIGHTS = {"P1": 5.0, "P2": 4.0, "P3": 5.0}
+           "job_search": 1.0, "keylogger": 3.0, "other_pc": 0.5, "mass_email": 1.0, "ext_email_attach": 1.5}
+PATTERN_WEIGHTS = {"P1": 5.0, "P2": 4.0, "P3": 5.0, "P4": 5.0}
 DEPARTURE_BONUS = 2.0
 
 
@@ -70,6 +89,17 @@ class Activity:
     pc: str = ""
     detail: dict = field(default_factory=dict)
     ref: str | None = None
+
+
+def attachment_count(value) -> int:
+    """r4.2 gives a number; r5.x+ gives attachment names and sizes separated by ';' (e.g. 'a.doc(1234);b.pdf(99)')."""
+    v = str(value or "").strip()
+    if not v:
+        return 0
+    try:
+        return int(float(v))
+    except ValueError:
+        return sum(1 for part in v.split(";") if part.strip())
 
 
 def is_after_hours(ts: datetime) -> bool:
@@ -122,7 +152,7 @@ class InsiderAnalyzer:
             external = [r for r in recips if not r.endswith("@" + self.internal)]
             if sender.endswith("@" + self.internal) and external:
                 self._bump(a, "emails_external")
-                if int(a.detail.get("attachments") or 0) > 0:
+                if attachment_count(a.detail.get("attachments")) > 0:
                     self._bump(a, "emails_ext_attach")
             if len(recips) >= MASS_EMAIL_RECIPIENTS:
                 self._bump(a, "mass_emails")
@@ -143,7 +173,9 @@ class InsiderAnalyzer:
     def _primary_pcs(self) -> dict[str, str]:
         return {u: c.most_common(1)[0][0] for u, c in self.pc_logons.items() if c}
 
-    def analyse(self) -> list[dict]:
+    def analyse(self, version: str = "v1") -> list[dict]:
+        if version not in ("v1", "v2"):
+            raise ValueError(f"unknown detector version {version!r}")
         primary = self._primary_pcs()
         owner_of = defaultdict(set)
         for u, pc in primary.items():
@@ -154,7 +186,7 @@ class InsiderAnalyzer:
             ordered = sorted(days)
             seen_pcs: set[str] = set()
             prior = {"active": 0, "after_hours": 0, "usb_days": 0, "usb_total": 0, "file_days": 0, "file_total": 0,
-                     "job_days": 0, "mass_days": 0}
+                     "job_days": 0, "mass_days": 0, "ext_days": 0, "ext_total": 0}
             indicators: list[dict] = []
             for d in ordered:
                 row = days[d]
@@ -196,6 +228,16 @@ class InsiderAnalyzer:
                 if c["mass_emails"] and prior["mass_days"] == 0 and enough:
                     add("mass_email", f"sent an e-mail to {MASS_EMAIL_RECIPIENTS}+ recipients for the first time",
                         ("mass_emails",))
+                if c["emails_ext_attach"] and enough:
+                    if prior["ext_days"] / prior["active"] < RARE_FRACTION:
+                        add("ext_email_attach", f"sent {c['emails_ext_attach']} e-mail(s) with attachments outside the "
+                            f"organisation; did so on only {prior['ext_days']} of {prior['active']} earlier active days",
+                            ("emails_ext_attach",))
+                    elif prior["ext_days"] >= 5:
+                        normal = prior["ext_total"] / prior["ext_days"]
+                        if c["emails_ext_attach"] >= max(4, SPIKE_FACTOR * normal):
+                            add("ext_email_attach", f"{c['emails_ext_attach']} external e-mails with attachments vs a "
+                                f"normal {normal:.1f}", ("emails_ext_attach",))
                 # update history after judging the day
                 if c["logons"] or any(row):
                     prior["active"] += 1
@@ -206,12 +248,20 @@ class InsiderAnalyzer:
                 prior["file_total"] += c["files"]
                 prior["job_days"] += c["job"] >= 2
                 prior["mass_days"] += bool(c["mass_emails"])
+                prior["ext_days"] += bool(c["emails_ext_attach"])
+                prior["ext_total"] += c["emails_ext_attach"]
                 seen_pcs |= pcs_today
+            if version == "v1":
+                indicators = [i for i in indicators if i["indicator"] not in V2_ONLY_INDICATORS]
             if not indicators:
                 continue
-            patterns = _patterns(indicators)
+            patterns = _patterns(indicators, version)
             departed = bool(ordered) and end is not None and (end - ordered[-1]).days >= DEPARTURE_GAP_DAYS
-            score = sum(i["weight"] for i in indicators) + sum(PATTERN_WEIGHTS[p["pattern"]] for p in patterns)
+            if version == "v1":
+                score = sum(i["weight"] for i in indicators)
+            else:
+                score = _capped_weight(indicators)
+            score += sum(PATTERN_WEIGHTS[p["pattern"]] for p in patterns)
             if departed:
                 last = ordered[-1]
                 near = [i for i in indicators if (last - date.fromisoformat(i["day"])).days <= 30
@@ -219,7 +269,10 @@ class InsiderAnalyzer:
                 if near:
                     score += DEPARTURE_BONUS
             results.append({
-                "user": user, "score": round(score, 2), "flagged": score >= FLAG_SCORE or bool(patterns),
+                "user": user, "score": round(score, 2),
+                "flagged": (score >= FLAG_SCORE or bool(patterns)) if version == "v1" else
+                           bool({i["indicator"] for i in indicators} & ACTION_INDICATORS)
+                           and (score >= FLAG_SCORE or bool(patterns)),
                 "patterns": patterns, "indicators": indicators, "departed": departed,
                 "last_active": ordered[-1].isoformat() if ordered else None,
                 "primary_pc": primary.get(user),
@@ -229,7 +282,19 @@ class InsiderAnalyzer:
         return results
 
 
-def _patterns(ind: list[dict]) -> list[dict]:
+def _capped_weight(ind: list[dict]) -> float:
+    """v2: each indicator kind adds its weight once per V2_REPEAT_WINDOW_DAYS-day stretch."""
+    total, last_counted = 0.0, {}
+    for i in sorted(ind, key=lambda i: i["day"]):
+        d = date.fromisoformat(i["day"])
+        prev = last_counted.get(i["indicator"])
+        if prev is None or (d - prev).days >= V2_REPEAT_WINDOW_DAYS:
+            total += i["weight"]
+            last_counted[i["indicator"]] = d
+    return total
+
+
+def _patterns(ind: list[dict], version: str = "v1") -> list[dict]:
     by = defaultdict(list)
     for i in ind:
         by[i["indicator"]].append(date.fromisoformat(i["day"]))
@@ -257,12 +322,16 @@ def _patterns(ind: list[dict]) -> list[dict]:
     if by["keylogger"] and within(by["keylogger"], follow + usb, PATTERN_WINDOW_DAYS, after=True):
         out.append({"pattern": "P3", "label": "Keylogger download, then another person's machine / mass e-mail",
                     "days": sorted({d.isoformat() for d in by["keylogger"] + follow + usb})})
+    if version == "v2" and by["other_pc"] and by["ext_email_attach"] \
+            and within(by["other_pc"], by["ext_email_attach"], PATTERN_WINDOW_DAYS, after=True):
+        out.append({"pattern": "P4", "label": "Logged on to another person's PC, then unusual external e-mail with attachments",
+                    "days": sorted({d.isoformat() for d in by["other_pc"] + by["ext_email_attach"]})})
     return out
 
 
 def analyse(activities: Iterable[Activity], internal_domain: str = "dtaa.com", keep_refs: bool = False,
-            logs_end: date | None = None) -> list[dict]:
+            logs_end: date | None = None, version: str = "v1") -> list[dict]:
     a = InsiderAnalyzer(internal_domain, keep_refs, logs_end)
     for act in activities:
         a.add(act)
-    return a.analyse()
+    return a.analyse(version)

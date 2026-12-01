@@ -16,6 +16,10 @@ the flag breakdown are computed from the same scores:
   which patterns and indicators the true and false flags rest on
 and the same for a BASELINE of static rules without personal history:
   flag anyone with an after-hours USB connect, or any leak-site / keylogger visit.
+
+Both detector versions (v1, v2; see cybertrace.insider) are scored from ONE
+pass over the logs. v1's numbers are reported at the top level as before; v2's
+sit under "v2" with the same measures.
 """
 from __future__ import annotations
 
@@ -26,7 +30,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-from .cert_format import parse_date, read_folder
+from .cert_format import columns, header_kind, parse_date, read_folder
 from .insider import LEAK_RE, KEYLOG_RE, InsiderAnalyzer, is_after_hours
 
 
@@ -73,6 +77,26 @@ class _Baseline:
                 self.flags[a.user].add("keylogger")
 
 
+def detect_internal_domain(data_dir: Path, sample: int = 20000, default: str = "dtaa.com") -> str:
+    """The organisation's own e-mail domain: the most common sender domain in email.csv."""
+    p = Path(data_dir) / "email.csv"
+    if not p.exists():
+        return default
+    counts = defaultdict(int)
+    with open(p, newline="", encoding="utf-8", errors="replace") as f:
+        reader = csv.reader(f)
+        header = next(reader, None) or []
+        if header_kind(header) != "email":
+            return default
+        i = columns("email", header)["from"]
+        for n, row in enumerate(reader):
+            if n >= sample:
+                break
+            if i < len(row) and "@" in row[i]:
+                counts[row[i].rsplit("@", 1)[1].strip().lower()] += 1
+    return max(counts, key=counts.get) if counts else default
+
+
 def _prf(flagged: set[str], truth: set[str]) -> dict:
     tp = len(flagged & truth)
     p = tp / len(flagged) if flagged else 0.0
@@ -82,9 +106,10 @@ def _prf(flagged: set[str], truth: set[str]) -> dict:
 
 
 def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: tuple[str, ...] = (),
-             internal_domain: str = "dtaa.com", progress=None) -> dict:
+             internal_domain: str | None = None, versions: tuple[str, ...] = ("v1", "v2"), progress=None) -> dict:
     t0 = time.time()
     truth = load_answers(answers_dir, dataset)
+    internal_domain = internal_domain or detect_internal_domain(data_dir)
     analyzer, base = InsiderAnalyzer(internal_domain), _Baseline()
     users_seen = set()
     rows = 0
@@ -93,7 +118,21 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
         base.add(a)
         users_seen.add(a.user)
         rows += 1
-    results = analyzer.analyse()
+    decoys_file = Path(answers_dir) / "decoys.json"
+    decoys = {u for v in json.loads(decoys_file.read_text()).values() for u in v} if decoys_file.exists() else set()
+    blocks = {v: _score(analyzer.analyse(v), truth, users_seen, base, decoys) for v in versions}
+    out = {"dataset": dataset, "data_dir": str(data_dir), "skipped_files": list(skip), "internal_domain": internal_domain,
+           "rows": rows, "users": len(users_seen), "seconds": round(time.time() - t0, 1),
+           "baseline": _prf(set(base.flags), set(truth))}
+    first = versions[0]
+    out.update(blocks[first])
+    out["detector_version"] = first
+    for v in versions[1:]:
+        out[v] = blocks[v]
+    return out
+
+
+def _score(results: list[dict], truth: dict, users_seen: set[str], base: _Baseline, decoys: set[str]) -> dict:
     flagged = {r["user"] for r in results if r["flagged"]}
     truth_users = set(truth)
     ranked = [r["user"] for r in results]
@@ -109,8 +148,6 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
     by_user = {r["user"]: r for r in results}
     localised = sum(1 for u in truth_users & flagged
                     if {date.fromisoformat(d) for d in by_user[u]["flagged_days"]} & truth[u]["days"])
-    decoys_file = Path(answers_dir) / "decoys.json"
-    decoys = {u for v in json.loads(decoys_file.read_text()).values() for u in v} if decoys_file.exists() else set()
 
     # ranking measures, from the same scores (users with no indicator score 0 and rank last)
     scores = {r["user"]: r["score"] for r in results}
@@ -143,10 +180,7 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
                     "patterns": [p["pattern"] for p in r["patterns"]], "departed": r["departed"],
                     "reasons": [f"{i['day']}: {i['reason']}" for i in r["indicators"][:4]]})
     return {
-        "dataset": dataset, "data_dir": str(data_dir), "skipped_files": list(skip),
-        "rows": rows, "users": len(users_seen), "seconds": round(time.time() - t0, 1),
         "detector": _prf(flagged, truth_users), "precision_at_k": p_at_k, "k": k,
-        "baseline": _prf(set(base.flags), truth_users),
         "per_scenario": per_scenario,
         "localised": f"{localised}/{len(truth_users & flagged)}",
         "decoy_false_alarms": sorted(decoys & flagged) if decoys else None,
@@ -156,24 +190,42 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
         "flag_drivers": {"true_positives": breakdown(flagged & truth_users),
                          "false_positives": breakdown(flagged - truth_users)},
         "user_scores": [{"user": r["user"], "score": r["score"], "flagged": r["flagged"], "insider": r["user"] in truth_users,
-                   "scenario": truth.get(r["user"], {}).get("scenario"), "patterns": [p["pattern"] for p in r["patterns"]],
-                   "indicators": sorted({i["indicator"] for i in r["indicators"]}), "departed": r["departed"]}
-                  for r in results],
+                         "scenario": truth.get(r["user"], {}).get("scenario"),
+                         "patterns": [p["pattern"] for p in r["patterns"]],
+                         "indicators": sorted({i["indicator"] for i in r["indicators"]}), "departed": r["departed"]}
+                        for r in results],
         "false_positives": sorted(flagged - truth_users)[:50],
         "top": top,
     }
 
 
+VERSION_LABEL = {"v1": "CyberTrace v1 (personal baselines + scenario patterns; untuned)",
+                 "v2": "CyberTrace v2 (capped repeats; a flag needs an action; P4)"}
+
+
 def to_markdown(r: dict) -> str:
-    d, b = r["detector"], r["baseline"]
+    first = r.get("detector_version", "v1")
     L = [f"## Insider threat: {r['dataset']} ({r['users']} users, {r['rows']:,} log rows, {r['seconds']} s)", ""]
     if r["skipped_files"]:
         L += [f"> Skipped files: {', '.join(r['skipped_files'])}; indicators that need them could not fire.", ""]
-    L += ["| Method | Flagged | Precision | Recall | F1 |", "|---|---|---|---|---|",
-          f"| CyberTrace (personal baselines + scenario patterns) | {d['flagged']} | {d['precision']} | {d['recall']} | {d['f1']} |",
-          f"| Baseline (static rules, no personal history) | {b['flagged']} | {b['precision']} | {b['recall']} | {b['f1']} |",
-          "", f"- Precision@{r['k']} (top-{r['k']} ranked users that are insiders): **{r['precision_at_k']}**",
-          f"- Detected insiders with a flagged day inside their incident: {r['localised']}"]
+    others = [v for v in ("v1", "v2") if v != first and v in r]
+    b = r["baseline"]
+    L += ["| Method | Flagged | Precision | Recall | F1 |", "|---|---|---|---|---|"]
+    for v, blk in [(first, r)] + [(v, r[v]) for v in others]:
+        d = blk["detector"]
+        L.append(f"| {VERSION_LABEL.get(v, v)} | {d['flagged']} | {d['precision']} | {d['recall']} | {d['f1']} |")
+    L.append(f"| Baseline (static rules, no personal history) | {b['flagged']} | {b['precision']} | {b['recall']} | {b['f1']} |")
+    if others:
+        L += ["", "> v2 was written after seeing v1's r4.2 results, so its r4.2 numbers are in-sample. "
+                  "Its fair test is a release it was not designed on (e.g. r5.2)."]
+    for v, blk in [(first, r)] + [(v, r[v]) for v in others]:
+        L += ["", f"### {VERSION_LABEL.get(v, v)}", ""] + _block_markdown(blk, r["users"])
+    return "\n".join(L) + "\n"
+
+
+def _block_markdown(r: dict, users: int) -> list[str]:
+    L = [f"- Precision@{r['k']} (top-{r['k']} ranked users that are insiders): **{r['precision_at_k']}**",
+         f"- Detected insiders with a flagged day inside their incident: {r['localised']}"]
     if r["decoy_false_alarms"] is not None:
         L.append(f"- False alarms on planted decoys: {len(r['decoy_false_alarms'])}"
                  + (f" ({', '.join(r['decoy_false_alarms'])})" if r["decoy_false_alarms"] else ""))
@@ -181,7 +233,7 @@ def to_markdown(r: dict) -> str:
         L += ["", "Ranking (for an investigator reviewing the highest-scoring users first):", "",
               "| Average precision | Insiders in top 50 | top 100 | top 200 | Median insider rank |", "|---|---|---|---|---|",
               f"| {r['average_precision']} | {r['recall_at'].get(50)} | {r['recall_at'].get(100)} | "
-              f"{r['recall_at'].get(200)} | {r['insider_rank_median']} of {r['users']} |"]
+              f"{r['recall_at'].get(200)} | {r['insider_rank_median']} of {users} |"]
     if r.get("flag_drivers"):
         tp, fp = r["flag_drivers"]["true_positives"], r["flag_drivers"]["false_positives"]
         pats = sorted(set(tp["patterns"]) | set(fp["patterns"]))
@@ -196,4 +248,4 @@ def to_markdown(r: dict) -> str:
         L.append(f"| {s} | {v['insiders']} | {v['detected']} ({v['recall']}) | {v['baseline_detected']} |")
     if r["missed"]:
         L += ["", f"Missed insiders: {', '.join(r['missed'][:30])}{' …' if len(r['missed']) > 30 else ''}"]
-    return "\n".join(L) + "\n"
+    return L

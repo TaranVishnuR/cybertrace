@@ -19,7 +19,7 @@ import io
 from pathlib import Path
 
 from .common import DraftEvent, line_spans, read_text
-from ..cert_format import BY_NAME, header_kind, parse_date
+from ..cert_format import BY_NAME, columns, fields as row_fields, header_kind, parse_date
 
 NAME = "cert_logs"
 VERSION = "1.0"
@@ -44,6 +44,7 @@ def parse(path: Path, source_name: str = "") -> list[DraftEvent]:
     if kind is None:
         kind = BY_NAME.get(Path(source_name or path).name.lower())
         rows_iter = [header] + list(reader) if kind else []
+    cols = columns(kind, header) if kind else {}
     events: list[DraftEvent] = []
     prev = 1 if header_kind(header) else 0
     for row in rows_iter:
@@ -56,25 +57,25 @@ def parse(path: Path, source_name: str = "") -> list[DraftEvent]:
         except ValueError:
             continue
         user, pc = row[2], row[3]
+        fields = row_fields(kind, row, cols)
+        if fields is None:
+            continue
         if kind == "logon_or_device":
             k = {"logon": "logon", "logoff": "logoff", "connect": "usb_connect",
-                 "disconnect": "usb_disconnect"}.get(row[4].strip().lower())
+                 "disconnect": "usb_disconnect"}.get(fields["activity"].strip().lower())
             if not k:
                 continue
-            summary = f"{row[4]} on {pc}" if k.startswith("log") else f"USB drive {row[4].lower()}ed on {pc}"
-            fields = {"activity": row[4]}
+            summary = f"{fields['activity']} on {pc}" if k.startswith("log") else f"USB drive {fields['activity'].lower()}ed on {pc}"
         elif kind == "file":
-            k, summary = "file", f"Copied {row[4]} on {pc}"
-            fields = {"filename": row[4], "content": row[5][:200] if len(row) > 5 else ""}
+            k, summary = "file", f"Copied {fields['filename']} on {pc}"
         elif kind == "email":
             k = "email"
-            recips = "; ".join(x for x in (row[4], row[5], row[6]) if x)
-            summary = f"E-mail from {row[7]} to {recips} ({row[9]} attachment(s), {row[8]} bytes)"
-            fields = {"to": row[4], "cc": row[5], "bcc": row[6], "from": row[7], "size": row[8],
-                      "attachments": row[9], "content": row[10][:200] if len(row) > 10 else ""}
+            recips = "; ".join(x for x in (fields["to"], fields["cc"], fields["bcc"]) if x)
+            summary = f"E-mail from {fields['from']} to {recips} ({fields['attachments']} attachment(s), {fields['size']} bytes)"
         elif kind == "http":
-            k, summary = "http", f"Visited {row[4]}"
-            fields = {"url": row[4], "content": row[5][:300] if len(row) > 5 else ""}
+            k, summary = "http", f"Visited {fields['url']}"
+            if not fields.get("activity"):
+                fields.pop("activity", None)
         else:
             continue
         start = spans[line - 1][0] if line - 1 < len(spans) else None

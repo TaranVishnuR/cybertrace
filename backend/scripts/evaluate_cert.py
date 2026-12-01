@@ -5,6 +5,10 @@ Real CERT r4.2 (after unpacking r4.2.tar.bz2 and answers.tar.bz2 outside the rep
 Synthetic copy used for development and tests:
     python scripts/evaluate_cert.py --synthetic
 
+Real CERT r5.2 (scored against the same answers folder; release chosen with --dataset):
+    python scripts/evaluate_cert.py --data E:/dataset/r5.2 --answers E:/dataset/answers --dataset 5.2
+
+Both detector versions are scored from one pass (--versions v1,v2 by default; v1 is reported first).
 Options: --skip-http (much faster; leak-site, job-site and keylogger indicators cannot fire),
          --out results  (writes insider_<name>.md and .json)
 The full r4.2 http.csv is very large; expect several minutes.
@@ -31,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dataset", default="4.2", help="release in insiders.csv to score (default 4.2)")
     ap.add_argument("--synthetic", action="store_true", help="use the bundled synthetic CERT-format data")
     ap.add_argument("--skip-http", action="store_true")
+    ap.add_argument("--versions", default="v1,v2", help="detector versions to score, first one at the top level")
     ap.add_argument("--out", default=str(BACKEND / "results"))
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -45,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
         if not (data / f).exists():
             ap.error(f"{data / f} not found")
     r = evaluate(data, answers, args.dataset, skip=("http.csv",) if args.skip_http else (),
+                 versions=tuple(v.strip() for v in args.versions.split(",") if v.strip()),
                  progress=lambda m: print("  ", m, flush=True))
     md = to_markdown(r)
     print(md)
