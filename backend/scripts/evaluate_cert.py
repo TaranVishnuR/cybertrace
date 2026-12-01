@@ -8,6 +8,9 @@ Synthetic copy used for development and tests:
 Real CERT r5.2 (scored against the same answers folder; release chosen with --dataset):
     python scripts/evaluate_cert.py --data E:/dataset/r5.2 --answers E:/dataset/answers --dataset 5.2
 
+Long runs: add --checkpoint E:/dataset/r52.ckpt; if the PC restarts, run the SAME command again and it
+continues from the last checkpoint (every 5M rows and after each file) instead of starting over.
+
 Both detector versions are scored from one pass (--versions v1,v2 by default; v1 is reported first).
 Options: --skip-http (much faster; leak-site, job-site and keylogger indicators cannot fire),
          --out results  (writes insider_<name>.md and .json)
@@ -36,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--synthetic", action="store_true", help="use the bundled synthetic CERT-format data")
     ap.add_argument("--skip-http", action="store_true")
     ap.add_argument("--versions", default="v1,v2", help="detector versions to score, first one at the top level")
+    ap.add_argument("--checkpoint", help="file to save progress to; run the same command again to continue after a crash")
+    ap.add_argument("--checkpoint-every", type=int, default=5_000_000, help="rows between checkpoints (default 5,000,000)")
     ap.add_argument("--out", default=str(BACKEND / "results"))
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -51,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
             ap.error(f"{data / f} not found")
     r = evaluate(data, answers, args.dataset, skip=("http.csv",) if args.skip_http else (),
                  versions=tuple(v.strip() for v in args.versions.split(",") if v.strip()),
+                 checkpoint=Path(args.checkpoint) if args.checkpoint else None, checkpoint_every=args.checkpoint_every,
                  progress=lambda m: print("  ", m, flush=True))
     md = to_markdown(r)
     print(md)
@@ -61,6 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     (out / f"insider_{name}{suffix}.json").write_text(json.dumps(r, indent=2, default=str) + "\n", encoding="utf-8",
                                                        newline="\n")
     print(f"Wrote {out / f'insider_{name}{suffix}.md'}")
+    if args.checkpoint and Path(args.checkpoint).exists():
+        Path(args.checkpoint).unlink()   # results are written; a later run starts fresh
+        print(f"Removed checkpoint {args.checkpoint}")
     return 0
 
 

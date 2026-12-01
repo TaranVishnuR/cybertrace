@@ -25,12 +25,14 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import pickle
 import time
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-from .cert_format import columns, header_kind, parse_date, read_folder
+from .cert_format import FILES, columns, header_kind, parse_date, read_file_rows
 from .insider import LEAK_RE, KEYLOG_RE, InsiderAnalyzer, is_after_hours
 
 
@@ -105,19 +107,71 @@ def _prf(flagged: set[str], truth: set[str]) -> dict:
             "flagged": len(flagged), "true_positives": tp, "insiders": len(truth)}
 
 
+CHECKPOINT_FORMAT = 1
+
+
 def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: tuple[str, ...] = (),
-             internal_domain: str | None = None, versions: tuple[str, ...] = ("v1", "v2"), progress=None) -> dict:
+             internal_domain: str | None = None, versions: tuple[str, ...] = ("v1", "v2"), progress=None,
+             checkpoint: Path | None = None, checkpoint_every: int = 5_000_000) -> dict:
+    """Score the detector(s). With `checkpoint`, the reading state is saved to that file every
+    `checkpoint_every` rows and after each log file, and a later call with the same file continues from
+    there (for long runs on machines that may restart). Scoring itself is unchanged by this."""
     t0 = time.time()
     truth = load_answers(answers_dir, dataset)
     internal_domain = internal_domain or detect_internal_domain(data_dir)
-    analyzer, base = InsiderAnalyzer(internal_domain), _Baseline()
-    users_seen = set()
-    rows = 0
-    for a in read_folder(Path(data_dir), skip=skip, progress=progress):
-        analyzer.add(a)
-        base.add(a)
-        users_seen.add(a.user)
-        rows += 1
+    meta = {"format": CHECKPOINT_FORMAT, "data_dir": str(Path(data_dir).resolve()), "dataset": dataset,
+            "skip": sorted(skip), "internal_domain": internal_domain}
+    analyzer, base, users_seen, rows = InsiderAnalyzer(internal_domain), _Baseline(), set(), 0
+    done_files, resume_file, resume_row, elapsed_before = [], None, 0, 0.0
+    checkpoint = Path(checkpoint) if checkpoint else None
+    if checkpoint and checkpoint.exists():
+        with open(checkpoint, "rb") as f:
+            st = pickle.load(f)
+        if st["meta"] != meta:
+            raise ValueError(f"checkpoint {checkpoint} was made for a different run: {st['meta']}; "
+                             f"delete it or use another file")
+        analyzer, base, users_seen, rows = st["analyzer"], st["base"], st["users_seen"], st["rows"]
+        done_files, resume_file, resume_row = st["done_files"], st["file"], st["row_in_file"]
+        elapsed_before = st["elapsed"]
+        if progress:
+            progress(f"resuming from checkpoint: files done {done_files}, "
+                     f"{resume_file or '-'} at row {resume_row:,}, {rows:,} activities so far")
+
+    def save(file_name, row_in_file):
+        if not checkpoint:
+            return
+        tmp = checkpoint.with_suffix(checkpoint.suffix + ".tmp")
+        with open(tmp, "wb") as f:
+            pickle.dump({"meta": meta, "analyzer": analyzer, "base": base, "users_seen": users_seen, "rows": rows,
+                         "done_files": done_files, "file": file_name, "row_in_file": row_in_file,
+                         "elapsed": elapsed_before + time.time() - t0}, f, protocol=pickle.HIGHEST_PROTOCOL)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, checkpoint)
+        if progress:
+            progress(f"checkpoint saved ({file_name or 'all files'} row {row_in_file:,})")
+
+    for name in FILES:
+        p = Path(data_dir) / name
+        if name in skip or not p.exists() or name in done_files:
+            continue
+        start = resume_row if name == resume_file else 0
+        n = start
+        for n, a in read_file_rows(p, skip_rows=start):
+            if a is not None:
+                analyzer.add(a)
+                base.add(a)
+                users_seen.add(a.user)
+                rows += 1
+            if progress and n % 1_000_000 == 0:
+                progress(f"{name}: {n:,} rows")
+            if checkpoint and n % checkpoint_every == 0:
+                save(name, n)
+        if progress:
+            progress(f"{name}: {n:,} rows done")
+        done_files.append(name)
+        save(None, 0)
+    t0 -= elapsed_before   # report total reading time across resumed runs
     decoys_file = Path(answers_dir) / "decoys.json"
     decoys = {u for v in json.loads(decoys_file.read_text()).values() for u in v} if decoys_file.exists() else set()
     blocks = {v: _score(analyzer.analyse(v), truth, users_seen, base, decoys) for v in versions}

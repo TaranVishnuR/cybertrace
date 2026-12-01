@@ -113,7 +113,9 @@ BY_NAME = {"logon.csv": "logon_or_device", "device.csv": "logon_or_device", "fil
            "email.csv": "email", "http.csv": "http"}
 
 
-def read_file(path: Path, *, with_refs: bool = False) -> Iterator[Activity]:
+def read_file_rows(path: Path, *, with_refs: bool = False, skip_rows: int = 0) -> Iterator[tuple[int, Activity | None]]:
+    """(data rows read so far, activity or None) for every data row; the first skip_rows rows are passed over
+    without being interpreted (used to resume an interrupted run)."""
     with open(path, newline="", encoding="utf-8", errors="replace") as f:
         reader = csv.reader(f)
         header = next(reader, None)
@@ -124,14 +126,22 @@ def read_file(path: Path, *, with_refs: bool = False) -> Iterator[Activity]:
         if kind is None:
             raise ValueError(f"{path.name}: not a CERT log file (header {header})")
         cols = columns(kind, None if first_is_data else header)
+        n = 0
         if first_is_data:
-            a = row_to_activity(kind, header, f"{path.name}:1" if with_refs else None, cols)
-            if a is not None:
-                yield a
+            n = 1
+            if n > skip_rows:
+                yield n, row_to_activity(kind, header, f"{path.name}:1" if with_refs else None, cols)
         for row in reader:
-            a = row_to_activity(kind, row, f"{path.name}:{reader.line_num}" if with_refs else None, cols)
-            if a is not None:
-                yield a
+            n += 1
+            if n <= skip_rows:
+                continue
+            yield n, row_to_activity(kind, row, f"{path.name}:{reader.line_num}" if with_refs else None, cols)
+
+
+def read_file(path: Path, *, with_refs: bool = False) -> Iterator[Activity]:
+    for _, a in read_file_rows(path, with_refs=with_refs):
+        if a is not None:
+            yield a
 
 
 def read_folder(folder: Path, *, skip: tuple[str, ...] = (), progress=None) -> Iterator[Activity]:
