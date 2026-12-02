@@ -7,6 +7,9 @@ startup.
 Override any value with environment variables, e.g.
     CYBERTRACE_DATA_DIR=D:/cybertrace-data
     CYBERTRACE_MAX_UPLOAD_MB=50
+    CYBERTRACE_CORS_ORIGINS=   (empty by default: the extension calls the API through its
+                                host_permissions and the portal is served by the API itself,
+                                so no other web page may call it from a browser)
 """
 from __future__ import annotations
 
@@ -45,7 +48,7 @@ def get_settings() -> Settings:
     max_mb = int(os.environ.get("CYBERTRACE_MAX_UPLOAD_MB", "50"))
     origins = tuple(
         o.strip()
-        for o in os.environ.get("CYBERTRACE_CORS_ORIGINS", "http://localhost:5173").split(",")
+        for o in os.environ.get("CYBERTRACE_CORS_ORIGINS", "").split(",")
         if o.strip()
     )
     return Settings(

@@ -1,37 +1,25 @@
-# API
+# CyberTrace backend. Install with:  pip install -r requirements.txt
+# Also needs the Tesseract OCR program for screenshots (see README). Check your setup: python scripts/doctor.py
+
+# API server
 fastapi>=0.115,<1
-uvicorn[standard]>=0.30,<1
-python-multipart>=0.0.9
+uvicorn[standard]>=0.30,<1    # the server that runs the API
+python-multipart>=0.0.9       # needed by FastAPI for file uploads
 pydantic>=2.7,<3
 
 # Core pipeline
 python-dateutil>=2.9
 networkx>=3.3
-tzdata>=2024.1        # time-zone data for zoneinfo on Windows
+tzdata>=2024.1                # time-zone data for zoneinfo on Windows
 
-# Extraction
-openpyxl>=3.1,<4      # .xlsx bank statements
-pdfplumber>=0.11,<1   # text-based PDF statements
-pymupdf>=1.24        # import pymupdf (not the deprecated "fitz")
-pytesseract>=0.3.10   # screenshots; also needs the Tesseract program (set CYBERTRACE_TESSERACT_CMD if not on PATH)
+# Evidence readers
+openpyxl>=3.1,<4              # .xlsx bank statements
+pdfplumber>=0.11,<1           # text-based PDF statements
+pytesseract>=0.3.10           # screenshots (plus the Tesseract program)
 pillow>=10.0
+python-evtx>=0.7,<1           # Windows .evtx event logs (XML exports work without it)
 
-# Windows event logs (.evtx) for the ransomware playbook
-python-evtx>=0.7,<1
-
-# Test-data generation (scripts/generate_case_suite.py)
-reportlab>=4.0,<5
-
-# ML (email classifier)
-scikit-learn>=1.4
-joblib>=1.3
-pandas>=2.2
-
-# Database: Phase 1 uses the standard-library sqlite3 module.
-# Kept from the original requirements for a later move to PostgreSQL; not used yet.
-psycopg[binary]>=3.2
-sqlalchemy>=2.0
-
-# Tests
+# Tests and test-data generation
 pytest>=8.0
-httpx>=0.27           # for FastAPI TestClient
+httpx>=0.27                   # FastAPI's TestClient
+reportlab>=4.0,<5             # builds the PDF statements in the synthetic suite

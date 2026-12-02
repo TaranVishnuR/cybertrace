@@ -5,7 +5,7 @@
   "internal_domain": "dtaa.com",
   "rows": 21119,
   "users": 40,
-  "seconds": 0.5,
+  "seconds": 0.4,
   "baseline": {
     "precision": 0.667,
     "recall": 0.8,
@@ -65,11 +65,11 @@
         "new_after_hours": 3,
         "new_usb": 3,
         "job_search": 2,
-        "usb_spike": 2,
         "leak_site": 2,
+        "usb_spike": 2,
         "file_spike": 1,
-        "other_pc": 1,
-        "keylogger": 1
+        "keylogger": 1,
+        "other_pc": 1
       }
     },
     "false_positives": {
@@ -426,11 +426,11 @@
           "new_after_hours": 3,
           "new_usb": 3,
           "job_search": 2,
-          "usb_spike": 2,
           "leak_site": 2,
+          "usb_spike": 2,
           "file_spike": 1,
-          "other_pc": 1,
-          "keylogger": 1
+          "keylogger": 1,
+          "other_pc": 1
         }
       },
       "false_positives": {

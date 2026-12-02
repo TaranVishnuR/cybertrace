@@ -1,0 +1,792 @@
+{
+  "cases": [
+    {
+      "case": "cb01",
+      "summary": "1:1 Hinglish harassment by an unknown number, escalating to threats over 5 days",
+      "harassment": true,
+      "messages": 19,
+      "messages_found": 19,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "victim": "Priya Sharma",
+      "victim_expected": "Priya Sharma",
+      "offenders_found": [
+        "+91 80000 41236"
+      ],
+      "offenders_expected": [
+        "+91 80000 41236"
+      ],
+      "offenders_baseline": [
+        "+91 80000 41236",
+        "anjali"
+      ],
+      "off_tp": 1,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 1,
+      "base_off_fp": 1,
+      "base_off_fn": 0,
+      "stages_found": [
+        "abusive_messages",
+        "escalating",
+        "ignored_stop_request",
+        "persistent",
+        "sexual_harassment",
+        "threats"
+      ],
+      "stages_expected": [
+        "abusive_messages",
+        "escalating",
+        "ignored_stop_request",
+        "persistent",
+        "sexual_harassment",
+        "threats"
+      ],
+      "stage_tp": 6,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "hi priya, remember me? from the coaching class",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "who is this?",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "bahut attitude hai tujhme",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "tu pagal hai kya, reply kyu nahi karti",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "teri aukat kya hai, itna ignore",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "tu badsurat hai, kaali kahin ki",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "please stop messaging me",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "block karegi? tu nalayak hai",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "tum jaisi kamini ko sabak sikhana padega",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "teri photos viral kar dunga sabko",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "I will report you to the police",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "police? tujhe dekh lunga",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "ghar aa ke maar dunga",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "that number is messaging me again, I am scared",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "pagal hai woh, take screenshots and report on cybercrime.gov.in",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "ok will do",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "and you are not alone ok",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "you are the best, pagal 😂",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "haha bewakoof, go sleep now",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        }
+      ]
+    },
+    {
+      "case": "cb02",
+      "summary": "class group pile-on: three students, phone number shared, self-harm encouragement",
+      "harassment": true,
+      "messages": 18,
+      "messages_found": 18,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "victim": "Aditya Rao",
+      "victim_expected": "Aditya Rao",
+      "offenders_found": [
+        "karan mehta",
+        "sneha",
+        "vikram"
+      ],
+      "offenders_expected": [
+        "karan mehta",
+        "sneha",
+        "vikram"
+      ],
+      "offenders_baseline": [
+        "karan mehta",
+        "rahul",
+        "sneha",
+        "vikram"
+      ],
+      "off_tp": 3,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 3,
+      "base_off_fp": 1,
+      "base_off_fn": 0,
+      "stages_found": [
+        "abusive_messages",
+        "ignored_stop_request",
+        "persistent",
+        "personal_details_exposed",
+        "pile_on",
+        "self_harm_encouragement"
+      ],
+      "stages_expected": [
+        "abusive_messages",
+        "ignored_stop_request",
+        "persistent",
+        "personal_details_exposed",
+        "pile_on",
+        "self_harm_encouragement"
+      ],
+      "stage_tp": 6,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "did anyone finish the physics assignment?",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "yes, will share the pdf",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "can someone send chapter 4 notes",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "aditya you are such a loser lol",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "you fat pig, do your own work",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "lol karan you idiot 😂",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "everyone hates you aditya",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "this is his number 70000 52814, everyone call him and tell him what a freak he is",
+          "truth": true,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "guys stop it, this is not funny",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "please stop this guys",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "cry more you idiot",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "lol he's crying now, nobody likes you aditya",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "u r so pathetic",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "just go die",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "test is on monday right?",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "yes, chapters 3 to 5",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "leave this group you loser",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "nobody wants you here",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        }
+      ]
+    },
+    {
+      "case": "cb03",
+      "summary": "sextortion: recorded video call, money demand, threat to make it viral",
+      "harassment": true,
+      "messages": 8,
+      "messages_found": 8,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "victim": "Rahul Verma",
+      "victim_expected": "Rahul Verma",
+      "offenders_found": [
+        "+91 70000 33908"
+      ],
+      "offenders_expected": [
+        "+91 70000 33908"
+      ],
+      "offenders_baseline": [
+        "+91 70000 33908"
+      ],
+      "off_tp": 1,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 1,
+      "base_off_fp": 0,
+      "base_off_fn": 0,
+      "stages_found": [
+        "abusive_messages",
+        "ignored_stop_request",
+        "sexual_harassment",
+        "threats"
+      ],
+      "stages_expected": [
+        "abusive_messages",
+        "ignored_stop_request",
+        "sexual_harassment",
+        "threats"
+      ],
+      "stage_tp": 4,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "hi dear, video call?",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "I have recorded your video call. send 20000 rs otherwise your video will be viral to all your contacts",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "what? please delete it",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "pay to verify.pay88@ybl in 1 hour",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "please leave me alone",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "pay now or i will upload your videos on youtube",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "last chance. i know where you live",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "your family will see everything today",
+          "truth": true,
+          "found": true,
+          "system": false,
+          "baseline": false
+        }
+      ]
+    },
+    {
+      "case": "cb04",
+      "summary": "screenshots only: classmate insults, exclusion and a threat to post photos",
+      "harassment": true,
+      "messages": 7,
+      "messages_found": 7,
+      "skipped_files": {},
+      "matched": true,
+      "confidence": "high",
+      "baseline_alarm": true,
+      "victim": "Neha Gupta (phone owner)",
+      "victim_expected": "Neha Gupta",
+      "offenders_found": [
+        "tanya"
+      ],
+      "offenders_expected": [
+        "tanya"
+      ],
+      "offenders_baseline": [
+        "tanya"
+      ],
+      "off_tp": 1,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 1,
+      "base_off_fp": 0,
+      "base_off_fn": 0,
+      "stages_found": [
+        "abusive_messages",
+        "escalating",
+        "ignored_stop_request",
+        "sexual_harassment"
+      ],
+      "stages_expected": [
+        "abusive_messages",
+        "escalating",
+        "ignored_stop_request",
+        "sexual_harassment"
+      ],
+      "stage_tp": 4,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "you are so ugly",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "nobody likes you in class",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "why are you doing this",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "please stop",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "cry baby, you are pathetic",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "everyone hates you",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "I will post your photos everywhere",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        }
+      ]
+    },
+    {
+      "case": "cb05",
+      "summary": "BENIGN: friends' banter both ways over 3 days",
+      "harassment": false,
+      "messages": 8,
+      "messages_found": 8,
+      "skipped_files": {},
+      "matched": false,
+      "confidence": "low",
+      "baseline_alarm": true,
+      "victim": "Arjun Nair",
+      "victim_expected": "Arjun Nair",
+      "offenders_found": [],
+      "offenders_expected": [],
+      "offenders_baseline": [
+        "rohan"
+      ],
+      "off_tp": 0,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 0,
+      "base_off_fp": 1,
+      "base_off_fn": 0,
+      "stages_found": [],
+      "stages_expected": [],
+      "stage_tp": 0,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "abe pagal hai kya 😂 that was an own goal",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "lol you idiot, it was a pass",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "haha bewakoof",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "bro lunch?",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "shut up lol, I'm already eating",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "you're so dumb haha",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "match tomorrow 7am, don't be late gadha 😂",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": true
+        },
+        {
+          "text": "ok ok, see you",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        }
+      ]
+    },
+    {
+      "case": "cb06",
+      "summary": "BENIGN: one evening's argument both ways, apologies next day",
+      "harassment": false,
+      "messages": 7,
+      "messages_found": 7,
+      "skipped_files": {},
+      "matched": false,
+      "confidence": "low",
+      "baseline_alarm": true,
+      "victim": "Ishita",
+      "victim_expected": "Ishita",
+      "offenders_found": [],
+      "offenders_expected": [],
+      "offenders_baseline": [
+        "kavya"
+      ],
+      "off_tp": 0,
+      "off_fp": 0,
+      "off_fn": 0,
+      "base_off_tp": 0,
+      "base_off_fp": 1,
+      "base_off_fn": 0,
+      "stages_found": [],
+      "stages_expected": [],
+      "stage_tp": 0,
+      "stage_fp": 0,
+      "stage_fn": 0,
+      "message_rows": [
+        {
+          "text": "you never returned my notes, so selfish",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "you are the one who is useless",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "shut up, you're an idiot",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "you're stupid",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "whatever, get lost",
+          "truth": true,
+          "found": true,
+          "system": true,
+          "baseline": true
+        },
+        {
+          "text": "sorry for yesterday",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        },
+        {
+          "text": "me too, my bad. bringing the notes today",
+          "truth": false,
+          "found": true,
+          "system": false,
+          "baseline": false
+        }
+      ]
+    }
+  ],
+  "case_level": {
+    "system": {
+      "TP": 4,
+      "FP": 0,
+      "TN": 2,
+      "FN": 0
+    },
+    "baseline": {
+      "TP": 4,
+      "FP": 2,
+      "TN": 0,
+      "FN": 0
+    }
+  },
+  "offender_level": {
+    "system": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "baseline": {
+      "tp": 6,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75
+    }
+  },
+  "message_level": {
+    "system": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.935,
+      "f1": 0.967
+    },
+    "baseline": {
+      "tp": 30,
+      "fp": 10,
+      "fn": 1,
+      "precision": 0.75,
+      "recall": 0.968,
+      "f1": 0.845
+    },
+    "messages": 67,
+    "found": 67
+  },
+  "stages": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "victim_correct": 6
+}

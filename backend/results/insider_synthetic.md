@@ -1,4 +1,4 @@
-## Insider threat: 4.2 (40 users, 21,119 log rows, 0.5 s)
+## Insider threat: 4.2 (40 users, 21,119 log rows, 0.4 s)
 
 | Method | Flagged | Precision | Recall | F1 |
 |---|---|---|---|---|
@@ -30,14 +30,14 @@ What the flags rest on (users can have several patterns):
 
 | Indicator present | Insiders flagged | Non-insiders flagged |
 |---|---|---|
-| job_search | 2 | 0 |
-| keylogger | 1 | 0 |
-| usb_spike | 2 | 0 |
-| other_pc | 1 | 0 |
 | new_after_hours | 3 | 0 |
 | new_usb | 3 | 0 |
-| file_spike | 1 | 0 |
+| job_search | 2 | 0 |
 | leak_site | 2 | 0 |
+| usb_spike | 2 | 0 |
+| file_spike | 1 | 0 |
+| keylogger | 1 | 0 |
+| other_pc | 1 | 0 |
 
 | Scenario | Insiders | Detected (CyberTrace) | Detected (baseline) |
 |---|---|---|---|
@@ -67,14 +67,14 @@ What the flags rest on (users can have several patterns):
 
 | Indicator present | Insiders flagged | Non-insiders flagged |
 |---|---|---|
-| job_search | 2 | 0 |
-| keylogger | 1 | 0 |
-| usb_spike | 2 | 0 |
-| other_pc | 1 | 0 |
 | new_after_hours | 3 | 0 |
 | new_usb | 3 | 0 |
-| file_spike | 1 | 0 |
+| job_search | 2 | 0 |
 | leak_site | 2 | 0 |
+| usb_spike | 2 | 0 |
+| file_spike | 1 | 0 |
+| keylogger | 1 | 0 |
+| other_pc | 1 | 0 |
 
 | Scenario | Insiders | Detected (CyberTrace) | Detected (baseline) |
 |---|---|---|---|

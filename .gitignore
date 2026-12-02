@@ -1,26 +1,29 @@
-.env
+# Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
-node_modules/
-dist/
-data/raw/**
-data/processed/**
+.pytest_cache/
+
+# Secrets and local settings
+.env
+
+# Evidence, the case database and run output never go into git
 backend/storage/
 *.db
+*.part
+*.ckpt
+*.ckpt.tmp
 *.log
 
-# --- CyberTrace: add these lines to your existing .gitignore ---
-# Evidence and the database never go into git
-*.part
-
-# Large datasets: track them in DATASET_REGISTER.csv instead
+# Datasets are downloaded separately (see docs/DATASET_CATALOG.md); record them in data/DATASET_REGISTER.csv
 data/raw/
 data/processed/
 *.joblib
 
-.pytest_cache/
-venv/
+# Front-end leftovers from the original scaffold
+node_modules/
+dist/
 
-# Test fixtures are always tracked, even types ignored above (e.g. *.log, *.db)
+# Test fixtures are always tracked, even file types ignored above (e.g. *.log, *.db)
 !backend/tests/fixtures/**

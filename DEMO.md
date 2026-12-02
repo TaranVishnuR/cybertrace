@@ -5,14 +5,18 @@ project; it is not, and must not be presented as, a government website.
 
 ## 1. Start the backend
 
-```bash
-cd backend
-pip install -r requirements.txt
-python scripts/load_demo_case.py          # adds MOCK-2026-0001 (UPI fraud), -0002 (insider threat), -0003 (ransomware), -0004 (cyberbullying)
-uvicorn app.main:app --reload             # or: uvicorn cybertrace.routes:app --reload
+On Windows, from the repository folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1   # once: venv, packages, checks, tests, demo complaints
+powershell -ExecutionPolicy Bypass -File run.ps1     # starts the server and opens the portal
 ```
 
-Check: http://localhost:8000/health shows `{"status": "ok"}`.
+(Linux/macOS: `./setup.sh`, then `./run.sh`.) Setup loads MOCK-2026-0001 (UPI fraud), -0002 (insider threat),
+-0003 (ransomware) and -0004 (cyberbullying). To start the demo again from clean data, run
+`setup.ps1 -ResetDemo`.
+
+Check: http://localhost:8000/health shows `{"status": "ok"}`. If not, run `python scripts/doctor.py` in `backend/`.
 
 ## 2. Load the extension in Chrome (once)
 

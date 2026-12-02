@@ -59,7 +59,18 @@ def ingest_evidence(conn: sqlite3.Connection, settings: Settings, evidence_id: s
                      evidence_id=evidence_id, detail={"reason": str(exc)})
         raise
 
-    drafts = adapter.parse(Path(ev["working_path"]), source_name=ev["original_name"])
+    try:
+        drafts = adapter.parse(Path(ev["working_path"]), source_name=ev["original_name"])
+    except Exception as exc:
+        # A reader must never crash the server on a bad file: record what happened and report it as
+        # "cannot read this file" (HTTP 422), with the technical reason kept in the audit log.
+        reason = str(exc) if isinstance(exc, UnsupportedEvidence) else f"{type(exc).__name__}: {exc}"
+        db.log_audit(conn, actor=actor, action="INGEST_FAILED", case_id=ev["case_id"],
+                     evidence_id=evidence_id, detail={"adapter": adapter.NAME, "reason": reason[:500]})
+        if isinstance(exc, UnsupportedEvidence):
+            raise
+        raise UnsupportedEvidence(f"{ev['original_name']} could not be read by the {adapter.NAME} reader "
+                                  f"({type(exc).__name__}); the file may be damaged") from exc
 
     rows, actions, assumed = [], Counter(), 0
     for n, d in enumerate(drafts, start=1):

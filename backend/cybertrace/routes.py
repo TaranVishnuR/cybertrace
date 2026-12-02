@@ -10,6 +10,7 @@ comes from the X-Officer-Id header so the audit log has an actor.
 """
 from __future__ import annotations
 
+import re
 import sqlite3
 from contextlib import asynccontextmanager
 from typing import Iterator
@@ -56,19 +57,26 @@ def get_conn() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+OFFICER_ID_RE = re.compile(r"[A-Za-z0-9._@-]{1,64}")
+
+
 def officer(x_officer_id: str = Header(default="demo-officer")) -> str:
+    """The acting officer, written to the audit log. Restricted to a plain ID so the log stays readable."""
+    if not OFFICER_ID_RE.fullmatch(x_officer_id):
+        raise HTTPException(status_code=400, detail="X-Officer-Id must be 1-64 letters, digits or . _ @ -")
     return x_officer_id
 
 
 class NCRPComplaint(BaseModel):
-    """Mock of the complaint data the NCRP portal holds."""
-    complaint_no: str = Field(..., examples=["NCRP-2026-000123"])
-    category: str = Field(..., examples=["Online Financial Fraud"])
-    complainant_name: str | None = None
-    complainant_phone: str | None = None
-    description: str | None = None
-    incident_date: str | None = None
-    logs_end_date: str | None = Field(default=None, description="For organisation log exports: the last date the "
+    """Mock of the complaint data the NCRP portal holds. Lengths are capped: this is untrusted input."""
+    complaint_no: str = Field(..., min_length=1, max_length=64, examples=["NCRP-2026-000123"])
+    category: str = Field(..., min_length=1, max_length=100, examples=["Online Financial Fraud"])
+    complainant_name: str | None = Field(default=None, max_length=120)
+    complainant_phone: str | None = Field(default=None, max_length=32)
+    description: str | None = Field(default=None, max_length=5000)
+    incident_date: str | None = Field(default=None, max_length=32)
+    logs_end_date: str | None = Field(default=None, max_length=32,
+                                      description="For organisation log exports: the last date the "
                                       "export covers (YYYY-MM-DD). Lets insider analysis see that a person left.")
 
 

@@ -39,7 +39,9 @@ from datetime import datetime
 from pathlib import Path
 
 from ..entities import PHONE_RE, normalize_phone
-from .common import DraftEvent
+from .common import DraftEvent, UnsupportedEvidence
+
+MAX_PIXELS = 40_000_000   # ~ 6300 x 6300; real phone screenshots are far smaller
 
 NAME = "screenshot_ocr"
 VERSION = "1.0"
@@ -156,8 +158,15 @@ def parse(path: Path, source_name: str = "", *, enlarge_below: int | None = None
     lang = os.environ.get("CYBERTRACE_OCR_LANG", "eng")
     if enlarge_below is None:
         enlarge_below = int(os.environ.get("CYBERTRACE_OCR_ENLARGE_BELOW", "500"))
-    with Image.open(path) as im:
-        img = im.convert("RGB")
+    try:
+        with Image.open(path) as im:
+            if im.size[0] * im.size[1] > MAX_PIXELS:
+                raise UnsupportedEvidence(f"image is {im.size[0]}x{im.size[1]} pixels, too large for a screenshot")
+            img = im.convert("RGB")
+    except UnsupportedEvidence:
+        raise
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise UnsupportedEvidence(f"the image could not be read; it may be damaged or truncated ({exc})") from exc
     orig_w, orig_h = img.size
     scale = 1.0
     preprocess = None

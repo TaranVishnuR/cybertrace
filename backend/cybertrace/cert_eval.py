@@ -137,7 +137,7 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
             progress(f"resuming from checkpoint: files done {done_files}, "
                      f"{resume_file or '-'} at row {resume_row:,}, {rows:,} activities so far")
 
-    def save(file_name, row_in_file):
+    def save(file_name, row_in_file, label=None):
         if not checkpoint:
             return
         tmp = checkpoint.with_suffix(checkpoint.suffix + ".tmp")
@@ -149,7 +149,7 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
             os.fsync(f.fileno())
         os.replace(tmp, checkpoint)
         if progress:
-            progress(f"checkpoint saved ({file_name or 'all files'} row {row_in_file:,})")
+            progress(f"checkpoint saved ({label or f'{file_name} row {row_in_file:,}'})")
 
     for name in FILES:
         p = Path(data_dir) / name
@@ -170,7 +170,7 @@ def evaluate(data_dir: Path, answers_dir: Path, dataset: str = "4.2", *, skip: t
         if progress:
             progress(f"{name}: {n:,} rows done")
         done_files.append(name)
-        save(None, 0)
+        save(None, 0, label=f"{name} finished")
     t0 -= elapsed_before   # report total reading time across resumed runs
     decoys_file = Path(answers_dir) / "decoys.json"
     decoys = {u for v in json.loads(decoys_file.read_text()).values() for u in v} if decoys_file.exists() else set()
@@ -225,7 +225,7 @@ def _score(results: list[dict], truth: dict, users_seen: set[str], base: _Baseli
                 pat[p["pattern"]] += 1
             for kind in {i["indicator"] for i in r["indicators"]}:
                 ind[kind] += 1
-        return {"patterns": dict(sorted(pat.items())), "indicators": dict(sorted(ind.items(), key=lambda x: -x[1]))}
+        return {"patterns": dict(sorted(pat.items())), "indicators": dict(sorted(ind.items(), key=lambda x: (-x[1], x[0])))}
 
     top = []
     for r in results[:max(k * 2, 10)]:
@@ -294,7 +294,7 @@ def _block_markdown(r: dict, users: int) -> list[str]:
         L += ["", "What the flags rest on (users can have several patterns):", "",
               "| Pattern | Insiders flagged | Non-insiders flagged |", "|---|---|---|"]
         L += [f"| {p} | {tp['patterns'].get(p, 0)} | {fp['patterns'].get(p, 0)} |" for p in pats]
-        kinds = sorted(set(tp["indicators"]) | set(fp["indicators"]), key=lambda k: -(fp["indicators"].get(k, 0)))
+        kinds = sorted(set(tp["indicators"]) | set(fp["indicators"]), key=lambda k: (-fp["indicators"].get(k, 0), -tp["indicators"].get(k, 0), k))
         L += ["", "| Indicator present | Insiders flagged | Non-insiders flagged |", "|---|---|---|"]
         L += [f"| {k} | {tp['indicators'].get(k, 0)} | {fp['indicators'].get(k, 0)} |" for k in kinds]
     L += ["", "| Scenario | Insiders | Detected (CyberTrace) | Detected (baseline) |", "|---|---|---|---|"]

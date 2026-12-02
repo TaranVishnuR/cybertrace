@@ -32,7 +32,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .common import DraftEvent
+from .common import DraftEvent, UnsupportedEvidence
 
 NAME = "windows_events"
 VERSION = "1.0"
@@ -117,7 +117,13 @@ def _records_from_xml(path: Path):
     text = re.sub(r"^\s*<\?xml[^>]*\?>", "", text.lstrip("﻿"))
     if not re.match(r"\s*<Events[\s>]", text):
         text = f"<Events>{text}</Events>"  # wevtutil writes bare <Event> elements
-    root = ET.fromstring(text)
+    if re.search(r"<!(DOCTYPE|ENTITY)", text[:65536], re.IGNORECASE):
+        # event-log exports never declare a DTD; refusing them rules out entity-expansion tricks
+        raise UnsupportedEvidence("XML with DOCTYPE/ENTITY declarations is not accepted as an event log")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise UnsupportedEvidence(f"the XML event log is damaged or incomplete ({exc})") from exc
     for ev in root:
         if _local(ev.tag) == "Event":
             yield ev
