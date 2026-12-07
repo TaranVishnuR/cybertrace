@@ -89,7 +89,7 @@ def test_traceability_every_text_entity_reopens_exactly(loaded, settings):
         ref = e["source_ref"]
         if ref["adapter"] == "email_eml":
             continue  # text is rebuilt from decoded MIME parts, not a byte slice
-        path = Path(by_name[ref["source_name"]]["original_path"])
+        path = custody.original_file(settings, by_name[ref["source_name"]])
         assert hashlib.sha256(path.read_bytes()).hexdigest() == ref["sha256"]
         for x in e["entities"]:
             if x["field"] != "text":
@@ -117,7 +117,7 @@ def test_reingest_replaces_and_is_audited(conn, settings, case, loaded):
 def test_tampered_working_copy_is_not_parsed(conn, settings, case, loaded):
     by_name, _ = loaded
     ev = by_name[TRUTH["files"]["sbi"]]
-    Path(ev["working_path"]).write_bytes(b"Date,Narration,Debit\n01/01/2026,FAKE,1\n")
+    custody.working_file(settings, ev).write_bytes(b"Date,Narration,Debit\n01/01/2026,FAKE,1\n")
     with pytest.raises(ingest.IntegrityError):
         ingest.ingest_evidence(conn, settings, ev["evidence_id"], "officer-1")
     assert len(db.list_events(conn, case["case_id"], ev["evidence_id"])) == 5  # old events kept

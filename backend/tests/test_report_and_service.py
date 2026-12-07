@@ -35,7 +35,7 @@ def test_report_contents_and_audit(conn, settings, case):
 def test_report_flags_tampered_evidence(conn, settings, case):
     load_case01(conn, settings, case)
     ev = db.list_evidence(conn, case["case_id"])[0]
-    Path(ev["working_path"]).write_bytes(b"tampered")
+    custody.working_file(settings, ev).write_bytes(b"tampered")
     html = case_service.generate_report(conn, settings, case["case_id"], "officer-1")
     assert "✘ CHANGED" in html
 

@@ -108,7 +108,7 @@ def match_steps(events: list[dict], truth: dict) -> dict[int, str]:
     return out
 
 
-def traceability(events: list[dict], evidence: dict) -> dict:
+def traceability(events: list[dict], evidence: dict, settings: Settings) -> dict:
     checked = ok = 0
     failures = []
     texts = {}
@@ -120,9 +120,9 @@ def traceability(events: list[dict], evidence: dict) -> dict:
             checked += 1
             good = ref["excerpt"][x["start"]:x["end"]] == x["raw"]
             if good and ref["adapter"] == "whatsapp_txt":
-                path = evidence[ref["source_name"]]["original_path"]
+                path = custody.original_file(settings, evidence[ref["source_name"]])
                 if path not in texts:
-                    texts[path] = read_text(Path(path))[0]
+                    texts[path] = read_text(path)[0]
                 s = ref["text_start"]
                 good = texts[path][s + x["start"]:s + x["end"]] == x["raw"]
             ok += good
@@ -229,7 +229,7 @@ def evaluate(run: dict) -> dict:
         "date_only_windows": windows,
         "conflicts": prf(got_conf, exp_conf),
         "gaps": prf(got_gaps, exp_gaps),
-        "traceability": traceability(events, evidence),
+        "traceability": traceability(events, evidence, run["settings"]),
         "largest_cluster": {"events": clusters[0]["event_count"], "files": len(clusters[0]["sources"])}
         if clusters else None,
     }

@@ -16,7 +16,6 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections import Counter
-from pathlib import Path
 
 from . import custody, db
 from .adapters import UnsupportedEvidence, select_adapter
@@ -48,19 +47,20 @@ def ingest_evidence(conn: sqlite3.Connection, settings: Settings, evidence_id: s
     if ev is None:
         raise KeyError(evidence_id)
 
-    check = custody.verify_evidence(conn, evidence_id, actor)
+    check = custody.verify_evidence(conn, settings, evidence_id, actor)
     if not check["ok"]:
         raise IntegrityError("evidence hash does not match the recorded value; not parsing it")
 
+    working = custody.working_file(settings, ev)
     try:
-        adapter = select_adapter(Path(ev["working_path"]), ev["original_name"])
+        adapter = select_adapter(working, ev["original_name"])
     except UnsupportedEvidence as exc:
         db.log_audit(conn, actor=actor, action="INGEST_SKIPPED", case_id=ev["case_id"],
                      evidence_id=evidence_id, detail={"reason": str(exc)})
         raise
 
     try:
-        drafts = adapter.parse(Path(ev["working_path"]), source_name=ev["original_name"])
+        drafts = adapter.parse(working, source_name=ev["original_name"])
     except Exception as exc:
         # A reader must never crash the server on a bad file: record what happened and report it as
         # "cannot read this file" (HTTP 422), with the technical reason kept in the audit log.

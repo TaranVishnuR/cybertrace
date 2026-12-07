@@ -134,7 +134,7 @@ def verify(
     actor: str = Depends(officer),
 ) -> dict:
     try:
-        return custody.verify_evidence(conn, evidence_id, actor)
+        return custody.verify_evidence(conn, settings, evidence_id, actor)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="evidence not found") from exc
 

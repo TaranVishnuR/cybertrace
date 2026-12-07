@@ -73,7 +73,7 @@ def generate_report(conn: sqlite3.Connection, settings: Settings, case_id: str, 
     """Re-check every evidence file, then build the report and log its hash."""
     if db.get_case(conn, case_id) is None:
         raise CaseNotFound(case_id)
-    integrity = {ev["evidence_id"]: custody.verify_evidence(conn, ev["evidence_id"], actor)
+    integrity = {ev["evidence_id"]: custody.verify_evidence(conn, settings, ev["evidence_id"], actor)
                  for ev in db.list_evidence(conn, case_id)}
     a = analyse_case(conn, settings, case_id)
     html = build_report_html(case=a["case"], evidence=a["evidence"], integrity=integrity, events=a["events"],
