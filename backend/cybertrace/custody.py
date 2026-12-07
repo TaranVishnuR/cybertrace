@@ -7,8 +7,13 @@ On upload:
   4. Copy it to working/ and confirm the copy's hash matches.
   5. Record the evidence row and audit entries in one transaction.
 
-Analysis code must only ever read from working_path, and should call
+Analysis code must only ever read the working copy (working_file()), and should call
 verify_evidence() before each analysis run.
+
+Paths are portable: new evidence rows record original_path / working_path relative to the
+storage folder ("originals/<stored_name>"), and the real location is always built from the
+current settings when reading, so the storage folder can be moved. Rows written by older
+versions hold absolute paths; those are used only when the file is not in the storage folder.
 """
 from __future__ import annotations
 
@@ -73,6 +78,29 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(CHUNK), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _resolve(recorded: str, folder: Path, stored_name: str) -> Path:
+    """The current storage folder always wins. Only if the file is not there, fall back to an
+    absolute path recorded by an older version. Otherwise return the storage-folder path, so a
+    missing file fails verification instead of being looked for anywhere else."""
+    here = folder / stored_name
+    if here.exists():
+        return here
+    legacy = Path(recorded)
+    if legacy.is_absolute() and legacy.exists():
+        return legacy
+    return here
+
+
+def original_file(settings: Settings, ev: dict) -> Path:
+    """Where the read-only original of this evidence row is on disk now."""
+    return _resolve(ev["original_path"], settings.originals_dir, ev["stored_name"])
+
+
+def working_file(settings: Settings, ev: dict) -> Path:
+    """Where the working copy of this evidence row is on disk now."""
+    return _resolve(ev["working_path"], settings.working_dir, ev["stored_name"])
 
 
 def _make_read_only(path: Path) -> None:
@@ -144,7 +172,7 @@ def store_upload(
             " sha256, received_at, received_by, original_path, working_path)"
             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (evidence_id, case_id, original_name, stored_name, mime, size, digest,
-             received_at, actor, str(original_path), str(working_path)),
+             received_at, actor, f"originals/{stored_name}", f"working/{stored_name}"),
         )
         db.log_audit(conn, actor=actor, action="EVIDENCE_RECEIVED", case_id=case_id,
                      evidence_id=evidence_id, sha256_after=digest,
@@ -160,17 +188,17 @@ def store_upload(
     return db.get_evidence(conn, evidence_id)  # type: ignore[return-value]
 
 
-def verify_evidence(conn: sqlite3.Connection, evidence_id: str, actor: str) -> dict:
+def verify_evidence(conn: sqlite3.Connection, settings: Settings, evidence_id: str, actor: str) -> dict:
     """Re-hash the original and the working copy and log the result."""
     ev = db.get_evidence(conn, evidence_id)
     if ev is None:
         raise KeyError(evidence_id)
 
-    def _hash(p: str) -> str | None:
-        return sha256_file(Path(p)) if Path(p).exists() else None
+    def _hash(p: Path) -> str | None:
+        return sha256_file(p) if p.exists() else None
 
-    original_now = _hash(ev["original_path"])
-    working_now = _hash(ev["working_path"])
+    original_now = _hash(original_file(settings, ev))
+    working_now = _hash(working_file(settings, ev))
     ok = original_now == ev["sha256"] and working_now == ev["sha256"]
     db.log_audit(
         conn, actor=actor, action="INTEGRITY_CHECK_PASSED" if ok else "INTEGRITY_CHECK_FAILED",
