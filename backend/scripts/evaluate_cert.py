@@ -1,7 +1,7 @@
 """Score insider-threat detection on a CERT dataset folder against its answer key.
 
 Real CERT r4.2 (after unpacking r4.2.tar.bz2 and answers.tar.bz2 outside the repo):
-    python scripts/evaluate_cert.py --data D:/datasets/cert/r4.2 --answers D:/datasets/cert/answers
+    python scripts/evaluate_cert.py --data E:/dataset/r4.2 --answers E:/dataset/answers
 Synthetic copy used for development and tests:
     python scripts/evaluate_cert.py --synthetic
 

@@ -6,7 +6,7 @@ plus other users' logon rows on the PCs this user touched, so it is clear whose
 dedicated machine each PC is. Upload the output files as evidence of one complaint.
 
 Usage (from backend/):
-    python scripts/cert_extract_user.py --data D:/datasets/cert/r4.2 --user ABC0123 --out D:/cases/ABC0123
+    python scripts/cert_extract_user.py --data E:/dataset/r4.2 --user ABC0123 --out D:/cases/ABC0123
     python scripts/cert_extract_user.py --synthetic --user QMC5071 --out ../demo_insider_case
 """
 from __future__ import annotations

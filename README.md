@@ -112,6 +112,8 @@ python scripts/evaluate_bullying.py
 python scripts/evaluate_cert.py --synthetic
 # Real CERT data (download separately, keep outside the repo). Long runs can resume after a restart:
 python scripts/evaluate_cert.py --data E:/dataset/r5.2 --answers E:/dataset/answers --dataset 5.2 --checkpoint E:/dataset/r52.ckpt
+python scripts/evaluate_cert.py --data E:/dataset/r4.2 --answers E:/dataset/answers --dataset 4.2
+# Optional: set CYBERTRACE_EVTX_SAMPLES to a copy of EVTX-ATTACK-SAMPLES to run the 2 real-log tests (skipped otherwise)
 python -m pytest -q                       # all tests
 ```
 
